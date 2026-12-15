@@ -1,0 +1,32 @@
+{
+  "name": "the-tithe",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "android:sync": "npm run build && npx cap sync android",
+    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug -q && ls -la app/build/outputs/apk/debug/app-debug.apk",
+    "android:release": "npm run android:sync && cd android && ./gradlew bundleRelease assembleRelease -q && ls -la app/build/outputs/bundle/release/ app/build/outputs/apk/release/",
+    "android:install": "adb install -r android/app/build/outputs/apk/debug/app-debug.apk",
+    "test:browser": "node tests/browser-regression.mjs"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.5.2",
+    "typescript": "~6.0.2",
+    "vite": "^8.3.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.5.2",
+    "@capacitor/core": "^8.5.2",
+    "phaser": "^4.2.1"
+  },
+  "license": "GPL-3.0-or-later",
+  "description": "Private fan project: a dark-fantasy side-scrolling open world",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/9x25dillon/pogo-showdown.git"
+  }
+}

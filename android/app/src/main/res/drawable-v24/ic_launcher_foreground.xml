@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Tithe: a river tally-stick standing over the Drusk, notched for every name paid, sealed in red wax.
+     Adaptive icon safe zone is the centre 66dp circle (21..87). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+  <!-- the river: three dark currents across the foot of the stick -->
+  <path android:strokeColor="#FF1E3A4A" android:strokeWidth="3.5" android:strokeLineCap="round"
+      android:pathData="M27,70 C35,66 43,74 51,70 C59,66 67,74 81,70"/>
+  <path android:strokeColor="#FF2C5466" android:strokeWidth="3" android:strokeLineCap="round"
+      android:pathData="M30,77 C38,73 46,81 54,77 C62,73 70,81 78,77"/>
+  <path android:strokeColor="#FF16303D" android:strokeWidth="2.5" android:strokeLineCap="round"
+      android:pathData="M36,84 C43,81 50,87 57,84 C64,81 69,86 73,84"/>
+  <!-- the tally-stick: dark wood, lit on its near edge -->
+  <path android:fillColor="#FF5A4128" android:pathData="M48,24 L60,24 L60,74 L48,74 Z"/>
+  <path android:fillColor="#FF8A6A44" android:pathData="M48,24 L51,24 L51,74 L48,74 Z"/>
+  <!-- the notches: one for every name the river has taken -->
+  <path android:fillColor="#FF1C140D" android:pathData="M54,30 L60,30 L60,32.5 L54,32.5 Z M54,38 L60,38 L60,40.5 L54,40.5 Z M54,46 L60,46 L60,48.5 L54,48.5 Z M54,54 L60,54 L60,56.5 L54,56.5 Z"/>
+  <!-- the one cut wrong: a notch re-cut across the grain, in a different hand -->
+  <path android:fillColor="#FFE7E0D4" android:pathData="M52,61 L61,64 L60.4,66 L51.4,63 Z"/>
+  <!-- the Exchequer's seal-wax at the head -->
+  <path android:fillColor="#FFB91C1C" android:pathData="M54,17 m-7,0 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0"/>
+  <path android:fillColor="#FF7F1D1D" android:pathData="M51,15 L57,15 L57,19 L51,19 Z"/>
+</vector>
