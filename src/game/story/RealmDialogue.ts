@@ -13,9 +13,9 @@ const LINE_GUARD_MS = 180;
 const CHARS_PER_MS = 0.05;
 /** who you see when they speak */
 const PORTRAITS: Partial<Record<CastId, string>> = {
-  kesh: 'boss_kesh', aune: 'npc_aune', mothqueen: 'npc_mothqueen', tull: 'npc_tull', verel: 'npc_verel', crownsman: 'realm_guard', tam: 'npc_tam', bailiff: 'npc_unspoken', reckoner: 'npc_unspoken', harrow: 'boss_ulmar', forfeit: 'boss_ulmar', mother: 'npc_hedra', lene: 'npc_lisbet', surveyor: 'npc_marshal', thug: 'realm_thug', baron: 'boss_baron', townsman: 'npc_osric', osric: 'npc_osric', lisbet: 'npc_lisbet', count: 'boss_count',
-  unspoken: 'npc_unspoken', cinder: 'npc_cinder', auditor: 'npc_auditor', murrain: 'npc_murrain', crowned: 'npc_crowned',
-  dunmore: 'npc_dunmore', sabet: 'npc_sabet', hask: 'realm_guard', emeric: 'npc_emeric', thane: 'npc_thane', ulmar: 'boss_champion', duke: 'npc_duke', boy: 'npc_boy', corven: 'boss_corven', vasht: 'boss_vasht', kestrel: 'npc_kestrel', oriel: 'npc_oriel', bram: 'npc_bram', nell: 'npc_nell', king: 'npc_king', marshal: 'npc_marshal', varrick: 'boss_houndlord', wren: 'boss_wren', hedra: 'npc_hedra', sett: 'boss_sett', ansa: 'npc_ansa', mab: 'npc_mab', ossian: 'npc_ossian', cultist: 'npc_cultist', prisoner: 'npc_prisoner', angel: 'boss_angel',
+  kesh: 'boss_kesh', aune: 'npc_aune', claims: 'npc_claims', tull: 'npc_tull', verel: 'npc_verel', rider: 'realm_guard', pell: 'npc_pell', bailiff: 'npc_reckoner', reckoner: 'npc_reckoner', harrow: 'boss_harrow', forfeit: 'boss_harrow', mother: 'npc_hedra', lene: 'npc_lisbet', surveyor: 'npc_surveyor', thug: 'realm_thug', baron: 'boss_baron', townsman: 'npc_osric', osric: 'npc_osric', lisbet: 'npc_lisbet', count: 'boss_count',
+  chancellor: 'npc_chancellor',
+  dunmore: 'npc_dunmore', sabet: 'npc_sabet', hask: 'realm_guard', emeric: 'npc_emeric', thane: 'npc_thane', brannoc: 'boss_champion', duke: 'npc_duke', boy: 'npc_boy', corven: 'boss_corven', vasht: 'boss_vasht', drusker: 'npc_drusker', oriel: 'npc_oriel', bram: 'npc_bram', nell: 'npc_nell', varrick: 'boss_varrick', almoner: 'boss_almoner', hedra: 'npc_hedra', sett: 'boss_sett', ansa: 'npc_ansa', mab: 'npc_mab', assayer: 'npc_assayer', cultist: 'npc_cultist', prisoner: 'npc_prisoner', weighed: 'boss_weighed',
 };
 
 /**

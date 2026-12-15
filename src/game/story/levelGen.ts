@@ -39,7 +39,7 @@ export interface LevelWorld extends World {
   props: PropSpec[];
   /** painted scenery */
   scenery: { key: string; tx: number; ty: number }[];
-  /** where each old stone stands, by id */
+  /** where each flood stone stands, by id */
   omens: { id: string; tx: number; ty: number }[];
 }
 
@@ -525,7 +525,7 @@ export function generateLevel(id: ChapterId, seed = 1): LevelWorld {
     return y;
   };
 
-  /** the floor of the Black Noon: nowhere to stand that isn't someone */
+  /** the floor of the Calling: nowhere to stand that isn't someone */
   const slaughter = (x0: number, len: number, y: number): number => {
     flat(x0, len, y, T.FLESH, T.FLESH);
     back(x0, y - 30, len, 30, 0x1c060d);

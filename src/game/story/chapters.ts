@@ -9,37 +9,37 @@ import type { ItemId } from '../realm/items';
  * its columns. Adding a level should mostly mean adding a row here and its
  * scenes in script.ts.
  */
-export type ChapterId = 'inn' | 'town' | 'keep' | 'pilgrims' | 'city' | 'lazar' | 'sewer' | 'castle' | 'unmade' | 'seal'
+export type ChapterId = 'inn' | 'town' | 'keep' | 'pilgrims' | 'city' | 'lazar' | 'sewer' | 'castle' | 'unmade' | 'countingroom'
   | 'gibbet' | 'carrion' | 'bellmaw'
-  | 'gallows' | 'plague' | 'sold' | 'sellsword' | 'kestrels' | 'tower'
+  | 'tollhouse' | 'plague' | 'sold' | 'sellsword' | 'reevesmen' | 'tower'
   | 'shepherd' | 'hundred' | 'gorge' | 'garden' | 'fountain' | 'dolmen' | 'burning' | 'snow'
-  | 'ayear' | 'kingcell' | 'outlaw' | 'rebirth' | 'houndlord' | 'noon' | 'forge'
-  | 'hillgraves' | 'mothwood' | 'thenest' | 'wren' | 'witchfire'
-  | 'chainknights' | 'onecount' | 'stair' | 'confessor' | 'blackmass'
-  | 'conviction' | 'inquisitor' | 'secondnoon' | 'reborn'
-  | 'gratefulroad' | 'marshalgift' | 'verel' | 'vellamar' | 'ulmarquay'
+  | 'ayear' | 'waterstairs' | 'outlaw' | 'foreclosure' | 'varrick' | 'calling' | 'forge'
+  | 'hillgraves' | 'mothwood' | 'thenest' | 'almoner' | 'survey'
+  | 'assayguard' | 'onecount' | 'stair' | 'vault' | 'accounts'
+  | 'ledgertower' | 'chiefassayer' | 'bankrun' | 'chancery'
+  | 'gratefulroad' | 'coat' | 'verel' | 'vellamar' | 'measure'
   | 'saltmile' | 'drownedfleet' | 'seakeeps'
-  | 'greyshore' | 'mothcourt' | 'ledger' | 'hundredfour'
-  | 'turning' | 'wethills' | 'keptcity' | 'audit' | 'baddebt' | 'one';
+  | 'greyshore' | 'smallclaims' | 'ledger' | 'hundredfour'
+  | 'turning' | 'wethills' | 'escrow' | 'audit' | 'baddebt' | 'one';
 
 export type RegionId = 'road' | 'past' | 'west';
 
 /** `onward`: a second door, at the far end of a road that has somewhere further to go */
 export const REGIONS: Record<RegionId, { name: string; w: number; seedOffset: number; doorX: number; doorTo: RegionId; doorLabel: string; onward?: { x: number; to: RegionId; label: string; after: ChapterId } }> = {
-  road: { name: 'The Road', w: 1680, seedOffset: 0, doorX: 12, doorTo: 'past', doorLabel: 'A memory', onward: { x: 1672, to: 'west', label: 'West, toward the sea', after: 'reborn' } },
+  road: { name: 'The Road', w: 1680, seedOffset: 0, doorX: 12, doorTo: 'past', doorLabel: 'A memory', onward: { x: 1672, to: 'west', label: 'West, toward the sea', after: 'chancery' } },
   past: { name: 'Averne, Years Earlier', w: 1880, seedOffset: 41, doorX: 12, doorTo: 'road', doorLabel: 'The road, now' },
   west: { name: 'The Western Road', w: 1600, seedOffset: 83, doorX: 12, doorTo: 'road', doorLabel: 'Back east' },
 };
 
 /** who you are in a given stretch of the story, and what she carries */
-export type EraId = 'black' | 'young' | 'child' | 'shepherd' | 'commander' | 'thane' | 'irons' | 'wreck' | 'stump' | 'lost' | 'tam' | 'clerk';
+export type EraId = 'black' | 'young' | 'child' | 'shepherd' | 'commander' | 'thane' | 'irons' | 'wreck' | 'stump' | 'lost' | 'pell' | 'clerk';
 export interface EraDef {
   sprite: string;
   blade: string;
   damage: number;
   missile: string;
   scale: number;
-  tam: boolean;
+  pell: boolean;
   /** of a full run */
   pace?: number;
   noJump?: boolean;
@@ -55,18 +55,18 @@ export interface EraDef {
   marksman?: boolean;
 }
 export const ERAS: Record<EraId, EraDef> = {
-  black: { sprite: 'hero', blade: 'The Long Tally', damage: 1, missile: 'Wrist crossbow · fires a bolt where you aim', scale: 1, tam: true },
-  young: { sprite: 'young', blade: 'Collector\'s Blade', damage: 0.8, missile: 'Throwing knife · through a flame, it carries the flame', scale: 1, tam: false },
-  shepherd: { sprite: 'boy', blade: 'Measuring Rod', damage: 0.45, missile: 'Sling stone · through a flame, it carries the flame', scale: 0.78, tam: false, notYsra: true, who: 'Emeric Sael' },
-  lost: { sprite: 'emeric', blade: 'Nothing', damage: 0, missile: 'Pebbles, and they are not for throwing', scale: 1, tam: false, unarmed: true, notYsra: true, who: 'Emeric Sael', pace: 0.72 },
-  commander: { sprite: 'emeric', blade: 'A Clerk\'s Sword', damage: 0.7, missile: 'Throwing knife · through a flame, it carries the flame', scale: 1, tam: false, notYsra: true, who: 'Emeric Sael' },
-  thane: { sprite: 'thane', blade: 'Nothing', damage: 0, missile: 'Nothing', scale: 1, tam: false, unarmed: true, notYsra: true, who: 'Garrick Thane' },
-  irons: { sprite: 'thane', blade: 'Nothing', damage: 0, missile: 'Nothing', scale: 1, tam: false, unarmed: true, notYsra: true, who: 'Garrick Thane', pace: 0.6, noJump: true },
-  wreck: { sprite: 'wreck', blade: 'Nothing', damage: 0, missile: 'Nothing', scale: 1, tam: false, unarmed: true, notYsra: true, who: 'Garrick Thane', pace: 0.3, noJump: true },
-  clerk: { sprite: 'emeric', blade: 'A Clerk\'s Knife', damage: 0.5, missile: 'Crossbow · he knows where things are joined', scale: 1, tam: false, notYsra: true, who: 'Emeric Sael', marksman: true },
-  tam: { sprite: 'tam', blade: 'Nothing', damage: 0, missile: 'Nothing, and Pell has never needed one', scale: 1, tam: false, unarmed: true, notYsra: true, who: 'Pell', flies: true },
-  stump: { sprite: 'stump', blade: 'Left-Handed Blade', damage: 0.55, missile: 'Throwing knife · through a flame, it carries the flame', scale: 1, tam: false },
-  child: { sprite: 'child', blade: 'Toll-Guard\'s Sword', damage: 0.6, missile: 'Thrown knife · through a flame, it carries the flame', scale: 0.78, tam: false },
+  black: { sprite: 'hero', blade: 'The Long Tally', damage: 1, missile: 'Wrist crossbow · fires a bolt where you aim', scale: 1, pell: true },
+  young: { sprite: 'young', blade: 'Collector\'s Blade', damage: 0.8, missile: 'Throwing knife · through a flame, it carries the flame', scale: 1, pell: false },
+  shepherd: { sprite: 'boy', blade: 'Measuring Rod', damage: 0.45, missile: 'Sling stone · through a flame, it carries the flame', scale: 0.78, pell: false, notYsra: true, who: 'Emeric Sael' },
+  lost: { sprite: 'emeric', blade: 'Nothing', damage: 0, missile: 'Pebbles, and they are not for throwing', scale: 1, pell: false, unarmed: true, notYsra: true, who: 'Emeric Sael', pace: 0.72 },
+  commander: { sprite: 'emeric', blade: 'A Clerk\'s Sword', damage: 0.7, missile: 'Throwing knife · through a flame, it carries the flame', scale: 1, pell: false, notYsra: true, who: 'Emeric Sael' },
+  thane: { sprite: 'thane', blade: 'Nothing', damage: 0, missile: 'Nothing', scale: 1, pell: false, unarmed: true, notYsra: true, who: 'Garrick Thane' },
+  irons: { sprite: 'thane', blade: 'Nothing', damage: 0, missile: 'Nothing', scale: 1, pell: false, unarmed: true, notYsra: true, who: 'Garrick Thane', pace: 0.6, noJump: true },
+  wreck: { sprite: 'wreck', blade: 'Nothing', damage: 0, missile: 'Nothing', scale: 1, pell: false, unarmed: true, notYsra: true, who: 'Garrick Thane', pace: 0.3, noJump: true },
+  clerk: { sprite: 'emeric', blade: 'A Clerk\'s Knife', damage: 0.5, missile: 'Crossbow · he knows where things are joined', scale: 1, pell: false, notYsra: true, who: 'Emeric Sael', marksman: true },
+  pell: { sprite: 'pell', blade: 'Nothing', damage: 0, missile: 'Nothing, and Pell has never needed one', scale: 1, pell: false, unarmed: true, notYsra: true, who: 'Pell', flies: true },
+  stump: { sprite: 'stump', blade: 'Left-Handed Blade', damage: 0.55, missile: 'Throwing knife · through a flame, it carries the flame', scale: 1, pell: false },
+  child: { sprite: 'child', blade: 'Toll-Guard\'s Sword', damage: 0.6, missile: 'Thrown knife · through a flame, it carries the flame', scale: 0.78, pell: false },
 };
 
 export type SegmentKind = 'road' | 'inn' | 'street' | 'rooftops' | 'tower' | 'square' | 'rampart' | 'sewer' | 'gallery' | 'dungeon' | 'hall' | 'descent' | 'dais' | 'arena'
@@ -99,7 +99,7 @@ export interface EventDef {
   /** ...and it's water, not fire */
   flood?: boolean;
   endFront?: boolean;
-  /** an old stone stands here, `rise` tiles above the floor. Its id is in OMENS (script.ts). */
+  /** a flood stone stands here, `rise` tiles above the floor. Its id is in OMENS (script.ts). */
   omen?: string;
   rise?: number;
   /** people join you: `follow` is an escort to keep alive, `fight` a company */
@@ -198,7 +198,7 @@ export interface ChapterDef {
   bright?: boolean;
   /** off the story's path: its door opens once this level is cleared, and nothing ever waits on it */
   optional?: ChapterId;
-  /** every old stone is cold, and no spell answers */
+  /** every flood stone is cold, and no spell answers */
   noMagic?: boolean;
   /** fought in order in the level's arena */
   bosses?: BossStage[];
@@ -216,7 +216,7 @@ export interface ChapterDef {
 export const CHAPTERS: ChapterDef[] = [
   {
     id: 'inn', part: 1, region: 'road', era: 'black', title: 'The Roadside Inn', blurb: 'the east road, at night', siteX: 72, facade: 'WOOD',
-    sky: 0x0b1020, darkness: 0.55, h: 70, startY: 50, outro: 'inn_tam', weather: 'rain',
+    sky: 0x0b1020, darkness: 0.55, h: 70, startY: 50, outro: 'inn_pell', weather: 'rain',
     journal: 'Saved a talking tally-stick named Pell from a fire at a roadside inn, without meaning to. It will not leave.',
     segments: [
       { kind: 'road', len: 46, scenery: [{ at: 24, key: 'scn_cart' }, { at: 8, key: 'scn_deadtree' }, { at: 36, key: 'scn_corpses' }], events: [
@@ -224,7 +224,7 @@ export const CHAPTERS: ChapterDef[] = [
         { at: 32, wave: ['thug', 'thug'] },
       ] },
       { kind: 'inn', len: 60, events: [
-        { at: 2, checkpoint: true, scene: 'inn_arrive', npc: 'npc_tam', npcOffset: 26 },
+        { at: 2, checkpoint: true, scene: 'inn_arrive', npc: 'npc_pell', npcOffset: 26 },
         { at: 8, wave: ['thug', 'thug', 'thug'], hold: true },
         { at: 22, scene: 'inn_upstairs', omen: 'inn', rise: 8 },
         { at: 36, wave: ['thug', 'soldier'], hold: true },
@@ -384,38 +384,38 @@ export const CHAPTERS: ChapterDef[] = [
     ],
   },
   {
-    backdrop: 'hell', id: 'seal', part: 1, region: 'road', era: 'black', title: 'The Counting Room', blurb: 'there is no cellar here, only shelves', siteX: 536, facade: 'CASTLE',
-    sky: 0x14040a, darkness: 0.45, h: 110, startY: 24, outro: 'seal_out', weather: 'ash', endsPart: true,
+    backdrop: 'hell', id: 'countingroom', part: 1, region: 'road', era: 'black', title: 'The Counting Room', blurb: 'there is no cellar here, only shelves', siteX: 536, facade: 'CASTLE',
+    sky: 0x14040a, darkness: 0.45, h: 110, startY: 24, outro: 'countingroom_out', weather: 'ash', endsPart: true,
     journal: 'The river\'s bailiff called Holm\'s account and took the Assessor in settlement. Then it read Ysra\'s own: drawn in the dry spring, and paid, by Lene Sael, in her place.',
     segments: [
-      { kind: 'descent', len: 90, rise: 36, events: [{ at: 4, scene: 'seal_arrive' }] },
+      { kind: 'descent', len: 90, rise: 36, events: [{ at: 4, scene: 'countingroom_arrive' }] },
       { kind: 'dais', len: 56, events: [
-        { at: 2, npc: 'npc_unspoken', npcOffset: 28 },
-        { at: 2, npc: 'npc_cinder', npcOffset: 22 },
-        { at: 2, npc: 'npc_auditor', npcOffset: 32 },
-        { at: 2, npc: 'npc_murrain', npcOffset: 38 },
-        { at: 2, npc: 'npc_unspoken', npcOffset: 34 },
+        { at: 2, npc: 'npc_reckoner', npcOffset: 28 },
+        { at: 2, npc: 'npc_bailiff_tall', npcOffset: 22 },
+        { at: 2, npc: 'npc_bailiff_small', npcOffset: 32 },
+        { at: 2, npc: 'npc_bailiff_old', npcOffset: 38 },
+        { at: 2, npc: 'npc_reckoner', npcOffset: 34 },
         { at: 2, npc: 'boss_count', npcOffset: 14 },
         { at: 2, npc: 'npc_lisbet', npcOffset: 7 },
-        { at: 14, scene: 'seal_conclave', open: true, vanish: 'boss_count', mood: { sky: 0x4a0d18, dark: 0.2 } },
+        { at: 14, scene: 'countingroom_bailiffs', open: true, vanish: 'boss_count', mood: { sky: 0x4a0d18, dark: 0.2 } },
       ] },
-      { kind: 'descent', len: 70, rise: 16, events: [{ at: 1, checkpoint: true, scene: 'seal_flight', rubble: true }] },
+      { kind: 'descent', len: 70, rise: 16, events: [{ at: 1, checkpoint: true, scene: 'countingroom_flight', rubble: true }] },
     ],
   },
   // ---------------- Part II, Batch A: The Gallows Child ----------------
   {
-    id: 'gallows', part: 2, region: 'past', era: 'child', title: 'The Tollhouse', blurb: 'a crossing on the Drusk, and a room full of sticks', siteX: 72, facade: 'WOOD',
-    sky: 0x2e2a2a, darkness: 0.2, h: 70, startY: 50, weather: 'none', outro: 'gallows_out', after: { mood: { sky: 0x4b4f55 } },
+    id: 'tollhouse', part: 2, region: 'past', era: 'child', title: 'The Tollhouse', blurb: 'a crossing on the Drusk, and a room full of sticks', siteX: 72, facade: 'WOOD',
+    sky: 0x2e2a2a, darkness: 0.2, h: 70, startY: 50, weather: 'none', outro: 'tollhouse_out', after: { mood: { sky: 0x4b4f55 } },
     journal: 'Ysra grew up at the crossing on the Drusk, where her mother kept the river\'s tally. Dunmore taught her a blade too heavy for her. Sabet fed her. Nobody of theirs had ever gone in.',
     segments: [
-      { kind: 'road', len: 34, scenery: [{ at: 14, key: 'scn_gallows' }, { at: 26, key: 'scn_deadtree' }], events: [
-        { at: 2, scene: 'gallows_birth', mood: { sky: 0x2e2a2a, dark: 0.2 } },
-        { at: 16, scene: 'gallows_years', mood: { sky: 0x57606b, dark: 0 } },
+      { kind: 'road', len: 34, scenery: [{ at: 14, key: 'scn_tollhouse' }, { at: 26, key: 'scn_deadtree' }], events: [
+        { at: 2, scene: 'tollhouse_birth', mood: { sky: 0x2e2a2a, dark: 0.2 } },
+        { at: 16, scene: 'tollhouse_years', mood: { sky: 0x57606b, dark: 0 } },
       ] },
       { kind: 'camp', len: 70, events: [
-        { at: 2, checkpoint: true, scene: 'gallows_drill', npc: 'npc_dunmore', npcOffset: 12 },
-        { at: 22, wave: ['slime'], omen: 'gallows', rise: 0 },
-        { at: 44, scene: 'gallows_sabet', npc: 'npc_sabet', npcOffset: 8 },
+        { at: 2, checkpoint: true, scene: 'tollhouse_drill', npc: 'npc_dunmore', npcOffset: 12 },
+        { at: 22, wave: ['slime'], omen: 'tollhouse', rise: 0 },
+        { at: 44, scene: 'tollhouse_sabet', npc: 'npc_sabet', npcOffset: 8 },
       ] },
     ],
   },
@@ -469,14 +469,14 @@ export const CHAPTERS: ChapterDef[] = [
     ],
   },
   {
-    id: 'kestrels', part: 2, region: 'past', era: 'young', title: 'The Reeve\'s Men', blurb: 'a grey banner, a river and a chain', siteX: 470, facade: 'WOOD',
-    sky: 0x4d5a4a, darkness: 0.1, h: 70, startY: 50, outro: 'kestrels_out', after: { mood: { sky: 0x5c6b78 } },
+    id: 'reevesmen', part: 2, region: 'past', era: 'young', title: 'The Reeve\'s Men', blurb: 'a grey banner, a river and a chain', siteX: 470, facade: 'WOOD',
+    sky: 0x4d5a4a, darkness: 0.1, h: 70, startY: 50, outro: 'reevesmen_out', after: { mood: { sky: 0x5c6b78 } },
     journal: 'Garrick Thane, Reeve of Drusk, beat her in front of his men and brought her home. He remembered the drawing. He had read the tally himself. Emeric Sael keeps Drusk\'s books, and he would not look at her.',
-    bosses: [{ id: 'emeric', intro: 'kestrels_emeric', outro: 'kestrels_emeric_down' }, { id: 'thane', intro: 'kestrels_thane', outro: 'kestrels_thane_down' }],
+    bosses: [{ id: 'emeric', intro: 'reevesmen_emeric', outro: 'reevesmen_emeric_down' }, { id: 'thane', intro: 'reevesmen_thane', outro: 'reevesmen_thane_down' }],
     segments: [
       { kind: 'forest', len: 90, scenery: [{ at: 40, key: 'scn_banner' }], events: [
-        { at: 2, scene: 'kestrels_road' },
-        { at: 26, wave: ['thug', 'thug'], omen: 'kestrels', rise: 0 },
+        { at: 2, scene: 'reevesmen_road' },
+        { at: 26, wave: ['thug', 'thug'], omen: 'reevesmen', rise: 0 },
         { at: 60, wave: ['soldier', 'thug'], hold: true },
       ] },
       { kind: 'camp', len: 30, scenery: [{ at: 8, key: 'scn_banner' }, { at: 22, key: 'scn_banner' }], events: [{ at: 1, checkpoint: true }] },
@@ -487,7 +487,7 @@ export const CHAPTERS: ChapterDef[] = [
     id: 'tower', part: 2, region: 'past', era: 'young', title: 'Harrow Keep', blurb: 'eleven years in arrears', siteX: 556, facade: 'CASTLE',
     sky: 0x1a1a2e, darkness: 0.5, h: 110, startY: 96, windy: true, weather: 'rain', outro: 'tower_out', after: { mood: { sky: 0x33354a } },
     journal: 'Lord Harrow had not paid in eleven years, and what was left of him had come up out of everything he owed. It could not find her in any book. It looked at Thane and said it would see him entered.',
-    bosses: [{ id: 'ulmar', intro: 'tower_ulmar', outro: 'tower_ulmar_down' }],
+    bosses: [{ id: 'harrow', intro: 'tower_harrow', outro: 'tower_harrow_down' }],
     segments: [
       { kind: 'hall', len: 24, events: [{ at: 4, scene: 'tower_enter' }, { at: 12, wave: ['soldier', 'guard'], hold: true }] },
       { kind: 'tower', len: 22, rise: 40, garrison: ['soldier', 'hunter', 'soldier', 'guard', 'hunter', 'soldier', 'guard'], events: [{ at: 1, checkpoint: true }] },
@@ -570,7 +570,7 @@ export const CHAPTERS: ChapterDef[] = [
     bosses: [{ id: 'vasht', intro: 'dolmen_vasht', outro: 'dolmen_vasht_down' }],
     segments: [
       { kind: 'forest', len: 70, scenery: [{ at: 10, key: 'scn_banner' }, { at: 30, key: 'scn_corpses' }, { at: 42, key: 'scn_banner' }, { at: 56, key: 'scn_impaled' }, { at: 62, key: 'scn_impaled' }], events: [
-        { at: 3, scene: 'dolmen_charge', allies: { texture: 'npc_kestrel', mode: 'fight', hp: 70, n: 7 } },
+        { at: 3, scene: 'dolmen_charge', allies: { texture: 'npc_drusker', mode: 'fight', hp: 70, n: 7 } },
         { at: 18, wave: ['soldier', 'soldier', 'hunter'] },
         { at: 42, wave: ['soldier', 'guard', 'hunter', 'soldier'], hold: true },
       ] },
@@ -626,12 +626,12 @@ export const CHAPTERS: ChapterDef[] = [
       { kind: 'smithy', len: 50, scenery: [{ at: 15, key: 'scn_anvil' }, { at: 38, key: 'scn_corpses' }], events: [
         { at: 2, checkpoint: true, scene: 'ayear_raid', blaze: 10, mood: { sky: 0x4a2418, dark: 0.12, weather: 'ash' } },
         { at: 8, wave: ['soldier', 'soldier', 'thug', 'hunter', 'guard'], hold: true },
-        { at: 44, scene: 'ayear_rider', npc: 'npc_kestrel', npcOffset: 4 },
+        { at: 44, scene: 'ayear_rider', npc: 'npc_drusker', npcOffset: 4 },
       ] },
     ],
   },
   {
-    id: 'kingcell', part: 2, region: 'past', era: 'thane', title: 'The Water-Stairs', blurb: 'Garrick Thane, the last night before the thaw', siteX: 1400, facade: 'CASTLE', backdrop: 'none',
+    id: 'waterstairs', part: 2, region: 'past', era: 'thane', title: 'The Water-Stairs', blurb: 'Garrick Thane, the last night before the thaw', siteX: 1400, facade: 'CASTLE', backdrop: 'none',
     sky: 0x100c14, darkness: 0.45, h: 80, startY: 40, outro: 'cell_out',
     journal: 'Under the tollhouse there are stairs down into the riverbed. Thane went down them alone and borrowed the next hundred years of Drusk\'s tithes from the Reckoner, to drown the duchy on the ice. He came up with his hair the colour of silt.',
     segments: [
@@ -641,8 +641,8 @@ export const CHAPTERS: ChapterDef[] = [
       ] },
       { kind: 'cells', len: 70, scenery: [{ at: 28, key: 'scn_corpses' }], events: [
         { at: 2, checkpoint: true, scene: 'cell_irons' },
-        { at: 24, omen: 'kingcell', rise: 0 },
-        { at: 48, scene: 'cell_seal' },
+        { at: 24, omen: 'waterstairs', rise: 0 },
+        { at: 48, scene: 'cell_tally' },
       ] },
       { kind: 'cells', len: 36, events: [
         { at: 2, checkpoint: true, scene: 'cell_year', becomes: 'wreck', mood: { sky: 0x050305, dark: 0.68 } },
@@ -655,7 +655,7 @@ export const CHAPTERS: ChapterDef[] = [
     journal: 'Drusk starved paying the interest, and every week the river sent something up to collect. Emeric kept the roll: a hundred and eighteen, then a hundred and four. Then she came back.',
     segments: [
       { kind: 'camp', len: 66, scenery: [{ at: 10, key: 'scn_banner' }, { at: 54, key: 'scn_grave' }], events: [
-        { at: 3, scene: 'outlaw_camp', allies: { texture: 'npc_kestrel', mode: 'fight', hp: 60, n: 5 } },
+        { at: 3, scene: 'outlaw_camp', allies: { texture: 'npc_drusker', mode: 'fight', hp: 60, n: 5 } },
         { at: 16, omen: 'outlaw', rise: 0 },
         { at: 34, scene: 'outlaw_raid', blaze: 16, wave: ['houndknight', 'hound', 'hound'], mood: { sky: 0x3a1408, dark: 0.3, weather: 'rain' } },
       ] },
@@ -669,22 +669,22 @@ export const CHAPTERS: ChapterDef[] = [
     ],
   },
   {
-    id: 'rebirth', part: 2, region: 'past', era: 'young', title: 'The Foreclosure', blurb: 'what is taken back, they keep down here', siteX: 1560, facade: 'SEWER', backdrop: 'none',
-    sky: 0x05080a, darkness: 0.7, h: 90, startY: 40, ambient: ['eel'], ambientCap: 2, outro: 'rebirth_out',
+    id: 'foreclosure', part: 2, region: 'past', era: 'young', title: 'The Foreclosure', blurb: 'what is taken back, they keep down here', siteX: 1560, facade: 'SEWER', backdrop: 'none',
+    sky: 0x05080a, darkness: 0.7, h: 90, startY: 40, ambient: ['eel'], ambientCap: 2, outro: 'foreclosure_out',
     journal: 'The river took her mother for a fault in her sticks. Ysra went down the water-stairs and brought her out with no voice. Her mother drew on the back of her hand: a notch, and another cut across it.',
     segments: [
-      { kind: 'sewer', len: 64, events: [{ at: 3, scene: 'rebirth_drain' }, { at: 34, wave: ['slime', 'crawler'] }] },
+      { kind: 'sewer', len: 64, events: [{ at: 3, scene: 'foreclosure_drain' }, { at: 34, wave: ['slime', 'crawler'] }] },
       { kind: 'dungeon', len: 66, events: [
-        { at: 2, checkpoint: true, scene: 'rebirth_cells', wave: ['guard', 'soldier'], omen: 'rebirth', rise: 0 },
+        { at: 2, checkpoint: true, scene: 'foreclosure_cells', wave: ['guard', 'soldier'], omen: 'foreclosure', rise: 0 },
         { at: 38, wave: ['guard', 'houndknight', 'hunter'] },
       ] },
       { kind: 'cells', len: 46, scenery: [{ at: 18, key: 'scn_corpses' }], events: [
         { at: 2, checkpoint: true },
-        { at: 28, scene: 'rebirth_found', npc: 'npc_wreck', npcOffset: 7, vanish: 'npc_wreck' },
+        { at: 28, scene: 'foreclosure_found', npc: 'npc_wreck', npcOffset: 7, vanish: 'npc_wreck' },
         { at: 41, allies: { texture: 'npc_wreck', mode: 'follow', hp: 130, n: 1 } },
       ] },
       { kind: 'hall', len: 96, events: [
-        { at: 2, checkpoint: true, scene: 'rebirth_up', wave: ['guard', 'houndknight'] },
+        { at: 2, checkpoint: true, scene: 'foreclosure_up', wave: ['guard', 'houndknight'] },
         { at: 30, wave: ['guard', 'hunter', 'houndknight'] },
         { at: 60, checkpoint: true, wave: ['guard', 'guard', 'hunter', 'houndknight'], hold: true },
       ] },
@@ -692,49 +692,49 @@ export const CHAPTERS: ChapterDef[] = [
     ],
   },
   {
-    id: 'houndlord', part: 2, region: 'past', era: 'young', title: 'The Bailiff', blurb: 'the river\'s first bailiff, coming up the road', siteX: 1640, facade: 'WOOD',
+    id: 'varrick', part: 2, region: 'past', era: 'young', title: 'The Bailiff', blurb: 'the river\'s first bailiff, coming up the road', siteX: 1640, facade: 'WOOD',
     sky: 0x0f1014, darkness: 0.42, h: 70, startY: 50, outro: 'hound_out', after: { mood: { sky: 0x24262e } },
     journal: 'Varrick, the river\'s first bailiff, came up the road after the cart. Something worse picked it up and closed its hand. A woman reading silt told her the loan would be called at noon, and that she would not listen.',
-    bosses: [{ id: 'houndlord', intro: 'hound_varrick', outro: 'hound_varrick_down' }, { id: 'ulmar_wood', intro: 'hound_ulmar', outro: 'hound_ulmar_down' }],
+    bosses: [{ id: 'varrick', intro: 'hound_varrick', outro: 'hound_varrick_down' }, { id: 'forfeit', intro: 'hound_forfeit', outro: 'hound_forfeit_down' }],
     segments: [
       { kind: 'forest', len: 74, scenery: [{ at: 8, key: 'scn_cart' }, { at: 44, key: 'scn_impaled' }], events: [
-        { at: 3, scene: 'hound_road', allies: { texture: 'npc_kestrel', mode: 'fight', hp: 70, n: 5 } },
+        { at: 3, scene: 'hound_road', allies: { texture: 'npc_drusker', mode: 'fight', hp: 70, n: 5 } },
         { at: 24, wave: ['houndknight', 'hound', 'hound'] },
-        { at: 46, checkpoint: true, wave: ['houndknight', 'houndknight', 'hunter', 'hound'], omen: 'houndlord', rise: 0 },
+        { at: 46, checkpoint: true, wave: ['houndknight', 'houndknight', 'hunter', 'hound'], omen: 'varrick', rise: 0 },
       ] },
       { kind: 'arena', len: 54, open: true, events: [{ at: 0, checkpoint: true, dismiss: true }] },
-      { kind: 'road', len: 30, events: [{ at: 8, scene: 'hound_marshal', npc: 'npc_marshal', npcOffset: 8, vanish: 'npc_marshal', mood: { sky: 0x17181f, dark: 0.5 } }] },
+      { kind: 'road', len: 30, events: [{ at: 8, scene: 'hound_surveyor', npc: 'npc_surveyor', npcOffset: 8, vanish: 'npc_surveyor', mood: { sky: 0x17181f, dark: 0.5 } }] },
     ],
   },
   {
-    id: 'noon', part: 2, region: 'past', era: 'young', title: 'The Calling', blurb: 'a clear day, on a bridge, with everyone she knows', siteX: 1720, facade: 'WOOD',
-    sky: 0x56606c, darkness: 0.05, h: 120, startY: 30, outro: 'noon_out', after: { ruin: true, mood: { sky: 0x2a0d12, dark: 0.3, weather: 'ash' } },
+    id: 'calling', part: 2, region: 'past', era: 'young', title: 'The Calling', blurb: 'a clear day, on a bridge, with everyone she knows', siteX: 1720, facade: 'WOOD',
+    sky: 0x56606c, darkness: 0.05, h: 120, startY: 30, outro: 'calling_out', after: { ruin: true, mood: { sky: 0x2a0d12, dark: 0.3, weather: 'ash' } },
     journal: 'At noon the river came up over the road. Thane entered Drusk as forfeit, every name, and walked. The bailiffs read Emeric aloud like a ledger. Ysra was paid, and not collectable, so they kept her to watch.',
     segments: [
       { kind: 'road', len: 40, scenery: [{ at: 7, key: 'scn_cart' }, { at: 30, key: 'scn_banner' }], events: [
-        { at: 3, scene: 'noon_wagon', allies: { texture: 'npc_kestrel', mode: 'fight', hp: 70, n: 8 } },
-        { at: 16, omen: 'noon', rise: 0 },
-        { at: 28, scene: 'noon_dark', mood: { sky: 0x4a0d18, dark: 0.32, weather: 'ash' } },
+        { at: 3, scene: 'calling_wagon', allies: { texture: 'npc_drusker', mode: 'fight', hp: 70, n: 8 } },
+        { at: 16, omen: 'calling', rise: 0 },
+        { at: 28, scene: 'calling_dark', mood: { sky: 0x4a0d18, dark: 0.32, weather: 'ash' } },
       ] },
       { kind: 'descent', len: 50, rise: 15, events: [
-        { at: 2, checkpoint: true, scene: 'noon_opens', wave: ['spawn', 'spawn', 'crawler'] },
+        { at: 2, checkpoint: true, scene: 'calling_opens', wave: ['spawn', 'spawn', 'crawler'] },
         { at: 26, wave: ['gnawer', 'gnawer', 'spawn', 'shade'] },
       ] },
       { kind: 'slaughter', len: 74, scenery: [{ at: 12, key: 'scn_corpses' }, { at: 34, key: 'scn_impaled' }, { at: 56, key: 'scn_corpses' }], events: [
-        { at: 20, checkpoint: true, scene: 'noon_slaughter', horde: { count: 60, pool: ['spawn', 'gnawer', 'gnawer', 'shade', 'crawler', 'gnawer', 'shade'], cap: 11, barLeft: 2, barRight: 71, label: 'They are collecting Drusk. Stay alive.' } },
+        { at: 20, checkpoint: true, scene: 'calling_slaughter', horde: { count: 60, pool: ['spawn', 'gnawer', 'gnawer', 'shade', 'crawler', 'gnawer', 'shade'], cap: 11, barLeft: 2, barRight: 71, label: 'They are collecting Drusk. Stay alive.' } },
       ] },
-      { kind: 'descent', len: 30, rise: 9, events: [{ at: 1, checkpoint: true, scene: 'noon_quiet', dismiss: true }] },
+      { kind: 'descent', len: 30, rise: 9, events: [{ at: 1, checkpoint: true, scene: 'calling_quiet', dismiss: true }] },
       { kind: 'dais', len: 56, events: [
-        { at: 2, npc: 'npc_unspoken', npcOffset: 28 },
-        { at: 2, npc: 'npc_cinder', npcOffset: 22 },
-        { at: 2, npc: 'npc_auditor', npcOffset: 32 },
-        { at: 2, npc: 'npc_murrain', npcOffset: 38 },
-        { at: 2, npc: 'npc_crowned', npcOffset: 34 },
+        { at: 2, npc: 'npc_reckoner', npcOffset: 28 },
+        { at: 2, npc: 'npc_bailiff_tall', npcOffset: 22 },
+        { at: 2, npc: 'npc_bailiff_small', npcOffset: 32 },
+        { at: 2, npc: 'npc_bailiff_old', npcOffset: 38 },
+        { at: 2, npc: 'npc_chancellor', npcOffset: 34 },
         { at: 2, npc: 'npc_emeric', npcOffset: 16 },
-        { at: 14, checkpoint: true, scene: 'noon_rite', open: true, vanish: 'npc_emeric', becomes: 'stump', mood: { sky: 0x1a0308, dark: 0.45 } },
+        { at: 14, checkpoint: true, scene: 'calling_rite', open: true, vanish: 'npc_emeric', becomes: 'stump', mood: { sky: 0x1a0308, dark: 0.45 } },
       ] },
       { kind: 'descent', len: 64, rise: 12, events: [
-        { at: 1, checkpoint: true, scene: 'noon_flight', rubble: true, allies: { texture: 'npc_emeric', mode: 'follow', hp: 220, n: 1 } },
+        { at: 1, checkpoint: true, scene: 'calling_flight', rubble: true, allies: { texture: 'npc_emeric', mode: 'follow', hp: 220, n: 1 } },
         { at: 30, wave: ['shade', 'gnawer', 'gnawer', 'spawn'] },
       ] },
     ],
@@ -753,7 +753,7 @@ export const CHAPTERS: ChapterDef[] = [
       ] },
       { kind: 'mine', len: 54, events: [
         { at: 2, checkpoint: true, wave: ['shade', 'crawler'] },
-        { at: 30, scene: 'forge_slab', becomes: 'black', mood: { sky: 0x1a0d10, dark: 0.45 } },
+        { at: 30, scene: 'forge_blade', becomes: 'black', mood: { sky: 0x1a0d10, dark: 0.45 } },
       ] },
       { kind: 'pass', len: 66, scenery: [{ at: 16, key: 'scn_deadtree' }], events: [
         { at: 10, checkpoint: true, scene: 'forge_come', horde: { count: 45, pool: ['shade', 'gnawer', 'gnawer', 'crawler', 'shade', 'gnawer'], cap: 11, barLeft: 2, barRight: 63, label: 'Let them come.' } },
@@ -809,46 +809,46 @@ export const CHAPTERS: ChapterDef[] = [
     ],
   },
   {
-    id: 'wren', part: 3, region: 'road', era: 'black', title: 'The Almoner', blurb: 'someone has to be the mother of all this', siteX: 930, facade: 'WOOD',
-    sky: 0x1e2028, darkness: 0.35, h: 70, startY: 50, outro: 'wren_out', after: { ruin: true, mood: { sky: 0x3a3a3e } },
+    id: 'almoner', part: 3, region: 'road', era: 'black', title: 'The Almoner', blurb: 'someone has to be the mother of all this', siteX: 930, facade: 'WOOD',
+    sky: 0x1e2028, darkness: 0.35, h: 70, startY: 50, outro: 'almoner_out', after: { ruin: true, mood: { sky: 0x3a3a3e } },
     journal: 'The Almoner bought children\'s names from their mothers and sold them to the Assay Office, to pay her own tithe and keep them by her. Her purse was full of receipts: RECEIVED, ONE NAME.',
-    bosses: [{ id: 'wren', intro: 'wren_meet', outro: 'wren_down' }],
+    bosses: [{ id: 'almoner', intro: 'almoner_meet', outro: 'almoner_down' }],
     segments: [
-      { kind: 'forest', len: 40, webs: true, events: [{ at: 3, scene: 'wren_clearing', wave: ['paleflock', 'paleflock'], omen: 'wren', rise: 0 }] },
+      { kind: 'forest', len: 40, webs: true, events: [{ at: 3, scene: 'almoner_clearing', wave: ['paleflock', 'paleflock'], omen: 'almoner', rise: 0 }] },
       { kind: 'arena', len: 56, open: true, events: [{ at: 0, checkpoint: true }] },
       { kind: 'road', len: 16 },
     ],
   },
   {
-    id: 'witchfire', part: 3, region: 'road', era: 'black', title: 'The Surveyor', blurb: 'a silt-reader, and a powder store', siteX: 1010, facade: 'WOOD',
-    sky: 0x23262e, darkness: 0.34, h: 70, startY: 50, outro: 'witch_out',
+    id: 'survey', part: 3, region: 'road', era: 'black', title: 'The Surveyor', blurb: 'a silt-reader, and a powder store', siteX: 1010, facade: 'WOOD',
+    sky: 0x23262e, darkness: 0.34, h: 70, startY: 50, outro: 'survey_out',
     journal: 'The Surveyor warned her the Assay Office would fail before the summer was out. Hedra, who reads silt without a licence, showed her that the flood stones are the river\'s receipts, and that a paid woman can spend the credit. Fire first.',
     segments: [
-      { kind: 'forest', len: 36, events: [{ at: 8, scene: 'witch_marshal', npc: 'npc_marshal', npcOffset: 8, vanish: 'npc_marshal' }] },
+      { kind: 'forest', len: 36, events: [{ at: 8, scene: 'survey_surveyor', npc: 'npc_surveyor', npcOffset: 8, vanish: 'npc_surveyor' }] },
       { kind: 'camp', len: 66, events: [
-        { at: 4, checkpoint: true, scene: 'witch_hedra', npc: 'npc_hedra', npcOffset: 9, vanish: 'npc_hedra', learn: 'fire', omen: 'witchfire', rise: 0 },
-        { at: 30, scene: 'witch_lesson', allies: { texture: 'npc_hedra', mode: 'cast', hp: 90, n: 1 } },
+        { at: 4, checkpoint: true, scene: 'survey_hedra', npc: 'npc_hedra', npcOffset: 9, vanish: 'npc_hedra', learn: 'fire', omen: 'survey', rise: 0 },
+        { at: 30, scene: 'survey_lesson', allies: { texture: 'npc_hedra', mode: 'cast', hp: 90, n: 1 } },
         { at: 36, wave: ['thug', 'thug', 'soldier'] },
       ] },
       { kind: 'cellar', len: 46, events: [
-        { at: 2, checkpoint: true, scene: 'witch_cellar', goal: 2, goalScene: 'witch_lit', open: true, wave: ['thug', 'soldier'] },
+        { at: 2, checkpoint: true, scene: 'survey_cellar', goal: 2, goalScene: 'survey_lit', open: true, wave: ['thug', 'soldier'] },
       ] },
       { kind: 'road', len: 24, events: [{ at: 6, wave: ['soldier', 'hunter', 'thug'] }] },
     ],
   },
   // ---------------- Part III, Batch B: The Holy See ----------------
   {
-    id: 'chainknights', part: 3, region: 'road', era: 'black', title: 'The Assay Guard', blurb: 'white riders with scales on their shoulders', siteX: 1090, facade: 'WOOD',
+    id: 'assayguard', part: 3, region: 'road', era: 'black', title: 'The Assay Guard', blurb: 'white riders with scales on their shoulders', siteX: 1090, facade: 'WOOD',
     sky: 0x454a52, darkness: 0.1, h: 80, startY: 50, windy: true, outro: 'chain_out', after: { mood: { sky: 0x4a4c50 } },
     journal: 'Ansa Verel, whose family owns half the debt paper on the Drusk, came with the Assay Guard to take back Pell as stolen property. Sett fell, and the river came up the moor drains at sundown, and the Guard broke.',
     bosses: [{ id: 'sett', intro: 'chain_sett', outro: 'chain_sett_down' }],
     segments: [
       { kind: 'road', len: 34, scenery: [{ at: 14, key: 'scn_banner' }, { at: 26, key: 'scn_gibbet' }], events: [{ at: 3, scene: 'chain_moor', allies: { texture: 'npc_hedra', mode: 'cast', hp: 110, n: 1 } }] },
       { kind: 'forest', len: 90, scenery: [{ at: 40, key: 'scn_banner' }, { at: 70, key: 'scn_impaled' }], events: [
-        { at: 4, checkpoint: true, wave: ['chainknight', 'soldier'] },
+        { at: 4, checkpoint: true, wave: ['assayguard', 'soldier'] },
         { at: 32, checkpoint: true, scene: 'chain_wind', learn: 'wind' },
-        { at: 40, wave: ['chainknight', 'hunter', 'soldier'] },
-        { at: 68, wave: ['chainknight', 'chainknight', 'hunter'], hold: true },
+        { at: 40, wave: ['assayguard', 'hunter', 'soldier'] },
+        { at: 68, wave: ['assayguard', 'assayguard', 'hunter'], hold: true },
       ] },
       { kind: 'arena', len: 54, open: true, events: [{ at: 0, checkpoint: true }] },
       { kind: 'road', len: 16 },
@@ -867,7 +867,7 @@ export const CHAPTERS: ChapterDef[] = [
       ] },
       { kind: 'crowd', len: 74, scenery: [{ at: 20, key: 'scn_pilgrims' }, { at: 54, key: 'scn_pyre' }], events: [
         { at: 4, checkpoint: true, scene: 'one_mab', npc: 'npc_mab', npcOffset: 8, vanish: 'npc_mab' },
-        { at: 30, wave: ['chainknight'] },
+        { at: 30, wave: ['assayguard'] },
         { at: 58, scene: 'one_hoods', npc: 'npc_cultist', npcOffset: 9 },
       ] },
     ],
@@ -883,41 +883,41 @@ export const CHAPTERS: ChapterDef[] = [
         { at: 18, wave: ['penitent', 'penitent', 'rat', 'rat'] },
         { at: 56, wave: ['penitent', 'soldier', 'penitent', 'hunter'] },
       ] },
-      { kind: 'rooftops', len: 84, events: [{ at: 2, checkpoint: true, wave: ['hunter', 'rat'] }, { at: 44, wave: ['hunter', 'chainknight'] }] },
+      { kind: 'rooftops', len: 84, events: [{ at: 2, checkpoint: true, wave: ['hunter', 'rat'] }, { at: 44, wave: ['hunter', 'assayguard'] }] },
       { kind: 'square', len: 60, scenery: [{ at: 12, key: 'scn_pyre' }, { at: 26, key: 'scn_tollbeam' }, { at: 48, key: 'scn_pyre' }], events: [
-        { at: 4, checkpoint: true, scene: 'stair_mob', wave: ['penitent', 'penitent', 'penitent', 'chainknight', 'penitent', 'hunter'], hold: true },
+        { at: 4, checkpoint: true, scene: 'stair_mob', wave: ['penitent', 'penitent', 'penitent', 'assayguard', 'penitent', 'hunter'], hold: true },
       ] },
     ],
   },
   {
-    id: 'confessor', part: 3, region: 'road', era: 'black', title: 'The Vault', blurb: 'every door has a slate with a name and a sum', siteX: 1330, facade: 'CASTLE', backdrop: 'none',
+    id: 'vault', part: 3, region: 'road', era: 'black', title: 'The Vault', blurb: 'every door has a slate with a name and a sum', siteX: 1330, facade: 'CASTLE', backdrop: 'none',
     sky: 0x0c0a0e, darkness: 0.6, h: 80, startY: 40, outro: 'conf_out',
     journal: 'Under the Chief Assayer\'s house is the Vault, where debtors are kept until they are weighed. She learned water there, and broke every lock, and the Assayer smiled and fired the channels behind her.',
     segments: [
       { kind: 'dungeon', len: 70, events: [
         { at: 3, scene: 'conf_water', learn: 'water', allies: { texture: 'npc_hedra', mode: 'cast', hp: 110, n: 1 } },
-        { at: 30, wave: ['chainknight', 'hunter'], omen: 'confessor', rise: 0 },
+        { at: 30, wave: ['assayguard', 'hunter'], omen: 'vault', rise: 0 },
       ] },
       { kind: 'cells', len: 72, scenery: [{ at: 22, key: 'scn_corpses' }, { at: 50, key: 'scn_impaled' }], events: [
-        { at: 2, checkpoint: true, wave: ['chainknight', 'soldier'] },
+        { at: 2, checkpoint: true, wave: ['assayguard', 'soldier'] },
         { at: 34, scene: 'conf_cells', allies: { texture: 'npc_prisoner', mode: 'fight', hp: 45, n: 4 } },
-        { at: 44, wave: ['chainknight', 'chainknight', 'hunter'] },
+        { at: 44, wave: ['assayguard', 'assayguard', 'hunter'] },
       ] },
       { kind: 'hall', len: 60, events: [
-        { at: 4, checkpoint: true, scene: 'conf_ossian', npc: 'npc_ossian', npcOffset: 12, vanish: 'npc_ossian', front: true, blaze: 8, mood: { sky: 0x3a1208, dark: 0.3, weather: 'ash' } },
-        { at: 24, wave: ['chainknight', 'soldier', 'soldier'] },
+        { at: 4, checkpoint: true, scene: 'conf_assayer', npc: 'npc_assayer', npcOffset: 12, vanish: 'npc_assayer', front: true, blaze: 8, mood: { sky: 0x3a1208, dark: 0.3, weather: 'ash' } },
+        { at: 24, wave: ['assayguard', 'soldier', 'soldier'] },
         { at: 54, endFront: true },
       ] },
     ],
   },
   {
-    id: 'blackmass', part: 3, region: 'road', era: 'black', title: 'The Mass of Accounts', blurb: 'they pay double to be first in line', siteX: 1410, facade: 'SEWER', backdrop: 'none',
+    id: 'accounts', part: 3, region: 'road', era: 'black', title: 'The Mass of Accounts', blurb: 'they pay double to be first in line', siteX: 1410, facade: 'SEWER', backdrop: 'none',
     sky: 0x0a0608, darkness: 0.62, h: 110, startY: 44, outro: 'mass_out', after: { mood: { sky: 0x2e2a2a, weather: 'ash' } },
     journal: 'Below the Vault, the Mass of Accounts had made Emeric their Holy Witness, because he was read aloud at the Calling and left standing. She told him she knew about Lene, and carried him out through the fire.',
     segments: [
       { kind: 'mine', len: 96, events: [
         { at: 3, scene: 'mass_down', bell: ['cultist', 'cultist', 'cultist'], allies: { texture: 'npc_hedra', mode: 'cast', hp: 110, n: 1 } },
-        { at: 28, wave: ['cultist', 'rat'], omen: 'blackmass', rise: 0 },
+        { at: 28, wave: ['cultist', 'rat'], omen: 'accounts', rise: 0 },
         { at: 60, checkpoint: true, wave: ['cultist', 'cultist'] },
       ] },
       { kind: 'dais', len: 56, events: [
@@ -935,40 +935,40 @@ export const CHAPTERS: ChapterDef[] = [
   },
   // ---------------- Part III, Batch C: The Tower ----------------
   {
-    id: 'conviction', part: 3, region: 'road', era: 'black', title: 'The Tower of Ledgers', blurb: 'the Office is open, and there is no Jubilee in it', siteX: 1490, facade: 'CASTLE', backdrop: 'city',
+    id: 'ledgertower', part: 3, region: 'road', era: 'black', title: 'The Tower of Ledgers', blurb: 'the Office is open, and there is no Jubilee in it', siteX: 1490, facade: 'CASTLE', backdrop: 'city',
     sky: 0x2a2420, darkness: 0.46, h: 150, startY: 138, windy: true, weather: 'ash', outro: 'conv_out', after: { mood: { sky: 0x2e2520, weather: 'ash' } },
     journal: 'The debtors broke into the Assay Office looking for the Jubilee writ. There was none. Ansa Verel stood aside on the stair and asked who holds the paper on all of it.',
     segments: [
       { kind: 'crowd', len: 34, scenery: [{ at: 12, key: 'scn_pilgrims' }], events: [{ at: 3, scene: 'conv_leave', allies: { texture: 'npc_hedra', mode: 'cast', hp: 110, n: 1 } }] },
-      { kind: 'hall', len: 34, events: [{ at: 2, checkpoint: true, scene: 'conv_gate', wave: ['chainknight', 'cultist', 'penitent', 'cultist'] }] },
-      { kind: 'tower', len: 22, rise: 40, garrison: ['chainknight', 'hunter', 'cultist', 'penitent', 'chainknight', 'cultist', 'hunter'], events: [{ at: 1, checkpoint: true }] },
+      { kind: 'hall', len: 34, events: [{ at: 2, checkpoint: true, scene: 'conv_gate', wave: ['assayguard', 'cultist', 'penitent', 'cultist'] }] },
+      { kind: 'tower', len: 22, rise: 40, garrison: ['assayguard', 'hunter', 'cultist', 'penitent', 'assayguard', 'cultist', 'hunter'], events: [{ at: 1, checkpoint: true }] },
       { kind: 'hall', len: 36, events: [{ at: 2, checkpoint: true, scene: 'conv_ansa', npc: 'npc_ansa', npcOffset: 12, vanish: 'npc_ansa' }, { at: 18, wave: ['cultist', 'cultist', 'gnawer', 'hunter'], hold: true }] },
-      { kind: 'tower', len: 22, rise: 40, garrison: ['gnawer', 'chainknight', 'cultist', 'gnawer', 'hunter', 'chainknight', 'gnawer'] },
-      { kind: 'hall', len: 20, events: [{ at: 2, checkpoint: true, omen: 'conviction', rise: 0 }] },
+      { kind: 'tower', len: 22, rise: 40, garrison: ['gnawer', 'assayguard', 'cultist', 'gnawer', 'hunter', 'assayguard', 'gnawer'] },
+      { kind: 'hall', len: 20, events: [{ at: 2, checkpoint: true, omen: 'ledgertower', rise: 0 }] },
     ],
   },
   {
-    id: 'inquisitor', part: 3, region: 'road', era: 'black', title: 'The Chief Assayer', blurb: 'everything is weighed', siteX: 1550, facade: 'CASTLE', backdrop: 'hell',
-    sky: 0x4a0d18, darkness: 0.3, h: 70, startY: 50, weather: 'ash', outro: 'ossian_out', after: { ruin: true, mood: { sky: 0x4a1a1a, dark: 0.26, weather: 'ash' } },
+    id: 'chiefassayer', part: 3, region: 'road', era: 'black', title: 'The Chief Assayer', blurb: 'everything is weighed', siteX: 1550, facade: 'CASTLE', backdrop: 'hell',
+    sky: 0x4a0d18, darkness: 0.3, h: 70, startY: 50, weather: 'ash', outro: 'assayer_out', after: { ruin: true, mood: { sky: 0x4a1a1a, dark: 0.26, weather: 'ash' } },
     journal: 'On the roof the river presented its bill, and the Chief Assayer was weighed at last. What came out of him was a balance with too many hands. She learned earth, and broke it.',
     bosses: [
-      { id: 'ossian', intro: 'ossian_meet', outro: 'ossian_change', learn: 'earth' },
-      { id: 'angel', intro: 'ossian_angel', outro: 'ossian_down' },
+      { id: 'assayer', intro: 'assayer_meet', outro: 'assayer_change', learn: 'earth' },
+      { id: 'weighed', intro: 'assayer_weighed', outro: 'assayer_down' },
     ],
     segments: [
-      { kind: 'hall', len: 40, events: [{ at: 3, scene: 'ossian_roof', allies: { texture: 'npc_hedra', mode: 'cast', hp: 110, n: 1 }, omen: 'inquisitor', rise: 0 }, { at: 22, wave: ['cultist', 'chainknight'] }] },
+      { kind: 'hall', len: 40, events: [{ at: 3, scene: 'assayer_roof', allies: { texture: 'npc_hedra', mode: 'cast', hp: 110, n: 1 }, omen: 'chiefassayer', rise: 0 }, { at: 22, wave: ['cultist', 'assayguard'] }] },
       { kind: 'arena', len: 66, events: [{ at: 0, checkpoint: true }] },
       { kind: 'hall', len: 20 },
     ],
   },
   {
-    id: 'secondnoon', part: 3, region: 'road', era: 'black', title: 'The Run on the Bank', blurb: 'a whole city running for its money', siteX: 1600, facade: 'PLASTER', backdrop: 'city',
+    id: 'bankrun', part: 3, region: 'road', era: 'black', title: 'The Run on the Bank', blurb: 'a whole city running for its money', siteX: 1600, facade: 'PLASTER', backdrop: 'city',
     sky: 0x2a0d12, darkness: 0.42, h: 80, startY: 56, weather: 'rain', outro: 'second_out', after: { ruin: true, mood: { sky: 0x1f1214, dark: 0.36, weather: 'rain' } },
     journal: 'The Office failed and the capital ran for its money with the river at its heels. Mab held Emeric on a dry fountain. A grey clerk carried a writ up the Office steps, and Emeric gave him a pebble, and she let him pass.',
     segments: [
       { kind: 'street', len: 90, scenery: [{ at: 20, key: 'scn_pilgrims' }, { at: 54, key: 'scn_corpses' }], events: [
         { at: 3, scene: 'second_water', allies: { texture: 'npc_hedra', mode: 'cast', hp: 110, n: 1 }, flood: true, front: true },
-        { at: 30, wave: ['gnawer', 'spawn'], omen: 'secondnoon', rise: 0 },
+        { at: 30, wave: ['gnawer', 'spawn'], omen: 'bankrun', rise: 0 },
         { at: 66, wave: ['gnawer', 'cultist', 'spawn'] },
         { at: 86, endFront: true },
       ] },
@@ -984,14 +984,14 @@ export const CHAPTERS: ChapterDef[] = [
     ],
   },
   {
-    id: 'reborn', part: 3, region: 'road', era: 'black', title: 'The Chancellor', blurb: 'a beautiful morning, and nothing owed', siteX: 1650, facade: 'PLASTER', backdrop: 'city',
-    sky: 0x4a4250, darkness: 0.12, h: 70, startY: 50, outro: 'reborn_out', endsPart: true, after: { mood: { sky: 0x5a5660, dark: 0.08, weather: 'none' } },
+    id: 'chancery', part: 3, region: 'road', era: 'black', title: 'The Chancellor', blurb: 'a beautiful morning, and nothing owed', siteX: 1650, facade: 'PLASTER', backdrop: 'city',
+    sky: 0x4a4250, darkness: 0.12, h: 70, startY: 50, outro: 'chancery_out', endsPart: true, after: { mood: { sky: 0x5a5660, dark: 0.08, weather: 'none' } },
     journal: 'Garrick Thane bought the failed Office\'s paper, every debt in the capital, and paid the river for all of them. The city knelt. Brannoc stood behind him. Only Emeric did not kneel. Hedra says whoever keeps the books at the river\'s mouth holds Thane\'s paper.',
-    bosses: [{ id: 'crowned', intro: 'reborn_meet', outro: 'reborn_stop' }],
+    bosses: [{ id: 'chancellor', intro: 'chancery_meet', outro: 'chancery_stop' }],
     segments: [
       { kind: 'crowd', len: 50, scenery: [{ at: 12, key: 'scn_pilgrims' }, { at: 32, key: 'scn_pilgrims' }], events: [
-        { at: 3, scene: 'reborn_light', allies: { texture: 'npc_hedra', mode: 'cast', hp: 110, n: 1 }, mood: { sky: 0x6a6270, dark: 0.08, weather: 'none' } },
-        { at: 28, omen: 'reborn', rise: 0 },
+        { at: 3, scene: 'chancery_light', allies: { texture: 'npc_hedra', mode: 'cast', hp: 110, n: 1 }, mood: { sky: 0x6a6270, dark: 0.08, weather: 'none' } },
+        { at: 28, omen: 'chancery', rise: 0 },
       ] },
       { kind: 'arena', len: 56, open: true, events: [{ at: 0, checkpoint: true }] },
       { kind: 'crowd', len: 40, scenery: [{ at: 14, key: 'scn_pilgrims' }], events: [{ at: 8, allies: { texture: 'npc_emeric', mode: 'follow', hp: 220, n: 1 } }] },
@@ -1021,7 +1021,7 @@ export const CHAPTERS: ChapterDef[] = [
     ],
   },
   {
-    id: 'marshalgift', part: 4, region: 'west', era: 'black', title: 'The Bailiff\'s Coat', blurb: 'it is that hour, and she has gone on ahead alone', siteX: 140, facade: 'CASTLE', after: { mood: { sky: 0x2a2a30, dark: 0.16 } },
+    id: 'coat', part: 4, region: 'west', era: 'black', title: 'The Bailiff\'s Coat', blurb: 'it is that hour, and she has gone on ahead alone', siteX: 140, facade: 'CASTLE', after: { mood: { sky: 0x2a2a30, dark: 0.16 } },
     sky: 0x12141c, darkness: 0.5, h: 70, startY: 50, outro: 'gift_out',
     journal: 'The river things caught her alone at a ruined chapel, more than she could kill. A dead bailiff was sitting against the altar in his coat, and the Surveyor said it was for her, with a warning. It stops you minding. She put it on.',
     segments: [
@@ -1030,8 +1030,8 @@ export const CHAPTERS: ChapterDef[] = [
         { at: 10, checkpoint: true, scene: 'gift_come', horde: { count: 20, pool: ['shade', 'gnawer', 'gnawer', 'vatthing'], cap: 9, barLeft: 2, barRight: 57, label: 'There are too many. Reach the chapel.' } },
       ] },
       { kind: 'hall', len: 32, events: [
-        { at: 3, checkpoint: true, omen: 'marshalgift', rise: 0 },
-        { at: 14, scene: 'gift_coat', npc: 'npc_marshal', npcOffset: 8, vanish: 'npc_marshal', coat: true },
+        { at: 3, checkpoint: true, omen: 'coat', rise: 0 },
+        { at: 14, scene: 'gift_coat', npc: 'npc_surveyor', npcOffset: 8, vanish: 'npc_surveyor', coat: true },
       ] },
       { kind: 'pass', len: 66, scenery: [{ at: 16, key: 'scn_swords' }], events: [
         { at: 10, checkpoint: true, scene: 'gift_wear', horde: { count: 45, pool: ['shade', 'gnawer', 'vatthing', 'gnawer', 'shade', 'vatthing'], cap: 13, barLeft: 2, barRight: 63, label: 'Put it on. Take it off before it takes you.' } },
@@ -1092,14 +1092,14 @@ export const CHAPTERS: ChapterDef[] = [
     ],
   },
   {
-    id: 'ulmarquay', part: 4, region: 'west', era: 'black', title: 'Brannoc\'s Measure', blurb: 'there is a ship, and there is someone standing between her and it', siteX: 380, facade: 'WOOD', after: { mood: { sky: 0x34343a, dark: 0.1 } },
+    id: 'measure', part: 4, region: 'west', era: 'black', title: 'Brannoc\'s Measure', blurb: 'there is a ship, and there is someone standing between her and it', siteX: 380, facade: 'WOOD', after: { mood: { sky: 0x34343a, dark: 0.1 } },
     sky: 0x2a2c34, darkness: 0.12, h: 70, startY: 50, weather: 'rain', outro: 'quay_out',
     journal: 'Brannoc, who owes the Chancellor everything, stopped her on the quay because he wanted to know if she had got any better since the ice. When he had seen enough, he let the ship go. He said he would like to see it again when it was finished.',
-    bosses: [{ id: 'ulmar_quay', intro: 'quay_ulmar', outro: 'quay_ulmar_down' }],
+    bosses: [{ id: 'brannoc_quay', intro: 'quay_brannoc', outro: 'quay_brannoc_down' }],
     segments: [
       { kind: 'road', len: 34, scenery: [{ at: 18, key: 'scn_cart' }], events: [
         { at: 3, scene: 'quay_walk' },
-        { at: 22, omen: 'ulmarquay', rise: 0 },
+        { at: 22, omen: 'measure', rise: 0 },
       ] },
       { kind: 'arena', len: 64, open: true, events: [{ at: 0, checkpoint: true }] },
       { kind: 'road', len: 18 },
@@ -1196,19 +1196,19 @@ export const CHAPTERS: ChapterDef[] = [
     ],
   },
   {
-    id: 'mothcourt', part: 4, region: 'west', era: 'tam', title: 'The Court of Small Claims', blurb: 'there is a price for the way in, and it is Pell they want to talk to', siteX: 780, facade: 'WOOD', after: { mood: { sky: 0x3a4040, dark: 0.1 } },
+    id: 'smallclaims', part: 4, region: 'west', era: 'pell', title: 'The Court of Small Claims', blurb: 'there is a price for the way in, and it is Pell they want to talk to', siteX: 780, facade: 'WOOD', after: { mood: { sky: 0x3a4040, dark: 0.1 } },
     sky: 0x20261f, darkness: 0.6, haze: 0x3b4238, h: 70, startY: 50, ambient: ['mothguard'], ambientCap: 3, outro: 'court_out',
     journal: 'Pell went alone to the small claims, to ask for the way in. They told Pell what a forged record is, and what happens to one when the forgery is struck. Pell paid what they asked, and has not told anyone what it was.',
     segments: [
       { kind: 'forest', len: 70, webs: true, events: [
-        { at: 3, scene: 'court_tam', omen: 'mothcourt', rise: 0 },
+        { at: 3, scene: 'court_pell', omen: 'smallclaims', rise: 0 },
         { at: 30, wave: ['mothguard', 'mothguard'] },
       ] },
       { kind: 'forest', len: 80, webs: true, events: [
         { at: 2, checkpoint: true, scene: 'court_watched', wave: ['mothguard', 'mothguard'] },
         { at: 44, wave: ['mothguard', 'mothguard', 'mothguard'] },
       ] },
-      { kind: 'hill', len: 44, events: [{ at: 6, checkpoint: true, scene: 'court_queen', npc: 'npc_mothqueen', npcOffset: 16, vanish: 'npc_mothqueen' }] },
+      { kind: 'hill', len: 44, events: [{ at: 6, checkpoint: true, scene: 'court_queen', npc: 'npc_claims', npcOffset: 16, vanish: 'npc_claims' }] },
     ],
   },
   {
@@ -1252,7 +1252,7 @@ export const CHAPTERS: ChapterDef[] = [
       { kind: 'hill', len: 30, events: [{ at: 8, dismiss: true, scene: 'h4_wake', npc: 'npc_emeric', npcOffset: 6 }] },
     ],
   },
-  // ---------------- Part IV, Batch D: The Kept City ----------------
+  // ---------------- Part IV, Batch D: The Escrow ----------------
   {
     id: 'turning', part: 4, region: 'west', era: 'black', title: 'The Turning', blurb: 'an emperor has pledged everything he has', siteX: 1020, facade: 'CASTLE', backdrop: 'hell', after: { ruin: true, mood: { sky: 0x4a0d18, dark: 0.22, weather: 'ash' } },
     sky: 0x3a3a40, darkness: 0.14, h: 70, startY: 50, weather: 'ash', outro: 'turning_out',
@@ -1299,19 +1299,19 @@ export const CHAPTERS: ChapterDef[] = [
     ],
   },
   {
-    id: 'keptcity', part: 4, region: 'west', era: 'black', title: 'The Escrow', blurb: 'the only safe place left, because nothing in it is owned', siteX: 1180, facade: 'PLASTER', backdrop: 'city', bright: true, after: { mood: { sky: 0x8a8a90, dark: 0.02, weather: 'none' } },
-    sky: 0x9a9aa4, darkness: 0.02, h: 70, startY: 50, outro: 'kept_out',
+    id: 'escrow', part: 4, region: 'west', era: 'black', title: 'The Escrow', blurb: 'the only safe place left, because nothing in it is owned', siteX: 1180, facade: 'PLASTER', backdrop: 'city', bright: true, after: { mood: { sky: 0x8a8a90, dark: 0.02, weather: 'none' } },
+    sky: 0x9a9aa4, darkness: 0.02, h: 70, startY: 50, outro: 'escrow_out',
     journal: 'It rose overnight in the river mouth, clean and warm, and everything in it is held in escrow, so the river cannot collect. Everyone will do anything to get in. He offered her a house. Nobody in the Escrow is hungry. Nobody in it has asked about anyone who isn\'t there.',
     segments: [
-      { kind: 'crowd', len: 40, scenery: [{ at: 16, key: 'scn_whitebanner' }, { at: 30, key: 'scn_pilgrims' }], events: [{ at: 3, scene: 'kept_gate', allies: { texture: 'npc_emeric', mode: 'follow', hp: 260, n: 1 } }] },
+      { kind: 'crowd', len: 40, scenery: [{ at: 16, key: 'scn_whitebanner' }, { at: 30, key: 'scn_pilgrims' }], events: [{ at: 3, scene: 'escrow_gate', allies: { texture: 'npc_emeric', mode: 'follow', hp: 260, n: 1 } }] },
       { kind: 'street', len: 80, scenery: [{ at: 14, key: 'scn_whitebanner' }, { at: 38, key: 'scn_fountain' }, { at: 62, key: 'scn_whitebanner' }], events: [
-        { at: 6, scene: 'kept_street' },
-        { at: 36, omen: 'keptcity', rise: 0 },
-        { at: 56, scene: 'kept_hungry' },
+        { at: 6, scene: 'escrow_street' },
+        { at: 36, omen: 'escrow', rise: 0 },
+        { at: 56, scene: 'escrow_hungry' },
       ] },
       { kind: 'garden', len: 50, scenery: [{ at: 24, key: 'scn_palace' }], events: [
-        { at: 6, scene: 'kept_oriel', npc: 'npc_oriel', npcOffset: 10, vanish: 'npc_oriel' },
-        { at: 36, scene: 'kept_thane', npc: 'npc_crowned', npcOffset: 12, vanish: 'npc_crowned' },
+        { at: 6, scene: 'escrow_oriel', npc: 'npc_oriel', npcOffset: 10, vanish: 'npc_oriel' },
+        { at: 36, scene: 'escrow_thane', npc: 'npc_chancellor', npcOffset: 12, vanish: 'npc_chancellor' },
       ] },
       { kind: 'road', len: 20, events: [{ at: 6, dismiss: true }] },
     ],
@@ -1332,8 +1332,8 @@ export const CHAPTERS: ChapterDef[] = [
       ] },
       { kind: 'cells', len: 50, events: [{ at: 3, checkpoint: true, scene: 'audit_roll', npc: 'npc_page', npcOffset: 2, vanish: 'npc_page', mood: { sky: 0x2a1a20, dark: 0.34 } }] },
       { kind: 'dais', len: 56, events: [
-        { at: 6, npc: 'npc_auditor', npcOffset: 28 },
-        { at: 14, checkpoint: true, scene: 'audit_desk', open: true, vanish: 'npc_auditor', mood: { sky: 0x4a0d18, dark: 0.24 } },
+        { at: 6, npc: 'npc_bailiff_small', npcOffset: 28 },
+        { at: 14, checkpoint: true, scene: 'audit_desk', open: true, vanish: 'npc_bailiff_small', mood: { sky: 0x4a0d18, dark: 0.24 } },
       ] },
     ],
   },
@@ -1341,7 +1341,7 @@ export const CHAPTERS: ChapterDef[] = [
     id: 'baddebt', part: 4, region: 'west', era: 'black', title: 'The Bad Debt', blurb: 'he has been living on credit, and they have called it in', siteX: 1340, facade: 'PLASTER', backdrop: 'city', after: { ruin: true, mood: { sky: 0x3a3a40, dark: 0.12, weather: 'ash' } },
     sky: 0x6a4a4a, darkness: 0.12, h: 70, startY: 50, weather: 'ash', outro: 'debt_out',
     journal: 'The voice failed on the great stair, and the crowd looked up. The flood stones went cold one by one as she climbed, and the credit went with them, and so did the magic. The party held the doors. Brannoc had the time of his life. Pell was struck.',
-    bosses: [{ id: 'ulmar_last', intro: 'debt_ulmar', outro: 'debt_ulmar_down' }],
+    bosses: [{ id: 'brannoc_last', intro: 'debt_brannoc', outro: 'debt_brannoc_down' }],
     segments: [
       { kind: 'crowd', len: 44, scenery: [{ at: 14, key: 'scn_whitebanner' }, { at: 28, key: 'scn_pilgrims' }], events: [
         { at: 3, scene: 'debt_voice', allies: { texture: 'npc_hedra', mode: 'cast', hp: 110, n: 1 } },
@@ -1363,7 +1363,7 @@ export const CHAPTERS: ChapterDef[] = [
         { at: 30, wave: ['stonewalker', 'whiterider', 'whiterider'] },
       ] },
       { kind: 'arena', len: 66, open: true, events: [{ at: 0, checkpoint: true, mood: { sky: 0x4a2a2a, dark: 0.14 } }] },
-      { kind: 'road', len: 30, events: [{ at: 6, scene: 'debt_marshal', npc: 'npc_marshal', npcOffset: 9, vanish: 'npc_marshal' }, { at: 22, scene: 'debt_tam' }] },
+      { kind: 'road', len: 30, events: [{ at: 6, scene: 'debt_surveyor', npc: 'npc_surveyor', npcOffset: 9, vanish: 'npc_surveyor' }, { at: 22, scene: 'debt_pell' }] },
     ],
   },
   {
@@ -1371,7 +1371,7 @@ export const CHAPTERS: ChapterDef[] = [
     sky: 0x4a2a2a, darkness: 0.12, h: 70, startY: 50, weather: 'ash', outro: 'one_hill',
     journal: 'There is a hill, with a river, and you can see all the way across.',
     bosses: [
-      { id: 'crowned_fall', intro: 'one_crowned', outro: 'one_crowned_down' },
+      { id: 'chancellor_fall', intro: 'one_chancellor', outro: 'one_chancellor_down' },
       { id: 'thane_man', intro: 'one_thane', outro: 'one_thane_down' },
     ],
     segments: [
@@ -1393,7 +1393,7 @@ export const CHAPTERS: ChapterDef[] = [
     journal: 'Something in the wood behind the Baron\'s keep had been cutting down his hanged and keeping them. It is cut down now too.',
     bosses: [{ id: 'gibbet', intro: 'gibbet_meet', outro: 'gibbet_down' }],
     segments: [
-      { kind: 'forest', len: 56, scenery: [{ at: 8, key: 'scn_gibbet' }, { at: 18, key: 'scn_gallows' }, { at: 28, key: 'scn_gibbet' }, { at: 40, key: 'scn_corpses' }, { at: 48, key: 'scn_gallows' }], events: [
+      { kind: 'forest', len: 56, scenery: [{ at: 8, key: 'scn_gibbet' }, { at: 18, key: 'scn_tollhouse' }, { at: 28, key: 'scn_gibbet' }, { at: 40, key: 'scn_corpses' }, { at: 48, key: 'scn_tollhouse' }], events: [
         { at: 3, scene: 'gibbet_enter' },
         { at: 20, wave: ['crawler', 'crawler'] },
         { at: 40, wave: ['crawler', 'spawn', 'crawler'], hold: true },
@@ -1448,7 +1448,7 @@ export function chapterById(id: ChapterId): ChapterDef {
 export interface StoryProgress {
   cleared: ChapterId[];
   introSeen: boolean;
-  /** the old stones she's stood at (see OMENS in script.ts) */
+  /** the flood stones she's stood at (see OMENS in script.ts) */
   omens: string[];
   /** the spells she has been taught */
   spells: Element[];
@@ -1495,27 +1495,27 @@ export const ROAD_GATES: { region: RegionId; x: number; after: ChapterId; label:
   { region: 'road', x: 130, after: 'inn', label: 'Tollgate palisade' },
   { region: 'road', x: 280, after: 'keep', label: 'The Count\'s border wall' },
   { region: 'road', x: 510, after: 'unmade', label: 'A wall that was not here before' },
-  { region: 'past', x: 130, after: 'gallows', label: 'The crossing chain' },
+  { region: 'past', x: 130, after: 'tollhouse', label: 'The crossing chain' },
   { region: 'past', x: 320, after: 'sold', label: 'Years' },
-  { region: 'past', x: 520, after: 'kestrels', label: 'The reeve\'s orders' },
+  { region: 'past', x: 520, after: 'reevesmen', label: 'The reeve\'s orders' },
   { region: 'past', x: 820, after: 'hundred', label: 'Drusk\'s levee' },
   { region: 'past', x: 1040, after: 'fountain', label: 'The siege lines' },
   { region: 'past', x: 1290, after: 'snow', label: 'A year' },
-  { region: 'past', x: 1600, after: 'rebirth', label: 'The flood line' },
+  { region: 'past', x: 1600, after: 'foreclosure', label: 'The flood line' },
   { region: 'road', x: 660, after: 'forge', label: 'Everything she has not yet remembered' },
-  { region: 'road', x: 1130, after: 'chainknights', label: 'The Chain Knights\' lines' },
-  { region: 'road', x: 1460, after: 'blackmass', label: 'The Tower\'s wall' },
+  { region: 'road', x: 1130, after: 'assayguard', label: 'The Assay Guard\'s lines' },
+  { region: 'road', x: 1460, after: 'accounts', label: 'The Tower\'s wall' },
   { region: 'west', x: 360, after: 'vellamar', label: 'Vellamar\'s sea wall' },
-  { region: 'west', x: 440, after: 'ulmarquay', label: 'The open sea' },
+  { region: 'west', x: 440, after: 'measure', label: 'The open sea' },
   { region: 'west', x: 680, after: 'seakeeps', label: 'The tide line' },
   { region: 'west', x: 1000, after: 'hundredfour', label: 'The way back over' },
-  { region: 'west', x: 1240, after: 'keptcity', label: 'The city wall' },
+  { region: 'west', x: 1240, after: 'escrow', label: 'The city wall' },
 ];
 
 export const GATE_DOOR_H = 5;
 
 /** Pell joins after the inn: a counted wound closes faster. */
-export const hasTam = (cleared: ChapterId[]) => cleared.includes('inn') && !cleared.includes('baddebt');
+export const hasPell = (cleared: ChapterId[]) => cleared.includes('inn') && !cleared.includes('baddebt');
 
 /** a region's look is set by the last level there to leave its mark */
 export function regionMood(region: RegionId, cleared: ChapterId[]): Mood {

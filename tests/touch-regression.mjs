@@ -57,7 +57,7 @@ export async function verifyTouch({ execute, evaluate, waitFor, scene, fingers, 
   await slot('cannon');
   const shot = await count('cannon');
   await tap(USE);
-  assert.equal(await count('cannon'), shot - 1, 'the iron hand fires a shot');
+  assert.equal(await count('cannon'), shot - 1, 'the crossbow fires a shot');
 
   // potions: the button, and a tap on the slot
   await execute(`${r}.hp = 20;`);
@@ -73,7 +73,7 @@ export async function verifyTouch({ execute, evaluate, waitFor, scene, fingers, 
   // the block: a held button, from the side she's facing
   await execute(`const s = ${r}; s.hp = 100; s.invuln = 0; s.hero.guard = 0; s.facing = 1;`);
   await fingers([GUARD]); await pause(150);
-  assert.equal(await evaluate(`${r}.guarding`), true, 'the button holds up the slab');
+  assert.equal(await evaluate(`${r}.guarding`), true, 'the button holds up the blade');
   const blocked = await execute(`const s = ${r}; s.invuln = 0; s.hero.guard = 0; const a = s.hp; s.hurtPlayer(50, s.player.x + 40); const front = a - s.hp; s.invuln = 0; s.hero.guard = 0; const b = s.hp; s.hurtPlayer(50, s.player.x - 40); return [front, b - s.hp];`);
   await fingers([]); await pause(150);
   assert.ok(blocked[0] < 20, `a blow from the front mostly stops: ${blocked[0]}`);
@@ -103,7 +103,7 @@ export async function verifyTouch({ execute, evaluate, waitFor, scene, fingers, 
   await fingers([USE]); await pause(3000); await fingers([]); await pause(150);
   assert.ok(await evaluate(`${r}.stats.mined`) > inLevel, 'the pick works inside a level');
   assert.equal(await execute(`const s = ${r}; const tx = Math.floor(s.player.x / 16); const open = s.canDig(tx, s.level.surface[tx]); const deep = s.canDig(tx, s.level.surface[tx] + 9); return [open, deep].join();`), 'true,false');
-  // what started all this: the Serpent Baron, a crossbow, an iron hand and a potion
+  // what started all this: the Serpent Baron, a crossbow, a cannon shot and a potion
   await entered(`${r}.travel('keep');`);
   await execute(`const s = ${r}; s.director.update = () => {}; s.invuln = 1e6; s.inventory.bolt = 12; s.inventory.cannon = 3; s.inventory.potion = 2; const a = s.level.arena; s.player.body.reset((a.x0 + 6) * 16, a.floorY * 16);`);
   await waitFor(`!!${r}.boss`);
@@ -117,7 +117,7 @@ export async function verifyTouch({ execute, evaluate, waitFor, scene, fingers, 
     return evaluate(`window.__bossHp - ${r}.boss.hp`);
   };
   assert.ok(await hurtBy('bolt') > 0, 'the crossbow hurts the Baron');
-  assert.ok(await hurtBy('cannon') > 0, 'so does the iron hand');
+  assert.ok(await hurtBy('cannon') > 0, 'so does the shot');
   await execute(`${r}.hp = 20;`);
   await tap(POTION);
   assert.ok(await evaluate(`${r}.hp > 20`), 'a potion works mid-fight');

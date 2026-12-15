@@ -1,8 +1,8 @@
 // A bot that can die and can cast. Not a pass or fail: it prints what happened, for a person to read.
 // POGO_SUITE=play node tests/browser-regression.mjs
-// POGO_PLAY_LEVELS=wren,chainknights POGO_PLAY_RUNS=3 POGO_PLAY_CAP=150 POGO_PLAY_LEVEL=14 POGO_PLAY_STONES=12
+// POGO_PLAY_LEVELS=almoner,assayguard POGO_PLAY_RUNS=3 POGO_PLAY_CAP=150 POGO_PLAY_LEVEL=14 POGO_PLAY_STONES=12
 const list = (v, d) => (v ?? d).split(',').filter(Boolean);
-const LEVELS = list(process.env.POGO_PLAY_LEVELS, 'wren,chainknights,inquisitor');
+const LEVELS = list(process.env.POGO_PLAY_LEVELS, 'almoner,assayguard,chiefassayer');
 const MODES = list(process.env.POGO_PLAY_MODES, 'plain,cast');
 const RUNS = Number(process.env.POGO_PLAY_RUNS ?? 3);
 const CAP_S = Number(process.env.POGO_PLAY_CAP ?? 150);
@@ -19,7 +19,7 @@ const FRAME_MS = 1000 / 60;
 
 /** the spells she'd know walking into each level, going by where the script teaches them */
 const ALL_SPELLS = ['fire', 'wind', 'water', 'earth'];
-const KNOWN = { wren: [], chainknights: ['fire'], inquisitor: ['fire', 'wind', 'water'] };
+const KNOWN = { almoner: [], assayguard: ['fire'], chiefassayer: ['fire', 'wind', 'water'] };
 const SHOT_EVERY_S = 24;
 
 export async function verifyPlay({ execute, evaluate, waitFor, scene, screenshot }) {
@@ -114,7 +114,7 @@ export async function verifyPlay({ execute, evaluate, waitFor, scene, screenshot
     await execute(`${r}.dialogue.finish();
       const { xpToNext } = await import('/src/game/realm/hero.ts');
       let xp = 0; for (let l = 1; l < ${HERO_LEVEL}; l++) xp += xpToNext(l);
-      const s = ${r}; s.hero.xp = xp; s.hero.recompute(); s.story.spells = ${JSON.stringify(KNOWN[id] ?? ALL_SPELLS)}; s.story.spell = s.story.spells[0]; s.story.coat = ${mode === 'coat' && id !== 'marshalgift' ? 'true' : 'false'};
+      const s = ${r}; s.hero.xp = xp; s.hero.recompute(); s.story.spells = ${JSON.stringify(KNOWN[id] ?? ALL_SPELLS)}; s.story.spell = s.story.spells[0]; s.story.coat = ${mode === 'coat' && id !== 'coat' ? 'true' : 'false'};
       s.story.omens = Array.from({ length: ${STONES} }, (_, i) => 'bot' + i);`);
     if (LATE) await execute(`const s = ${r}; const { CHAPTER_ORDER } = await import('/src/game/story/chapters.ts'); s.story.cleared = CHAPTER_ORDER.slice(0, CHAPTER_ORDER.indexOf('${id}')); s.story.rage = ${LATE}; s.sword = 2;`);
     await entered(`${r}.quickTravel('${id}');`);

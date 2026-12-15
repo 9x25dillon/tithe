@@ -364,7 +364,7 @@ export function bakeArt(scene: Phaser.Scene): void {
       else if (roll < 0.66) gallows(ctx, x, y, 1.3 + rand());
       else impaled(ctx, x, y, 1.2 + rand());
     }
-    // a slab of iron, driven into the ground under the sun
+    // a slab of iron, driven into the ground under the sun (the Calling's gibbet)
     ctx.fillStyle = '#050204';
     ctx.beginPath(); ctx.moveTo(cx - 13, 470); ctx.lineTo(cx - 15, 270); ctx.lineTo(cx, 250); ctx.lineTo(cx + 15, 270); ctx.lineTo(cx + 13, 470); ctx.fill();
     ctx.fillRect(cx - 36, 262, 72, 10); ctx.fillRect(cx - 5, 226, 10, 40);

@@ -101,7 +101,7 @@ export const TILE_INFO: Record<number, TileInfo> = {
   [T.OIL]: { name: 'Spilled Oil', solid: false, hardness: Infinity, minPick: 99, color: [0x000000, 0x2a2410] },
   [T.ROPE]: { name: 'Rope', solid: false, hardness: Infinity, minPick: 99, color: [0x000000, 0xb09a6b] },
   [T.ROTTEN]: { name: 'Rotten Boards', solid: true, hardness: Infinity, minPick: 99, color: [0x241d13, 0x3a3020] },
-  [T.OLDSTONE]: { name: 'Old Stone', solid: false, hardness: Infinity, minPick: 99, light: 70, color: [0x1d242c, 0x6fc3b2] },
+  [T.OLDSTONE]: { name: 'Flood Stone', solid: false, hardness: Infinity, minPick: 99, light: 70, color: [0x1d242c, 0x6fc3b2] },
   [T.BOUGH]: { name: 'Bough', solid: true, hardness: Infinity, minPick: 99, color: [0x1d1610, 0x3a2c1c] },
   [T.DECK]: { name: 'Deck', solid: true, hardness: Infinity, minPick: 99, color: [0x24180e, 0x4a3522] },
   [T.RAISED]: { name: 'Raised Stone', solid: true, hardness: Infinity, minPick: 99, color: [0x2a2620, 0x5a5346] },

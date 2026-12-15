@@ -2,20 +2,20 @@ import Phaser from 'phaser';
 import type { RealmEnemyId } from './realmEnemies';
 
 /**
- * Part I's Votaries. Each is a small state machine driven through a narrow
+ * The defaulters and the rest of what the story fights. Each is a small state machine driven through a narrow
  * context (where the player is, how to spawn hazards and minions, the arena
  * bounds) so RealmScene only owns the plumbing.
  *
  *   Serpent Baron  slither -> coil -> lunge -> spent (open to hits, +50%);
  *                  spits a venom fan from half health; calls two hunters at half
  *   Duelists       stalk -> windup -> lunge -> recover (open to hits, +50%). Some parry from the front
- *                  until they've struck, some shake the floor as they land. Thane and Ulmar can't be
+ *                  until they've struck, some shake the floor as they land. Thane and Harrow can't be
  *                  beaten: their fights end by script, at a health floor or after you've survived long enough.
- *   Sister Wren    hover (out of reach, bolts land) -> dive -> spent on the floor (open, +50%); calls the Flock at 2/3 and 1/3
- *   Mire Count     crawl -> rear -> slam (acid waves along the floor) -> stuck (open, +50%);
+ *   The Almoner    hover (out of reach, bolts land) -> dive -> spent on the floor (open, +50%); calls the Flock at 2/3 and 1/3
+ *   Mire Assessor  crawl -> rear -> slam (acid waves along the floor) -> stuck (open, +50%);
  *                  his front is armoured unless stuck; sheds spawn at 2/3 and 1/3 health
  */
-export type BossId = 'tithetaker' | 'gibbet' | 'carrion' | 'bellmaw' | 'baron' | 'count' | 'dunmore' | 'champion' | 'emeric' | 'thane' | 'ulmar' | 'corven' | 'vasht' | 'thane_true' | 'houndlord' | 'ulmar_wood' | 'wren' | 'sett' | 'ossian' | 'angel' | 'crowned' | 'guest' | 'ulmar_quay' | 'seaarm' | 'seaarm2' | 'seahead' | 'kesh' | 'keshgrown' | 'ulmar_last' | 'crowned_fall' | 'thane_man';
+export type BossId = 'tithetaker' | 'gibbet' | 'carrion' | 'bellmaw' | 'baron' | 'count' | 'dunmore' | 'champion' | 'emeric' | 'thane' | 'harrow' | 'corven' | 'vasht' | 'thane_true' | 'varrick' | 'forfeit' | 'almoner' | 'sett' | 'assayer' | 'weighed' | 'chancellor' | 'guest' | 'brannoc_quay' | 'seaarm' | 'seaarm2' | 'seahead' | 'kesh' | 'keshgrown' | 'brannoc_last' | 'chancellor_fall' | 'thane_man';
 
 export interface BossDef {
   id: BossId;
@@ -67,17 +67,17 @@ export const DUELISTS: Partial<Record<BossId, DuelistDef>> = {
   vasht: { walk: 70, reach: 210, windupMs: 680, lungeSpeed: 460, lungeMs: 460, recoverMs: 1500, parries: false, shock: true, flurry: 2 },
   thane_true: { walk: 155, reach: 230, windupMs: 320, lungeSpeed: 600, lungeMs: 300, recoverMs: 1000, parries: true, shock: false, flurry: 3 },
   sett: { walk: 165, reach: 230, windupMs: 300, lungeSpeed: 640, lungeMs: 300, recoverMs: 900, parries: true, shock: false, flurry: 3 },
-  ossian: { walk: 60, reach: 170, windupMs: 700, lungeSpeed: 420, lungeMs: 320, recoverMs: 1500, parries: false, shock: false, flurry: 1, pack: 'penitent' },
-  crowned: { walk: 120, reach: 320, windupMs: 300, lungeSpeed: 720, lungeMs: 320, recoverMs: 600, parries: true, shock: false, flurry: 3 },
-  houndlord: { walk: 135, reach: 240, windupMs: 460, lungeSpeed: 620, lungeMs: 340, recoverMs: 1300, parries: false, shock: true, flurry: 2, pack: 'hound' },
-  ulmar_wood: { walk: 110, reach: 300, windupMs: 460, lungeSpeed: 640, lungeMs: 420, recoverMs: 650, parries: false, shock: true, flurry: 2 },
+  assayer: { walk: 60, reach: 170, windupMs: 700, lungeSpeed: 420, lungeMs: 320, recoverMs: 1500, parries: false, shock: false, flurry: 1, pack: 'penitent' },
+  chancellor: { walk: 120, reach: 320, windupMs: 300, lungeSpeed: 720, lungeMs: 320, recoverMs: 600, parries: true, shock: false, flurry: 3 },
+  varrick: { walk: 135, reach: 240, windupMs: 460, lungeSpeed: 620, lungeMs: 340, recoverMs: 1300, parries: false, shock: true, flurry: 2, pack: 'hound' },
+  forfeit: { walk: 110, reach: 300, windupMs: 460, lungeSpeed: 640, lungeMs: 420, recoverMs: 650, parries: false, shock: true, flurry: 2 },
   kesh: { walk: 110, reach: 200, windupMs: 440, lungeSpeed: 540, lungeMs: 320, recoverMs: 1100, parries: true, shock: false, flurry: 2 },
-  ulmar_last: { walk: 105, reach: 280, windupMs: 500, lungeSpeed: 620, lungeMs: 400, recoverMs: 1200, parries: false, shock: true, flurry: 2 },
-  crowned_fall: { walk: 125, reach: 280, windupMs: 400, lungeSpeed: 640, lungeMs: 300, recoverMs: 1200, parries: true, shock: true, flurry: 2 },
+  brannoc_last: { walk: 105, reach: 280, windupMs: 500, lungeSpeed: 620, lungeMs: 400, recoverMs: 1200, parries: false, shock: true, flurry: 2 },
+  chancellor_fall: { walk: 125, reach: 280, windupMs: 400, lungeSpeed: 640, lungeMs: 300, recoverMs: 1200, parries: true, shock: true, flurry: 2 },
   thane_man: { walk: 100, reach: 190, windupMs: 520, lungeSpeed: 460, lungeMs: 300, recoverMs: 1300, parries: false, shock: false, flurry: 1 },
   guest: { walk: 95, reach: 190, windupMs: 480, lungeSpeed: 500, lungeMs: 320, recoverMs: 1300, parries: false, shock: false, flurry: 2 },
-  ulmar_quay: { walk: 105, reach: 280, windupMs: 500, lungeSpeed: 600, lungeMs: 400, recoverMs: 1100, parries: false, shock: true, flurry: 2 },
-  ulmar: { walk: 100, reach: 300, windupMs: 500, lungeSpeed: 620, lungeMs: 420, recoverMs: 700, parries: false, shock: true, flurry: 2 },
+  brannoc_quay: { walk: 105, reach: 280, windupMs: 500, lungeSpeed: 600, lungeMs: 400, recoverMs: 1100, parries: false, shock: true, flurry: 2 },
+  harrow: { walk: 100, reach: 300, windupMs: 500, lungeSpeed: 620, lungeMs: 420, recoverMs: 700, parries: false, shock: true, flurry: 2 },
 };
 
 export const BOSSES: Record<BossId, BossDef> = {
@@ -94,24 +94,24 @@ export const BOSSES: Record<BossId, BossDef> = {
   corven: { id: 'corven', name: 'Sir Corven', texture: 'boss_corven', hp: 760, contactDamage: 15 },
   vasht: { roar: 'He stops guarding. He has decided to die well.', id: 'vasht', name: 'General Vasht', texture: 'boss_vasht', hp: 1250, contactDamage: 18 },
   thane_true: { id: 'thane_true', name: 'Brannoc, the Duchy\'s Champion', texture: 'boss_champion', hp: 1250, contactDamage: 16 },
-  houndlord: { roar: 'It goes down on all fours, and stays there.', id: 'houndlord', name: 'Varrick, the First Bailiff', texture: 'boss_houndlord', hp: 1200, contactDamage: 18 },
-  ulmar_wood: { id: 'ulmar_wood', name: 'The Forfeit', texture: 'boss_ulmar', hp: 9000, contactDamage: 24, surviveMs: 22_000 },
+  varrick: { roar: 'It goes down on all fours, and stays there.', id: 'varrick', name: 'Varrick, the First Bailiff', texture: 'boss_varrick', hp: 1200, contactDamage: 18 },
+  forfeit: { id: 'forfeit', name: 'The Forfeit', texture: 'boss_harrow', hp: 9000, contactDamage: 24, surviveMs: 22_000 },
   sett: { roar: 'He laughs, and the chain on his arm goes slack.', id: 'sett', name: 'Sett', texture: 'boss_sett', hp: 1300, contactDamage: 18 },
-  ossian: { id: 'ossian', name: 'The Chief Assayer', texture: 'npc_ossian', hp: 700, contactDamage: 14 },
-  angel: { roar: 'Every hand opens.', id: 'angel', name: 'What the Assayer Weighed', texture: 'boss_angel', hp: 2000, contactDamage: 24 },
-  crowned: { id: 'crowned', name: 'The Chancellor', texture: 'npc_crowned', hp: 99999, contactDamage: 22, surviveMs: 30_000 },
-  wren: { roar: 'Her wings come apart into names.', id: 'wren', name: 'The Almoner', texture: 'boss_wren', hp: 1500, contactDamage: 21 },
+  assayer: { id: 'assayer', name: 'The Chief Assayer', texture: 'npc_assayer', hp: 700, contactDamage: 14 },
+  weighed: { roar: 'Every hand opens.', id: 'weighed', name: 'What the Assayer Weighed', texture: 'boss_weighed', hp: 2000, contactDamage: 24 },
+  chancellor: { id: 'chancellor', name: 'The Chancellor', texture: 'npc_chancellor', hp: 99999, contactDamage: 22, surviveMs: 30_000 },
+  almoner: { roar: 'Her wings come apart into names.', id: 'almoner', name: 'The Almoner', texture: 'boss_almoner', hp: 1500, contactDamage: 21 },
   kesh: { id: 'kesh', name: 'Kesh Adur, Emperor of the Ashkar', texture: 'boss_kesh', hp: 1000, contactDamage: 18 },
   keshgrown: { roar: 'Every face it has starts talking at once.', id: 'keshgrown', name: 'What He Spent It On', texture: 'boss_keshgrown', hp: 1100, contactDamage: 24 },
-  ulmar_last: { id: 'ulmar_last', name: 'Brannoc, Out of Debt', texture: 'boss_champion', hp: 1700, contactDamage: 22 },
-  crowned_fall: { id: 'crowned_fall', name: 'The Chancellor', texture: 'npc_crowned', hp: 1500, contactDamage: 20 },
+  brannoc_last: { id: 'brannoc_last', name: 'Brannoc, Out of Debt', texture: 'boss_champion', hp: 1700, contactDamage: 22 },
+  chancellor_fall: { id: 'chancellor_fall', name: 'The Chancellor', texture: 'npc_chancellor', hp: 1500, contactDamage: 20 },
   thane_man: { id: 'thane_man', name: 'Garrick Thane', texture: 'boss_thane', hp: 900, contactDamage: 14 },
   seaarm: { id: 'seaarm', name: 'Something in the Water', texture: 'boss_seaarm', hp: 600, contactDamage: 20 },
   seaarm2: { id: 'seaarm2', name: 'Another Part of It', texture: 'boss_seaarm', hp: 700, contactDamage: 22 },
   seahead: { roar: 'The sea goes quiet around it.', id: 'seahead', name: 'What the Sea Keeps', texture: 'boss_seahead', hp: 1500, contactDamage: 26 },
   guest: { id: 'guest', name: 'A Guest of the House', texture: 'boss_guest', hp: 900, contactDamage: 16 },
-  ulmar_quay: { id: 'ulmar_quay', name: 'Brannoc, the Chancellor\'s Sword', texture: 'boss_champion', hp: 1500, contactDamage: 22 },
-  ulmar: { id: 'ulmar', name: 'Lord Harrow, Forfeit', texture: 'boss_ulmar', hp: 9000, contactDamage: 24, surviveMs: 36_000 },
+  brannoc_quay: { id: 'brannoc_quay', name: 'Brannoc, the Chancellor\'s Sword', texture: 'boss_champion', hp: 1500, contactDamage: 22 },
+  harrow: { id: 'harrow', name: 'Lord Harrow, Forfeit', texture: 'boss_harrow', hp: 9000, contactDamage: 24, surviveMs: 36_000 },
 };
 
 export interface HazardSpec {
@@ -152,8 +152,8 @@ export interface BossState {
 }
 
 /** where each one starts, and where it goes back to after it's been knocked off its stance */
-const FIRST: Record<BossId, string> = { tithetaker: 'stalk', gibbet: 'hover', carrion: 'stalk', bellmaw: 'crawl', kesh: 'stalk', keshgrown: 'crawl', ulmar_last: 'stalk', crowned_fall: 'stalk', thane_man: 'stalk', seaarm: 'crawl', seaarm2: 'crawl', seahead: 'hover', guest: 'stalk', ulmar_quay: 'stalk', baron: 'slither', count: 'crawl', dunmore: 'stalk', champion: 'stalk', emeric: 'stalk', thane: 'stalk', ulmar: 'stalk', corven: 'stalk', vasht: 'stalk', thane_true: 'stalk', houndlord: 'stalk', ulmar_wood: 'stalk', wren: 'hover', sett: 'stalk', ossian: 'stalk', angel: 'hover', crowned: 'stalk' };
-const FLYERS = new Set<BossId>(['wren', 'angel', 'seahead', 'gibbet']);
+const FIRST: Record<BossId, string> = { tithetaker: 'stalk', gibbet: 'hover', carrion: 'stalk', bellmaw: 'crawl', kesh: 'stalk', keshgrown: 'crawl', brannoc_last: 'stalk', chancellor_fall: 'stalk', thane_man: 'stalk', seaarm: 'crawl', seaarm2: 'crawl', seahead: 'hover', guest: 'stalk', brannoc_quay: 'stalk', baron: 'slither', count: 'crawl', dunmore: 'stalk', champion: 'stalk', emeric: 'stalk', thane: 'stalk', harrow: 'stalk', corven: 'stalk', vasht: 'stalk', thane_true: 'stalk', varrick: 'stalk', forfeit: 'stalk', almoner: 'hover', sett: 'stalk', assayer: 'stalk', weighed: 'hover', chancellor: 'stalk' };
+const FLYERS = new Set<BossId>(['almoner', 'weighed', 'seahead', 'gibbet']);
 
 export function createBoss(def: BossDef, sprite: Phaser.Physics.Arcade.Sprite): BossState {
   return { def, sprite, hp: def.hp, phase: FIRST[def.id], timer: 2000, data: { summons: 0, fire: 1200 } };
@@ -337,8 +337,8 @@ export function updateBoss(b: BossState, ctx: BossCtx, dt: number): void {
   }
 }
 
-const WREN_HOVER_PX = 150;
-const WREN_DIVE_SPEED = 640;
+const ALMONER_HOVER_PX = 150;
+const ALMONER_DIVE_SPEED = 640;
 
 function updateWren(b: BossState, ctx: BossCtx, bd: Phaser.Physics.Arcade.Body): void {
   const { player, arena } = ctx;
@@ -346,13 +346,13 @@ function updateWren(b: BossState, ctx: BossCtx, bd: Phaser.Physics.Arcade.Body):
   const threshold = b.data.summons === 0 ? (b.def.hp * 2) / 3 : b.data.summons === 1 ? b.def.hp / 3 : -1;
   if (b.hp <= threshold) {
     b.data.summons += 1;
-    if (b.def.id !== 'seahead') ctx.float(b.sprite.x, b.sprite.y - 90, b.def.id === 'angel' ? 'COME AND BE WEIGHED.' : b.def.id === 'gibbet' ? 'Some of them drop off her, and crawl.' : 'Come, my dears.', '#c4b5fd');
-    for (const dir of [-1, 1]) ctx.summon(b.def.id === 'seahead' ? 'drowned' : b.def.id === 'angel' ? 'gnawer' : b.def.id === 'gibbet' ? 'crawler' : 'paleflock', Phaser.Math.Clamp(b.sprite.x + dir * 160, arena.x0 + 48, arena.x1 - 48), floor - 120);
+    if (b.def.id !== 'seahead') ctx.float(b.sprite.x, b.sprite.y - 90, b.def.id === 'weighed' ? 'COME AND BE WEIGHED.' : b.def.id === 'gibbet' ? 'Some of them drop off her, and crawl.' : 'Come, my dears.', '#c4b5fd');
+    for (const dir of [-1, 1]) ctx.summon(b.def.id === 'seahead' ? 'drowned' : b.def.id === 'weighed' ? 'gnawer' : b.def.id === 'gibbet' ? 'crawler' : 'paleflock', Phaser.Math.Clamp(b.sprite.x + dir * 160, arena.x0 + 48, arena.x1 - 48), floor - 120);
   }
   if (b.phase === 'hover') {
     bd.setAllowGravity(false);
     const toX = player.x - b.sprite.x;
-    const toY = floor - WREN_HOVER_PX - b.sprite.y;
+    const toY = floor - ALMONER_HOVER_PX - b.sprite.y;
     bd.setVelocity(Phaser.Math.Clamp(toX * 1.6, -210, 210), Phaser.Math.Clamp(toY * 3, -260, 260) + Math.sin(b.timer / 140) * 26);
     b.sprite.setFlipX(toX < 0);
     if (b.timer <= 0) {
@@ -362,7 +362,7 @@ function updateWren(b: BossState, ctx: BossCtx, bd: Phaser.Physics.Arcade.Body):
       b.sprite.setTint(0xfde68a);
       ctx.glint(b.sprite.x, b.sprite.y - b.sprite.height * 0.5);
       // a wave of light along the floor: jump it, or put stone in its way
-      if (b.def.id === 'angel' || b.def.id === 'seahead') {
+      if (b.def.id === 'weighed' || b.def.id === 'seahead') {
         const dir = player.x < b.sprite.x ? -1 : 1;
         ctx.hazard({ x: b.sprite.x + dir * 30, y: floor - 12, texture: b.def.id === 'seahead' ? 'fx_acid_wave' : 'fx_holy', vx: dir * 300, vy: 0, damage: 15, lifespanMs: 2400, solidStops: true });
       }
@@ -376,7 +376,7 @@ function updateWren(b: BossState, ctx: BossCtx, bd: Phaser.Physics.Arcade.Body):
       b.phase = 'lunge';
       b.timer = 900;
       b.sprite.clearTint();
-      bd.setVelocity((dx / d) * WREN_DIVE_SPEED, (dy / d) * WREN_DIVE_SPEED);
+      bd.setVelocity((dx / d) * ALMONER_DIVE_SPEED, (dy / d) * ALMONER_DIVE_SPEED);
     }
   } else if (b.phase === 'lunge') {
     if (bd.blocked.down || b.sprite.y >= floor || b.timer <= 0) {
@@ -483,7 +483,7 @@ function updateDuelist(b: BossState, ctx: BossCtx, d: DuelistDef, toward: number
 /** a gale catches them off balance: a guard comes down, and a flyer comes down with it. Things that are only to be survived don't care. */
 export function galeBoss(b: BossState): boolean {
   if (b.def.surviveMs || b.def.floor) return false;
-  if (b.def.id === 'wren' || b.def.id === 'angel' || b.def.id === 'seahead') {
+  if (b.def.id === 'almoner' || b.def.id === 'weighed' || b.def.id === 'seahead') {
     if (b.phase !== 'hover' && b.phase !== 'windup') return false;
     b.phase = 'lunge';
     b.timer = 900;

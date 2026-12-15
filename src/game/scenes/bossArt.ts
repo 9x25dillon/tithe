@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 
 /**
- * The Votaries and the things the story fights, drawn to be looked at and regretted. Everything is
+ * The defaulters and the other things the story fights, drawn to be looked at and regretted. Everything is
  * painted from shapes here and then inked (outline, hatching, old blood) by `make`. No images.
  *
  * The shapes lean on a few habits: meat that sags (a dark underside, a wet highlight), too many
@@ -209,9 +209,9 @@ export function drawBosses(make: Make): void {
     g.fillStyle(0x5c0508, 1).fillRect(52, 20, 7, 30);
   });
 
-  // Ulmar the Horned: flayed to the muscle, the skull showing through the snout, a mouth that opens sideways
+  // Lord Harrow, forfeit: flayed to the muscle, the skull showing through the snout, a mouth that opens sideways
   reseed(41);
-  make('boss_ulmar', 96, 120, (g) => {
+  make('boss_harrow', 96, 120, (g) => {
     g.fillStyle(0x1a0806, 1).fillRect(20, 90, 22, 30).fillRect(56, 90, 22, 30);
     g.fillStyle(0xe7dfc8, 1).fillTriangle(20, 120, 24, 112, 28, 120).fillTriangle(70, 120, 74, 112, 78, 120); // hooves split to claws
     meat(g, 48, 62, 72, 68, 0x5c1a12);
@@ -240,7 +240,7 @@ export function drawBosses(make: Make): void {
 
   // The First Bailiff: a drowned clerk in a coat that never dried, a slate in one hand, a smile further back than a mouth goes
   reseed(43);
-  make('boss_houndlord', 70, 90, (g) => {
+  make('boss_varrick', 70, 90, (g) => {
     g.fillStyle(0x0c0a09, 1).fillRect(22, 70, 9, 20).fillRect(39, 70, 9, 20); // boots full of river
     // the coat, wet to the shoulders, weed in the hem
     g.fillStyle(0x1e2a26, 1).fillTriangle(8, 84, 35, 20, 62, 84);
@@ -270,7 +270,7 @@ export function drawBosses(make: Make): void {
 
   // The Almoner: wings made of the names she bought, a grey habit, a purse that never empties, and a kind face with the eyes cut out
   reseed(53);
-  make('boss_wren', 88, 70, (g) => {
+  make('boss_almoner', 88, 70, (g) => {
     for (const side of [-1, 1]) {
       const cx = 44;
       g.lineStyle(1.5, 0xd6cfb8, 1); // the ribs of the wing, drawn from a child's bones
@@ -303,7 +303,7 @@ export function drawBosses(make: Make): void {
   // What the Assayer Weighed: a balance as wide as the hall, hands spilling out of both pans, a body of everyone he weighed,
   // and at the top, where a head should be, a brass weight with a ring of coin eyes
   reseed(59);
-  make('boss_angel', 130, 120, (g) => {
+  make('boss_weighed', 130, 120, (g) => {
     g.lineStyle(4, 0x8a6a2a, 1).lineBetween(8, 22, 122, 22); // the beam
     g.fillStyle(0xb08a3a, 1).fillCircle(65, 22, 5);
     for (const side of [-1, 1]) {
@@ -659,7 +659,7 @@ export function drawBosses(make: Make): void {
     });
   }
 
-  // Noon-Gnawer: a mouth that grew a body because it needed legs to reach things
+  // Silt-Gnawer: a mouth that grew a body because it needed legs to reach things
   for (const [key, step] of [['realm_gnawer', 0], ['realm_gnawer_w', 1]] as const) {
     reseed(219);
     make(key, 38, 40, (g) => {
@@ -678,7 +678,7 @@ export function drawBosses(make: Make): void {
     });
   }
 
-  // Votary Spawn: a grub of the Noon's leftovers, eyes all down its length
+  // Silt Spawn: a grub of what the Calling left, eyes all down its length
   for (const [key, squash] of [['realm_spawn', 0], ['realm_spawn_w', 1]] as const) {
     reseed(223);
     make(key, 30, 24, (g) => {

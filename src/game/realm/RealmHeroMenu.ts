@@ -60,6 +60,6 @@ export class RealmHeroMenu {
       { label: `Max HP +${st.maxHpBonus} · damage ×${st.damageMult.toFixed(2)} · crit ${Math.round(st.critChance * 100)}%` },
       { label: `Guard pips ${hero.guard}/${st.guardPips} · revives ${hero.revivesLeft}/${st.revives}` },
     ];
-    return { ...base, title: 'YSRA VANE', subtitle: 'Born under a gallows. Marked for the Tithe.', rows };
+    return { ...base, title: 'YSRA VANE', subtitle: 'Drawn for the river at twelve. Paid for by someone else.', rows };
   }
 }

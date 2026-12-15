@@ -5,7 +5,7 @@ import type { ItemId } from './items';
  * off-screen by depth and time of day; men-at-arms mostly come from a
  * level's authored waves (see story/chapters.ts).
  */
-export type RealmEnemyId = 'slime' | 'crawler' | 'shade' | 'eel' | 'thug' | 'soldier' | 'hunter' | 'guard' | 'spawn' | 'hound' | 'houndknight' | 'gnawer' | 'stonewalker' | 'whiterider' | 'mothguard' | 'corsair' | 'drowned' | 'ashkar' | 'ashkarbow' | 'warbeast' | 'vatthing' | 'paleflock' | 'chainknight' | 'penitent' | 'rat' | 'cultist';
+export type RealmEnemyId = 'slime' | 'crawler' | 'shade' | 'eel' | 'thug' | 'soldier' | 'hunter' | 'guard' | 'spawn' | 'hound' | 'houndknight' | 'gnawer' | 'stonewalker' | 'whiterider' | 'mothguard' | 'corsair' | 'drowned' | 'ashkar' | 'ashkarbow' | 'warbeast' | 'vatthing' | 'paleflock' | 'assayguard' | 'penitent' | 'rat' | 'cultist';
 
 /** hop: leaps at you · walk: closes, warns, strikes (only the strike hurts), jumps walls · fly: drifts at you · swim: only moves through water · shoot: keeps its distance and fires */
 export type RealmEnemyAi = 'hop' | 'walk' | 'fly' | 'swim' | 'shoot';
@@ -36,7 +36,7 @@ export const REALM_ENEMIES: Record<RealmEnemyId, RealmEnemyDef> = {
   guard: { id: 'guard', name: 'Castle Guard', texture: 'realm_guard', hp: 90, damage: 17, speed: 75, ai: 'walk', phasing: false, drop: 'iron', dropMax: 1 },
   hound: { id: 'hound', name: 'War Hound', texture: 'realm_hound', hp: 22, damage: 9, speed: 170, ai: 'hop', phasing: false, drop: 'bone', dropMax: 1 },
   houndknight: { id: 'houndknight', name: 'Hound Knight', texture: 'realm_houndknight', hp: 76, damage: 15, speed: 95, ai: 'walk', phasing: false, drop: 'iron', dropMax: 1 },
-  gnawer: { id: 'gnawer', name: 'Noon-Gnawer', texture: 'realm_gnawer', hp: 58, damage: 15, speed: 115, ai: 'walk', phasing: false, drop: 'ecto', dropMax: 1 },
+  gnawer: { id: 'gnawer', name: 'Silt-Gnawer', texture: 'realm_gnawer', hp: 58, damage: 15, speed: 115, ai: 'walk', phasing: false, drop: 'ecto', dropMax: 1 },
   // out of the stories, and they don't know the stories are over
   stonewalker: { id: 'stonewalker', name: 'Something from a Story', texture: 'realm_stonewalker', hp: 130, damage: 20, speed: 76, ai: 'walk', phasing: false, drop: 'ecto', dropMax: 2 },
   whiterider: { id: 'whiterider', name: 'Rider in White', texture: 'realm_whiterider', hp: 100, damage: 18, speed: 96, ai: 'walk', phasing: false, drop: 'iron', dropMax: 1 },
@@ -50,10 +50,10 @@ export const REALM_ENEMIES: Record<RealmEnemyId, RealmEnemyDef> = {
   vatthing: { id: 'vatthing', name: 'Vat-Grown', texture: 'realm_vatthing', hp: 150, damage: 21, speed: 72, ai: 'walk', phasing: false, drop: 'ecto', dropMax: 2 },
   // grown people, once: the wood has been at them a long time
   paleflock: { id: 'paleflock', name: 'Pale Flock', texture: 'realm_paleflock', hp: 46, damage: 13, speed: 130, ai: 'fly', phasing: true, drop: 'ecto', dropMax: 1 },
-  chainknight: { id: 'chainknight', name: 'Assay Guard', texture: 'realm_chainknight', hp: 96, damage: 17, speed: 82, ai: 'walk', phasing: false, drop: 'iron', dropMax: 1 },
+  assayguard: { id: 'assayguard', name: 'Assay Guard', texture: 'realm_assayguard', hp: 96, damage: 17, speed: 82, ai: 'walk', phasing: false, drop: 'iron', dropMax: 1 },
   penitent: { id: 'penitent', name: 'Penitent', texture: 'realm_penitent', hp: 32, damage: 10, speed: 112, ai: 'walk', phasing: false, drop: 'gel', dropMax: 1 },
   rat: { id: 'rat', name: 'Plague Rat', texture: 'realm_rat', hp: 14, damage: 7, speed: 150, ai: 'hop', phasing: false, drop: 'bone', dropMax: 1 },
-  cultist: { id: 'cultist', name: 'Noon Cultist', texture: 'realm_cultist', hp: 52, damage: 15, speed: 104, ai: 'walk', phasing: false, drop: 'ecto', dropMax: 1 },
+  cultist: { id: 'cultist', name: 'Witness Cultist', texture: 'realm_cultist', hp: 52, damage: 15, speed: 104, ai: 'walk', phasing: false, drop: 'ecto', dropMax: 1 },
   spawn: { id: 'spawn', name: 'Silt Spawn', texture: 'realm_spawn', hp: 28, damage: 12, speed: 100, ai: 'hop', phasing: false, drop: 'ecto', dropMax: 1 },
 };
 
