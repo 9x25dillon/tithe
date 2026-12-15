@@ -2,12 +2,12 @@
  * The Tithe's cast and every word they say. All dialogue is original to this
  * game. Parts II to IV add their scenes here.
  */
-export type CastId = 'narrator' | 'ysra' | 'tam' | 'bailiff' | 'thug' | 'baron' | 'townsman' | 'osric' | 'lisbet' | 'count' | 'unspoken' | 'cinder' | 'auditor' | 'murrain' | 'crowned' | 'dunmore' | 'sabet' | 'hask' | 'emeric' | 'thane' | 'ulmar' | 'duke' | 'boy' | 'corven' | 'vasht' | 'kestrel' | 'oriel' | 'lord' | 'bram' | 'nell' | 'king' | 'marshal' | 'varrick' | 'wren' | 'hedra' | 'sett' | 'ansa' | 'mab' | 'ossian' | 'cultist' | 'prisoner' | 'angel' | 'verel' | 'crownsman' | 'tull' | 'aune' | 'mothqueen' | 'kesh' | 'pilgrim' | 'patient' | 'mother' | 'lene' | 'harrow' | 'forfeit' | 'surveyor' | 'reckoner';
+export type CastId = 'narrator' | 'ysra' | 'pell' | 'bailiff' | 'thug' | 'baron' | 'townsman' | 'osric' | 'lisbet' | 'count' | 'chancellor' | 'dunmore' | 'sabet' | 'hask' | 'emeric' | 'thane' | 'brannoc' | 'duke' | 'boy' | 'corven' | 'vasht' | 'drusker' | 'oriel' | 'lord' | 'bram' | 'nell' | 'surveyor' | 'varrick' | 'almoner' | 'hedra' | 'sett' | 'ansa' | 'mab' | 'assayer' | 'cultist' | 'prisoner' | 'weighed' | 'verel' | 'rider' | 'tull' | 'aune' | 'claims' | 'kesh' | 'pilgrim' | 'patient' | 'mother' | 'lene' | 'harrow' | 'forfeit' | 'surveyor' | 'reckoner';
 
 export const CAST: Record<CastId, { name: string; color: string }> = {
   narrator: { name: '', color: '#a8a29e' },
   ysra: { name: 'Ysra', color: '#e7e0d4' },
-  tam: { name: 'Pell', color: '#d6b98c' },
+  pell: { name: 'Pell', color: '#d6b98c' },
   thug: { name: 'Road Thug', color: '#d6b98c' },
   baron: { name: 'The Baron', color: '#fde047' },
   townsman: { name: 'Townsman', color: '#d6d3d1' },
@@ -15,51 +15,45 @@ export const CAST: Record<CastId, { name: string; color: string }> = {
   lisbet: { name: 'Lisbet', color: '#fbcfe8' },
   count: { name: 'The Assessor', color: '#fca5a5' },
   bailiff: { name: 'The Bailiff', color: '#94a3b8' },
-  unspoken: { name: 'The Unspoken', color: '#c4b5fd' },
-  cinder: { name: 'Mother Cinder', color: '#fb923c' },
-  auditor: { name: 'The Little Auditor', color: '#fef08a' },
-  murrain: { name: 'Old Murrain', color: '#a3e635' },
-  crowned: { name: 'The Chancellor', color: '#fecaca' },
+  chancellor: { name: 'The Chancellor', color: '#fecaca' },
   dunmore: { name: 'Dunmore', color: '#d6b98c' },
   sabet: { name: 'Sabet', color: '#fde68a' },
   hask: { name: 'The Crier', color: '#d6d3d1' },
   emeric: { name: 'Emeric Sael', color: '#bfdbfe' },
   thane: { name: 'Garrick Thane', color: '#fca5a5' },
-  ulmar: { name: 'Brannoc', color: '#f87171' },
+  brannoc: { name: 'Brannoc', color: '#f87171' },
   duke: { name: 'Aldous, the Assessor', color: '#d6b98c' },
   boy: { name: 'A Boy', color: '#d6d3d1' },
   corven: { name: 'Sir Corven', color: '#b8c4d4' },
   vasht: { name: 'General Vasht', color: '#d8a890' },
-  kestrel: { name: 'A Drusker', color: '#a8a29e' },
+  drusker: { name: 'A Drusker', color: '#a8a29e' },
   oriel: { name: 'Duchess Oriel', color: '#e7d7c9' },
   lord: { name: 'The Head Warden', color: '#d6b98c' },
   bram: { name: 'Old Bram', color: '#d6b98c' },
   nell: { name: 'Nell', color: '#e7d7c9' },
-  king: { name: 'The King', color: '#d8a890' },
-  marshal: { name: 'The Surveyor', color: '#e7e5d8' },
+  surveyor: { name: 'The Surveyor', color: '#e7e5d8' },
   varrick: { name: 'The First Bailiff', color: '#f87171' },
-  wren: { name: 'The Almoner', color: '#c4b5fd' },
+  almoner: { name: 'The Almoner', color: '#c4b5fd' },
   hedra: { name: 'Hedra', color: '#a7c9a0' },
   sett: { name: 'Sett', color: '#c9b8d8' },
   ansa: { name: 'Ansa Verel', color: '#e7e0d4' },
   mab: { name: 'Mab', color: '#e7d7c9' },
-  ossian: { name: 'The Chief Assayer', color: '#fde68a' },
+  assayer: { name: 'The Chief Assayer', color: '#fde68a' },
   cultist: { name: 'A White Hood', color: '#d6d3d1' },
   prisoner: { name: 'A Prisoner', color: '#a8a29e' },
-  angel: { name: 'The Chief Assayer', color: '#fde68a' },
+  weighed: { name: 'The Chief Assayer', color: '#fde68a' },
   verel: { name: 'Lord Verel', color: '#d8c8a8' },
-  crownsman: { name: 'A Rider in Grey', color: '#e7e5e4' },
+  rider: { name: 'A Rider in Grey', color: '#e7e5e4' },
   tull: { name: 'Captain Tull', color: '#c9b39a' },
   aune: { name: 'Old Aune', color: '#d6d3c4' },
   kesh: { name: 'Kesh Adur', color: '#d8b070' },
-  mothqueen: { name: 'The Small Claims', color: '#bbf7d0' },
+  claims: { name: 'The Small Claims', color: '#bbf7d0' },
   pilgrim: { name: 'A Pilgrim', color: '#d6d3c4' },
   patient: { name: 'Someone in a Bed', color: '#c9b8a8' },
   mother: { name: 'Adda Vane', color: '#e7d7c9' },
   lene: { name: 'Lene Sael', color: '#bfdbfe' },
   harrow: { name: 'Lord Harrow', color: '#f87171' },
   forfeit: { name: 'The Forfeit', color: '#f87171' },
-  surveyor: { name: 'The Surveyor', color: '#a7c4b5' },
   reckoner: { name: 'The Reckoner', color: '#64748b' },
 };
 
@@ -77,9 +71,9 @@ export const SCENES: Record<string, Line[]> = {
   // ---------------- The Pilgrim Road ----------------
   pilg_road: [
     l('narrator', 'Past Holm\'s border wall the road is full of people walking the same way, very slowly, in silence.'),
-    l('tam', 'Where are they all going? Nobody walks that slowly unless they do not want to arrive.'),
+    l('pell', 'Where are they all going? Nobody walks that slowly unless they do not want to arrive.'),
     l('ysra', 'To Holm. To be weighed.'),
-    l('tam', 'They look weighed enough. Some of them are mostly bones.'),
+    l('pell', 'They look weighed enough. Some of them are mostly bones.'),
   ],
   pilg_choosing: [
     l('narrator', 'The column has stopped. Men in the Assessor\'s grey walk down it with a lantern and a slate, reading names off people\'s wrists.'),
@@ -91,12 +85,12 @@ export const SCENES: Record<string, Line[]> = {
   ],
   pilg_taker: [
     l('narrator', 'It is very tall, and it has to fold to look at her. Its chest swings open on two hinges. Inside, something is counting.'),
-    l('tam', 'Ysra, its chest is full of teeth. Ysra, it is full of teeth. I have the number if you want it.'),
+    l('pell', 'Ysra, its chest is full of teeth. Ysra, it is full of teeth. I have the number if you want it.'),
     l('narrator', 'It weighs her with its scale, and finds her short.'),
   ],
   pilg_taker_down: [
     l('narrator', 'The scale falls. The teeth go everywhere, and roll a long way down the road.'),
-    l('tam', 'I am not counting those.'),
+    l('pell', 'I am not counting those.'),
     l('ysra', 'Nobody is.'),
   ],
   pilg_out: [
@@ -109,7 +103,7 @@ export const SCENES: Record<string, Line[]> = {
   lazar_arrive: [
     l('osric', 'The drain begins under the lazar house. Holm keeps the light ones out here until there is room on the pyre, so nobody watches it.'),
     l('osric', 'You will want to keep your eyes on the floor.'),
-    l('tam', 'I will keep mine on the ceiling. Nothing bad has ever been entered on a ceiling.'),
+    l('pell', 'I will keep mine on the ceiling. Nothing bad has ever been entered on a ceiling.'),
   ],
   lazar_ward: [
     l('narrator', 'Beds, in rows. In most of them there is one person. In some there are two, sewn together at the side, so that together they will weigh enough.'),
@@ -120,7 +114,7 @@ export const SCENES: Record<string, Line[]> = {
   lazar_cells: [
     l('patient', 'You have a blade. Please. Before the scale. Please.'),
     l('narrator', 'Ysra stops at the bars a long moment. Then she does what she is asked, quickly, and walks on without speaking.'),
-    l('tam', 'Ysra.'),
+    l('pell', 'Ysra.'),
     l('ysra', 'Not now.'),
   ],
   lazar_cellar: [
@@ -135,7 +129,7 @@ export const SCENES: Record<string, Line[]> = {
   // ---------------- The Gibbet Wood (optional) ----------------
   gibbet_enter: [
     l('narrator', 'Behind the Baron\'s keep there is a wood where he hanged strangers for the toll. The nooses are all still there. The people are not.'),
-    l('tam', 'The ropes are cut, every one. Somebody cut them all down. That is kind. I would like to enter that as kind.'),
+    l('pell', 'The ropes are cut, every one. Somebody cut them all down. That is kind. I would like to enter that as kind.'),
     l('ysra', 'Look how high they\'re cut.'),
   ],
   gibbet_meet: [
@@ -144,7 +138,7 @@ export const SCENES: Record<string, Line[]> = {
   ],
   gibbet_down: [
     l('narrator', 'The bundle comes apart as it falls. They lie in the clearing in a heap, and at last, they lie still.'),
-    l('tam', 'Should we bury them?'),
+    l('pell', 'Should we bury them?'),
     l('ysra', 'There are too many. Let the crows have the wood back.'),
   ],
   gibbet_out: [
@@ -169,7 +163,7 @@ export const SCENES: Record<string, Line[]> = {
   // ---------------- The Drowned Chapel (optional) ----------------
   bell_enter: [
     l('narrator', 'Under the marsh there is a chapel that sank with its whole congregation at prayer. You can still hear a bell, very far down, ringing for evening service.'),
-    l('tam', 'Bells are for telling people to come. Who is it telling?'),
+    l('pell', 'Bells are for telling people to come. Who is it telling?'),
     l('ysra', 'Us.'),
   ],
   bell_meet: [
@@ -178,7 +172,7 @@ export const SCENES: Record<string, Line[]> = {
   ],
   bell_down: [
     l('narrator', 'The bell cracks. The last note goes on and on through the water, and then there is no sound in the chapel at all.'),
-    l('tam', 'It is so quiet. I did not know it could be so quiet down here.'),
+    l('pell', 'It is so quiet. I did not know it could be so quiet down here.'),
   ],
   bell_out: [
     l('narrator', 'Up on the marsh, for the first time in living memory, no bell rings for evening.'),
@@ -192,25 +186,25 @@ export const SCENES: Record<string, Line[]> = {
   ],
   inn_arrive: [
     l('thug', 'Ha! Listen to it squeal. Into the fire with the rest of the books.'),
-    l('tam', 'I am a sealed record of the Exchequer! Burning me is a hanging offence! Somebody tell them it is a hanging offence!'),
+    l('pell', 'I am a sealed record of the Exchequer! Burning me is a hanging offence! Somebody tell them it is a hanging offence!'),
     l('ysra', 'It\'s a hanging offence.'),
     l('thug', 'And who\'s going to hang us, woman? What\'s that on your back, a gatepost?'),
   ],
   inn_upstairs: [
     l('narrator', 'The floor upstairs is sticky. The innkeeper\'s ledger lies open on the bar, and every page has been torn out.'),
   ],
-  inn_tam: [
-    l('tam', 'You saved me! I am Pell. Tally-stick, river issue, forty-one notches, excellent penmanship.'),
+  inn_pell: [
+    l('pell', 'You saved me! I am Pell. Tally-stick, river issue, forty-one notches, excellent penmanship.'),
     l('ysra', 'I saved the record. Records aren\'t supposed to talk.'),
-    l('tam', 'Nobody knows why I do. I think somebody cut me wrong, once, and it woke me up. What is that bar on your belt? Why is it warm? Where are we going?'),
+    l('pell', 'Nobody knows why I do. I think somebody cut me wrong, once, and it woke me up. What is that bar on your belt? Why is it warm? Where are we going?'),
     l('ysra', 'East. Don\'t follow me.'),
-    l('tam', 'Wonderful. I will ride on your belt. I am very good at counting, you know. Wounds too. A counted wound closes faster.'),
+    l('pell', 'Wonderful. I will ride on your belt. I am very good at counting, you know. Wounds too. A counted wound closes faster.'),
   ],
   town_gate: [
     l('townsman', 'Turn back, collector. The Baron has paid the river\'s tithe for seven years, and he pays it in people off this road.'),
     l('ysra', 'Whose people?'),
     l('townsman', 'Strangers. So the drawing never comes to us. Don\'t be a stranger here.'),
-    l('tam', 'I vote we go round. Do votes get counted? I would like mine counted.'),
+    l('pell', 'I vote we go round. Do votes get counted? I would like mine counted.'),
   ],
   town_rooftops: [
     l('ysra', 'Archers on the street. The roofs, then.'),
@@ -218,24 +212,24 @@ export const SCENES: Record<string, Line[]> = {
   town_hanged: [
     l('narrator', 'Three bodies turn on the toll beam. A painted board under them says PAID IN FULL.'),
     l('ysra', 'He isn\'t paying the river. He\'s paying something that told him strangers count.'),
-    l('tam', 'Count for what?'),
+    l('pell', 'Count for what?'),
     l('ysra', 'That\'s what I\'m here to collect.'),
   ],
   keep_climb: [
-    l('tam', 'It smells of wet rope in here. And snakes. Big ones. Is that a thing you can smell?'),
+    l('pell', 'It smells of wet rope in here. And snakes. Big ones. Is that a thing you can smell?'),
     l('ysra', 'Stay on the belt and stay quiet.'),
-    l('tam', 'I can do one of those.'),
+    l('pell', 'I can do one of those.'),
   ],
   rage_wakes: [
     l('narrator', 'She is on her back on his floor, and she can see the ceiling, and it is over. She has been told about this part.'),
     l('narrator', 'Something opens. It isn\'t the tally. It is lower down than that, and much older, and it has been there since a night on the river and a name that should have been hers. Nothing hurts any more. She had not known how much everything had always hurt.'),
     l('narrator', 'She gets up.'),
     l('baron', 'No. No, you are finished, I felt you go... What is that? What are you doing with your face?'),
-    l('tam', 'Ysra? ...Ysra?'),
+    l('pell', 'Ysra? ...Ysra?'),
     card('Let it out.'),
   ],
   rage_after: [
-    l('tam', 'You were laughing. Did you know that? I counted. Eleven times, right at the end.'),
+    l('pell', 'You were laughing. Did you know that? I counted. Eleven times, right at the end.'),
     l('ysra', 'No.'),
     l('narrator', 'Her hands have stopped shaking. They have never been so steady. She catches herself wondering how soon it might come again.'),
   ],
@@ -249,7 +243,7 @@ export const SCENES: Record<string, Line[]> = {
     l('baron', 'Stop... I paid... every year, I paid!'),
     l('ysra', 'With other people\'s names. Who showed you how?'),
     l('baron', 'The Assessor... at Holm. He weighs them for the bailiff. He gave me the form...'),
-    l('tam', 'He has stopped talking. Ysra? Your bar is shaking.'),
+    l('pell', 'He has stopped talking. Ysra? Your bar is shaking.'),
     l('ysra', 'Holm, then. Keep up.'),
   ],
   city_arrive: [
@@ -269,14 +263,14 @@ export const SCENES: Record<string, Line[]> = {
   ],
   sewer_enter: [
     l('osric', 'Mind the deep channels. Hold your breath and keep moving. There are things down here that grew on the city\'s leavings.'),
-    l('tam', 'I am wood. I float. That is not the same as swimming, and I would like that entered.'),
+    l('pell', 'I am wood. I float. That is not the same as swimming, and I would like that entered.'),
   ],
   sewer_fate: [
     l('osric', 'This grate opens into the castle cellars. Here. Take this: his counterweight. Without it on the scale he cannot hold his shape.'),
     l('osric', 'Strike him while he is rooted to the floor. He cannot turn quickly once he has grown.'),
     l('narrator', 'A crossbow sounds in the dark. Osric looks down at the bolt, surprised, as if it were a question.'),
     l('osric', 'Ah. They were never far... Go. Go on.'),
-    l('tam', 'We could carry him! Ysra, we could...'),
+    l('pell', 'We could carry him! Ysra, we could...'),
     l('ysra', 'He is dead. Move.'),
   ],
   castle_gallery: [
@@ -285,7 +279,7 @@ export const SCENES: Record<string, Line[]> = {
   ],
   castle_lisbet: [
     l('lisbet', 'Who are you? Nobody is allowed down here. Father keeps the door locked so the drawing can\'t find me.'),
-    l('tam', 'It is a child. Ysra, there is a child in the cellar.'),
+    l('pell', 'It is a child. Ysra, there is a child in the cellar.'),
     l('lisbet', 'He comes every evening. He reads me the roll, so I can hear my name isn\'t on it. Have you come to hurt him?'),
     l('ysra', 'Yes.'),
     l('lisbet', 'Then I hope you die.'),
@@ -299,14 +293,14 @@ export const SCENES: Record<string, Line[]> = {
   count_down: [
     l('count', 'No... not yet, not yet. Lisbet! The roll! Where is my roll!'),
     l('narrator', 'The floor begins to come apart. Somewhere below, something has started counting.'),
-    l('tam', 'RUN. That is not a number I know. RUN.'),
+    l('pell', 'RUN. That is not a number I know. RUN.'),
   ],
-  seal_arrive: [
+  countingroom_arrive: [
     l('narrator', 'The hall did not fall into a cellar. It fell into a room with no walls, only shelves, and the shelves go down further than the light.'),
-    l('tam', 'Ysra? These are all records. All of them. Please say something unkind so that I know you are real.'),
+    l('pell', 'Ysra? These are all records. All of them. Please say something unkind so that I know you are real.'),
     l('ysra', 'Be quiet. Someone is reading.'),
   ],
-  seal_conclave: [
+  countingroom_bailiffs: [
     l('bailiff', 'Holm. Nine years in arrears. The account is called.'),
     l('count', 'I paid! Strangers, every year! I signed for every one!'),
     l('bailiff', 'Strangers are not owed. Holm is owed. The Assessor stands for Holm.'),
@@ -318,19 +312,19 @@ export const SCENES: Record<string, Line[]> = {
     l('bailiff', 'Paid.'),
     l('ysra', 'I was never paid. I never went into the river.'),
     l('bailiff', 'Paid, by Sael, Lene, in your place. The tally is in order.'),
-    l('tam', 'That is... that is my cutting. That is my notch. Ysra, I don\'t remember cutting that.'),
+    l('pell', 'That is... that is my cutting. That is my notch. Ysra, I don\'t remember cutting that.'),
     l('narrator', 'She has crossed the floor before she knows it. She swings the Long Tally with everything she has. The blade stops a hand\'s width from the page, as if the book were the heaviest thing in the world.'),
     l('bailiff', 'A paid name cannot be collected. Your account is closed, Vane. Go home.'),
     l('narrator', 'It does not lift a hand. Her arms stop obeying her. She kneels. She cannot make herself stand.'),
   ],
-  seal_flight: [
-    l('tam', 'The way is opening! Ysra, get UP. Please. Please get up, the shelves are all coming down.'),
+  countingroom_flight: [
+    l('pell', 'The way is opening! Ysra, get UP. Please. Please get up, the shelves are all coming down.'),
   ],
-  seal_out: [
+  countingroom_out: [
     l('lisbet', 'You. You brought it here. He is gone, and now my name is on the roll.'),
     l('lisbet', 'I will learn to use a knife, and I will find you before the drawing finds me.'),
     l('ysra', 'Good. It will keep you alive.'),
-    l('tam', 'You did not have to say that to her.'),
+    l('pell', 'You did not have to say that to her.'),
     l('ysra', 'Yes I did.'),
     card('Who was Lene Sael, and why did she walk into the river in Ysra\'s place?\nTo answer that, the road must run backward,\nto a tollhouse on the Drusk, a drawing in the dry spring, and a tally cut by night.'),
   ],
@@ -338,7 +332,7 @@ export const SCENES: Record<string, Line[]> = {
 
 // ---------------- Part II, Batch A ----------------
 Object.assign(SCENES, {
-  gallows_birth: [
+  tollhouse_birth: [
     card('PART II\nTHE DRAWING'),
     card('A long way back. Before the Exchequer and the Long Tally.\nBefore anyone had written her down as paid.'),
     l('narrator', 'The crossing on the Drusk is a tollhouse, a chain across the water, and a room full of sticks. Every stick is a family, notched for every year it has paid. Ysra Vane is six, and her mother keeps the sticks.'),
@@ -347,21 +341,21 @@ Object.assign(SCENES, {
     l('mother', 'Seven. And nobody of ours has gone in yet. Say thank you to the river.'),
     l('ysra', 'Thank you.'),
   ],
-  gallows_years: [
+  tollhouse_years: [
     card('Five springs later.'),
   ],
-  gallows_drill: [
+  tollhouse_drill: [
     l('dunmore', 'Pick it up. It is meant to be too heavy. A blade that fits a child is a blade that fails a toll-guard.'),
     l('dunmore', 'Three strokes, one after another. Tap in time. Then hold the last, and let it go when it glows hot in your arm.'),
     l('dunmore', 'And when something comes at you, you roll through it. You do not stand there. Nobody on this river is coming to help.'),
     l('dunmore', 'Crates, casks, ropes: anything you can break, a smuggler can be standing under. Use it.'),
   ],
-  gallows_sabet: [
+  tollhouse_sabet: [
     l('sabet', 'He works you too hard. Come here. Let me see those hands.'),
     l('ysra', 'Dunmore says I will be a toll-guard.'),
     l('sabet', 'Dunmore says a lot. You will be what the river lets you be, like the rest of us. Eat something.'),
   ],
-  gallows_out: [
+  tollhouse_out: [
     l('narrator', 'It is not much. A tollhouse, a stick with her family cut into it, someone who knows her name. It is everything there is.'),
   ],
   plague_arrive: [
@@ -431,31 +425,31 @@ Object.assign(SCENES, {
   sellsword_out: [
     l('narrator', 'She takes her pay and is gone by morning. So she does not see who asks after her, or hear what name he asks for.'),
   ],
-  kestrels_road: [
+  reevesmen_road: [
     l('ysra', 'A defaulter\'s men, cut down clean. Someone good came through here.'),
     l('narrator', 'Grey banners in the trees, a river and a chain on every one. She knows that banner. She has not seen it since she was twelve.'),
   ],
-  kestrels_emeric: [
+  reevesmen_emeric: [
     l('emeric', 'That is her? The Exchequer sends us something the crows gave up on.'),
     l('emeric', 'I am Emeric Sael. I keep Drusk\'s books, and there is no line in them for you. Draw.'),
     l('narrator', 'Sael. She knows the name. He turns blows aside while he is moving. He is only open just after he has struck.'),
   ],
-  kestrels_emeric_down: [
+  reevesmen_emeric_down: [
     l('emeric', 'Stop. Stop! You fight like you want to be killed.'),
     l('thane', 'She does, Emeric. That is what I like about her.'),
   ],
-  kestrels_thane: [
+  reevesmen_thane: [
     l('thane', 'Garrick Thane, Reeve of Drusk. They told me about the wall. I did not believe them, so I came to look.'),
     l('ysra', 'Get out of my road.'),
     l('thane', 'Here are the terms. If you put me down, you walk. If I put you down, you collect for Drusk.'),
   ],
-  kestrels_thane_down: [
+  reevesmen_thane_down: [
     l('thane', 'Good. Better than good. Nobody has ever made me work for it. Get her up. Somebody find her a blanket.'),
     l('ysra', 'Kill me, or I will kill you the first time you turn around.'),
     l('thane', 'No, you will not. You will come home. You were born at the crossing, Ysra Vane. I remember the drawing. I read the tally myself.'),
     l('emeric', 'Garrick. You cannot be serious.'),
   ],
-  kestrels_out: [
+  reevesmen_out: [
     l('narrator', 'The banner is the grey of the river in winter. For the first time since she was twelve, someone keeps a place for her at the fire. It is Lene Sael\'s brother, and he will not look at her.'),
   ],
   tower_enter: [
@@ -467,11 +461,11 @@ Object.assign(SCENES, {
     l('narrator', 'The garrison is in the hall. All of it, and not one of them has a sword out. Each of them has a small neat notch cut in the forehead, as though somebody had been counting.'),
     l('narrator', 'The rain coming through the roof is warm, and it smells of the river. The torches have all leaned the same way, toward the stairs.'),
   ],
-  tower_ulmar: [
+  tower_harrow: [
     l('harrow', 'Eleven years. Eleven years, and still they send collectors. Come up, little one. Let me see what you are worth.'),
     l('narrator', 'It was Lord Harrow once. It is the size of a wagon now, built out of everything he ever pledged and failed to pay: his walls, his horses, his men. Her blows are not going to matter. Stay alive.'),
   ],
-  tower_ulmar_down: [
+  tower_harrow_down: [
     l('thane', 'Ysra!'),
     l('harrow', 'Hm. That one is yours? Let me look at you, collector. Vane. Ysra. Paid. Paid! You are not even in the book!'),
     l('narrator', 'It turns its great head toward Thane, and for a long moment it stops smiling.'),
@@ -491,11 +485,11 @@ Object.assign(SCENES, {
   omen_sewer: [l('narrator', 'The water runs uphill for a hand\'s width around the flood stone, and then remembers itself.')],
   omen_castle: [l('narrator', 'The torches in this gallery all lean toward the river-mark set in the floor. There is no draught. Ysra checks twice.')],
   omen_unmade: [l('narrator', 'Everything in the hall is falling except this flood stone. It hums in her teeth, and the tally on her belt answers it.')],
-  omen_gallows: [l('narrator', 'The flood stone at the crossing. Every child in Drusk is lifted up once to touch the top notch, for luck. Ysra was. She does not remember it. Her mother does.')],
+  omen_tollhouse: [l('narrator', 'The flood stone at the crossing. Every child in Drusk is lifted up once to touch the top notch, for luck. Ysra was. She does not remember it. Her mother does.')],
   omen_plague: [l('narrator', 'Corve\'s flood stone. The sick crawl here, and nobody knows why. The grass round it is the only green thing in the camp, and the top notch was cut this year.')],
   omen_sold: [l('narrator', 'The sparks coming down from the boatyard go out before they reach this flood stone.')],
   omen_sellsword: [l('narrator', 'A river-mark the siege engineers refuse to move. Three of them tried. It is not heavy, they say. It just would rather not.')],
-  omen_kestrels: [l('narrator', 'Moss grows on one side of this flood stone, and on the other there is the smell of the river, on a dry day, miles from any water.')],
+  omen_reevesmen: [l('narrator', 'Moss grows on one side of this flood stone, and on the other there is the smell of the river, on a dry day, miles from any water.')],
   shepherd_flock: [
     card('Before she came home.\nA boy in the ledger-house, and a page that was not his.'),
     l('narrator', 'Emeric Sael, eleven years old, apprentice at the ledger-house in Drusk. In the old press he has found the tally from the drawing, and his sister\'s notch is cut over another name, in a fresher hand. He has torn the page that records it out of the book.'),
@@ -602,7 +596,7 @@ Object.assign(SCENES, {
   ],
   dolmen_charge: [
     l('thane', 'The duchy has sat outside our walls since the thaw. Today they come over them, and today they find out what Drusk costs. Drusk!'),
-    l('kestrel', 'The chain and the river! The chain and the river!'),
+    l('drusker', 'The chain and the river! The chain and the river!'),
     l('narrator', 'They go up on the walls together, everybody she knows. Fight beside them. Most of them are not going to see tonight.'),
   ],
   dolmen_vasht: [
@@ -641,14 +635,14 @@ Object.assign(SCENES, {
     l('emeric', 'Garrick never fights anyone he has not already beaten. He has sent for you. Ysra, I have never seen that man lose anything, and I do not want to start with you.'),
   ],
   snow_thane: [
-    l('ulmar', 'So Drusk sends its collector. I have been on this ice three days, woman. The river is frozen hard enough to march on. I would like to go home.'),
+    l('brannoc', 'So Drusk sends its collector. I have been on this ice three days, woman. The river is frozen hard enough to march on. I would like to go home.'),
     l('ysra', 'Then go home.'),
-    l('ulmar', 'Here are the terms, and they are good ones. If I put you down, the crossing is ours. If you put me down, we wait for the thaw. Nobody ever has.'),
+    l('brannoc', 'Here are the terms, and they are good ones. If I put you down, the crossing is ours. If you put me down, we wait for the thaw. Nobody ever has.'),
     l('narrator', 'There is nothing scripted about this one. He means it, and so does she. Wait for him to overreach.'),
   ],
   snow_thane_down: [
     l('narrator', 'His sword is in two pieces on the ice. So is hers. He looks at them for a long time.'),
-    l('ulmar', 'That was a good sword you broke. Better than yours. We will wait for the thaw, then. Get yourself a new blade by spring, collector. We will be back over this ice with five thousand.'),
+    l('brannoc', 'That was a good sword you broke. Better than yours. We will wait for the thaw, then. Get yourself a new blade by spring, collector. We will be back over this ice with five thousand.'),
     l('narrator', 'He walks back across the river. The ice holds for him. All the way across she can hear it deciding to.'),
   ],
   snow_out: [
@@ -688,8 +682,8 @@ Object.assign(SCENES, {
   ],
   ayear_rider: [
     l('narrator', 'The last man through the gate is not a thief. He is a boy in a grey coat with a chain stitched on it, and his horse dies while he is getting down from it.'),
-    l('kestrel', 'I have been looking for you since the thaw. The duchy came over the ice, five thousand of them, and the river rose under them in the night. In winter. It took every one. Thane is Chancellor of the river now.'),
-    l('kestrel', 'And the river wants paying. Not every seventh year: every week. Emeric keeps the count. There is nothing left to eat in Drusk. There are a hundred and twenty families left on the roll.'),
+    l('drusker', 'I have been looking for you since the thaw. The duchy came over the ice, five thousand of them, and the river rose under them in the night. In winter. It took every one. Thane is Chancellor of the river now.'),
+    l('drusker', 'And the river wants paying. Not every seventh year: every week. Emeric keeps the count. There is nothing left to eat in Drusk. There are a hundred and twenty families left on the roll.'),
   ],
   ayear_out: [
     l('ysra', 'I need a horse.'),
@@ -717,7 +711,7 @@ Object.assign(SCENES, {
     l('narrator', 'There are a great many stairs below the tollhouse. Going down, he did not count them. Going up he counts every one, because Emeric would, and because each one weighs more than the last.'),
     l('thane', 'Keep walking. You are going to own this country. Keep walking.'),
   ],
-  cell_seal: [
+  cell_tally: [
     l('narrator', 'Halfway up, something tidy falls into step beside him. It has a slate, and on the slate is a sum, and the sum is getting longer as he watches.'),
     l('thane', 'That is not what I agreed. That is more than Drusk has. That is more than Drusk will ever have.'),
     l('narrator', 'It does not answer. Borrowers always say that. Far below, a door closes, gently, the way a book closes.'),
@@ -730,16 +724,16 @@ Object.assign(SCENES, {
     l('narrator', 'He stands at the tollhouse window and watches the duchy go under, all of it, without a sound. By noon they are cheering his name in the square. By the end of the week the capital has made him Chancellor of the river. By the end of the month the first interest falls due.'),
     l('narrator', 'He would like it understood that he is going to own this country. He has been working out how.'),
   ],
-  omen_kingcell: [l('narrator', 'A river-mark at the foot of the water-stairs, notched above the reeves\' door, and above the tollhouse roof, and above the hills. The top notch is very old. The one under it is fresh.')],
+  omen_waterstairs: [l('narrator', 'A river-mark at the foot of the water-stairs, notched above the reeves\' door, and above the tollhouse roof, and above the hills. The top notch is very old. The one under it is fresh.')],
   outlaw_camp: [
     card('Emeric Sael, keeper of the ledger-house.\nNobody appointed him. Somebody had to read the list.'),
     l('emeric', 'A hundred and eighteen families on the roll. Forty boats, and we will sell those by midwinter. No, I have heard nothing from the Chancellor. Nobody has heard anything. Go to bed.'),
-    l('kestrel', 'Clerk, is it true she is up in the hills? The tall one? That she never even looked back?'),
+    l('drusker', 'Clerk, is it true she is up in the hills? The tall one? That she never even looked back?'),
     l('emeric', 'She went to have a blade made. It is what she is for. Go to bed.'),
     l('narrator', 'He has a sword he has never been very good with, a ledger that will not balance, and everybody he has left. Keep them.'),
   ],
   outlaw_raid: [
-    l('kestrel', 'The river! Things coming up out of the river, on the quay, in among the boats...'),
+    l('drusker', 'The river! Things coming up out of the river, on the quay, in among the boats...'),
     l('emeric', 'Get the children off the quay and up the north stair! Fall back on me! Fall back on me!'),
     l('narrator', 'The interest falls due every week, and every week the river sends something up to collect it. It does not take prisoners. It takes whatever is closest.'),
   ],
@@ -756,31 +750,31 @@ Object.assign(SCENES, {
     l('narrator', 'He looks at her for a while, and then he moves over, and she takes the seat.'),
   ],
   omen_outlaw: [l('narrator', 'They have camped by this flood stone three times in a year without meaning to. Emeric has noticed. He has a list of things he has noticed, and he does not read that one out.')],
-  rebirth_drain: [
+  foreclosure_drain: [
     l('narrator', 'The water-stairs go down under the tollhouse. The door at the bottom has been left open, because nobody comes down here who is going back up.'),
     l('emeric', 'Tell her I kept the books straight. Whatever else they tell her. Tell her I never wrote it down.'),
     l('ysra', 'Wrote what down?'),
     l('emeric', 'Just tell her.'),
   ],
-  rebirth_cells: [
+  foreclosure_cells: [
     l('narrator', 'A counting-house is built up. This one goes down. They call it the Foreclosure, because whatever is brought down here has been taken back.'),
   ],
-  rebirth_found: [
+  foreclosure_found: [
     l('narrator', 'Something tidy with a slate has kept the bottom of the stairs for a long time. She finds that she has ended that, and the slate is on the floor in pieces. The last door is not even locked. There is no need.'),
     l('narrator', 'Her mother is against the far wall. For a moment Ysra thinks someone has left a heap of old tally-sticks there. Then the heap turns its head.'),
     l('ysra', 'Mam.'),
     l('narrator', 'Her hair has gone the colour of river silt. Her mouth opens. There is nothing behind her teeth, and what comes out is not a word. They took her voice first. A voice can make a statement, and a statement can be entered.'),
     l('narrator', 'She weighs less than the blade. Get her out. She will keep up if you do not leave her. She cannot fight, and she cannot fall behind.'),
   ],
-  rebirth_up: [
+  foreclosure_up: [
     l('ysra', 'Emeric says he kept the books straight. He says he never wrote it down. Do you hear me? He says to tell you that.'),
     l('narrator', 'Her mother looks at her with her whole attention, the way she used to look at a stick she was reading. Then she takes Ysra\'s hand and draws on the back of it with one finger, slowly: a notch, and then another notch cut across it.'),
   ],
-  rebirth_out: [
+  foreclosure_out: [
     l('emeric', 'Adda? It is Emeric. Lene\'s Emeric. I kept them together. There are a hundred and four, I can show you the... Adda? It is all right. It is all right, you can tell me later.'),
     l('narrator', 'He goes on talking to her for most of the night. Somebody should tell him that she cannot. Nobody can think who.'),
   ],
-  omen_rebirth: [l('narrator', 'Water drips on this stone from the tollhouse, all that way above, and never wears it. The cells around it are the only ones with nothing scratched on the walls.')],
+  omen_foreclosure: [l('narrator', 'Water drips on this stone from the tollhouse, all that way above, and never wears it. The cells around it are the only ones with nothing scratched on the walls.')],
   hound_road: [
     l('narrator', 'They have put her mother in a cart, on straw, with the canvas tied back so that she can see the sky. She does not look at it. Her eyes keep going along the families on the road, one at a time, as if she were reading their sticks.'),
     l('emeric', 'Up past the flood line by the new moon, and then we can stop. Nothing collects above the flood line. Ysra, the rearguard. Something is following the water.'),
@@ -794,16 +788,16 @@ Object.assign(SCENES, {
     l('varrick', 'That was... oh, that was very good. Look at you. You would make a lovely bailiff. Nobody ever told you that you could be one of...'),
     l('narrator', 'Something picks it up by the head from behind. It holds it up to look at, the way you look at a coin you have found in the road, and it closes its hand.'),
   ],
-  hound_ulmar: [
+  hound_forfeit: [
     l('forfeit', 'A bailiff who forgets who it collects for. You there, paid one. The cart. That is the tally-keeper, in the cart?'),
     l('ysra', 'Keep away from her.'),
     l('forfeit', 'There is a fault in her sticks! Hah! A whole river of debt, and I came all this way for one bent stick! No matter. Her account will be called with the rest. Let me see how long you last while we wait.'),
     l('narrator', 'It is everything Drusk ever pledged and could not pay, walking. Nothing she has will matter, any more than it did on Harrow\'s roof. Stay alive until it is bored.'),
   ],
-  hound_ulmar_down: [
+  hound_forfeit_down: [
     l('narrator', 'It is not that it stops. It is that it turns its head toward the river, the way a dog does at a far whistle. Then it laughs, and the trees where it stood are dripping, and there is only the smell of mud.'),
   ],
-  hound_marshal: [
+  hound_surveyor: [
     l('narrator', 'There is a woman in the road with a long staff and a bag of river mud. She has not arrived. She is simply there, the way a flood line is there on a wall. She is reading the silt on the end of her staff, and she does not look up.'),
     l('surveyor', 'Collector. The river is going to call Drusk\'s loan. Not the interest: all of it. It will be noon when it does, and the water will come up over every name on the roll.'),
     l('ysra', 'There is no water up here. We are above the flood line.'),
@@ -815,33 +809,33 @@ Object.assign(SCENES, {
     l('ysra', 'Nobody. How far to the hills?'),
     l('emeric', 'Two days. There is the old toll-bridge over the gorge first. The Chancellor has sent word that he will meet us there at noon, with bread.'),
   ],
-  omen_houndlord: [l('narrator', 'The drowned dogs will not go past this flood stone. They lie down in the road at a certain distance and whine, and the thing that keeps them does not make them go on.')],
-  noon_wagon: [
+  omen_varrick: [l('narrator', 'The drowned dogs will not go past this flood stone. They lie down in the road at a certain distance and whine, and the thing that keeps them does not make them go on.')],
+  calling_wagon: [
     card('It is a clear day. Everyone agrees about that afterward, the ones who can.'),
-    l('kestrel', 'The chain and the river! Nearly there! There is a bridge, and on the other side I am told they have bread!'),
+    l('drusker', 'The chain and the river! Nearly there! There is a bridge, and on the other side I am told they have bread!'),
     l('emeric', 'A hundred and four. All here, for the first time since spring. I counted twice.'),
     l('narrator', 'The families have started singing. It is a stupid song, the one they sing at the drawing to make the children brave. She knows all of it, and until this moment she had not known that she knew it.'),
   ],
-  noon_dark: [
+  calling_dark: [
     l('narrator', 'Garrick Thane is waiting on the bridge in the Chancellor\'s grey, with no bread. Below the bridge the river is coming up. It is not raining. It has not rained in weeks. It is coming up anyway, very fast, the colour of an old ledger.'),
     l('narrator', 'He looks along the road at every one of them, in turn, at all the names. He has always known exactly how many.'),
     l('narrator', 'Overhead, at noon, on a clear day, the light has gone a bad colour. The water is over the road now, at their ankles, and it is warm.'),
     l('emeric', 'Ysra. Ysra, where did the road go?'),
   ],
-  noon_opens: [
+  calling_opens: [
     l('narrator', 'There is no road. There is water, and it is warm, and it is rising in every direction, and it was never a road. On the far bank things are standing up out of it, a great many of them, wet to the shoulder. They have been waiting a long while, and they have brought their slates.'),
-    l('kestrel', 'The bridge! Everybody onto the bridge! Where is the... the bridge, the bridge!'),
+    l('drusker', 'The bridge! Everybody onto the bridge! Where is the... the bridge, the bridge!'),
   ],
-  noon_slaughter: [
+  calling_slaughter: [
     l('narrator', 'They hold the bridge. She will always remember that. They are the best people on the river, they hold a bridge over nothing, in the dark, and they do it perfectly, and it makes no difference.'),
     l('ysra', 'To me! Drusk! On me!'),
     l('narrator', 'Every one of them has a notch in the forehead now, cut from inside, and it shines. It is how the bailiffs find them: every name on the roll. Ysra has none. Stay alive.'),
   ],
-  noon_quiet: [
+  calling_quiet: [
     l('narrator', 'There is no more singing, and no one is shouting. She is going up a bank of people she has eaten supper with, and she knows them by their boots. The cart is gone. The straw is floating.'),
     l('ysra', 'Emeric? Emeric!'),
   ],
-  noon_rite: [
+  calling_rite: [
     l('bailiff', 'Drusk. The loan is called. We have come, as is owed.'),
     l('narrator', 'Thane stands at the crown of the bridge, and the water stops a hand\'s width below his boots. Four bailiffs stand round him with their slates, and between them is a book, open, the size of a door.'),
     l('bailiff', 'The account is simple, Chancellor. A hundred years of tithes, all at once. Drusk cannot pay. You may stand surety for it, or you may enter Drusk as forfeit, and walk.'),
@@ -861,15 +855,15 @@ Object.assign(SCENES, {
     l('narrator', 'And then the far end of the bridge comes down all at once, and a woman with a long staff is standing in the gap, up to her waist in the flood, holding it back with nothing at all.'),
     l('surveyor', 'Get up, collector. Take the clerk. I can hold this water for as long as it takes to say so.'),
   ],
-  noon_flight: [
+  calling_flight: [
     l('narrator', 'Emeric will walk if you pull him. He is smiling a little, at nothing. Get him out. It is all coming down, there is one way, and she has one good arm.'),
   ],
-  noon_out: [
+  calling_out: [
     l('narrator', 'Then there is grass. It is the same hills, with the same gorge. It is a clear afternoon, and below them, where Drusk was, there is a wide brown river with nothing in it at all. No tollhouse. No chain. No wall.'),
     l('narrator', 'She has stopped screaming, since it does nothing for the arm. Beside her in the grass Emeric Sael has found some pebbles, and lined them up very carefully.'),
     l('emeric', 'One. One. One. One.'),
   ],
-  omen_noon: [l('narrator', 'A flood stone at the head of the old toll-bridge. Somebody has hung a coat on it to dry. As she passes, every flame in the families\' cook-fires leans toward it, all together, and stands straight again.')],
+  omen_calling: [l('narrator', 'A flood stone at the head of the old toll-bridge. Somebody has hung a coat on it to dry. As she passes, every flame in the families\' cook-fires leans toward it, all together, and stands straight again.')],
   forge_wake: [
     l('narrator', 'She does not remember the road. The Surveyor has left her at the place with the smoke over it, and gone, without a word to anyone. The arm has gone bad twice. It is raining a fine grey silt, and nobody here remarks on it now.'),
     l('narrator', 'Every night at the same hour the river comes up the valley as a mist, and the forge fire leans toward it.'),
@@ -887,7 +881,7 @@ Object.assign(SCENES, {
     l('surveyor', 'They will come every night for the clerk, wherever he is. They read him, and the reading is not finished. Do not stay where you love anyone.'),
     l('narrator', 'Nobody is in the yard. The voice was a long way off, and it may have been the wind.'),
   ],
-  forge_slab: [
+  forge_blade: [
     l('bram', 'I told you it is not finished! A tally is never finished! And you cannot lift that with your arm strapped up, you damned fool!'),
     l('narrator', 'She has finished with the blade she came with. It is the wrong blade for what is out there. Nell has helped him strap a little crossbow along her bad forearm, a stock and a prod and a spring, so the arm can do something while it mends: the ugliest work he has ever done, and the best.'),
     l('narrator', 'The long notched blade comes off the bench. It is meant to be too heavy. A blade that fits you is a blade that fails you. She knows that. Somebody told her that once, at a crossing, a very long time ago.'),
@@ -913,9 +907,9 @@ Object.assign(SCENES, {
   hill_road: [
     card('PART III\nTHE ASSAY'),
     card('Two years on the road.\nA Baron, an Assessor, a counting room,\nand a page that said paid.'),
-    l('tam', 'I do not like going backward. You said never go backward. You say it a great deal.'),
+    l('pell', 'I do not like going backward. You said never go backward. You say it a great deal.'),
     l('ysra', 'I left someone in the hills. I want to see that he is fed.'),
-    l('tam', 'You? You want to see? Who are you, and what have you done with the collector?'),
+    l('pell', 'You? You want to see? Who are you, and what have you done with the collector?'),
   ],
   hill_nell: [
     l('narrator', 'The forge is cold. She has never once seen it cold. The big hammer is lying where somebody set it down, and there is dust on it.'),
@@ -926,7 +920,7 @@ Object.assign(SCENES, {
   ],
   hill_night: [
     l('narrator', 'A notched stick for every name on Drusk\'s roll, pushed into the turf in rows. A hundred and four. Nell cut every one herself, from the list he kept saying in his sleep, and she is not a strong woman.'),
-    l('tam', 'Ysra. The mist. It is that hour.'),
+    l('pell', 'Ysra. The mist. It is that hour.'),
     l('ysra', 'I know. Get to the house, and tell her to bar the door. They are still looking for him here. I should not have come. I was told not to stay where...'),
     l('narrator', 'They are coming up the hill out of the valley mist, wet to the shoulder, with their slates. It is not the first time this ground has seen that. Hold it.'),
   ],
@@ -937,19 +931,19 @@ Object.assign(SCENES, {
     l('narrator', 'She stands for a while with the Long Tally on her back. Then she cuts one more stick from the woodpile, a plain one, and notches it once, and pushes it in at the end of the rows, by itself, for a man who was never on Drusk\'s roll.'),
   ],
   hill_out: [
-    l('tam', 'That was nice, what you did.'),
+    l('pell', 'That was nice, what you did.'),
     l('ysra', 'Be quiet. The capital.'),
   ],
   omen_hillgraves: [l('narrator', 'The stone Bram sharpened on, with its flood notches high up in the hills where no river has ever been. Nell has not moved it. When Ysra touches it, the tally on her back grows warm, the way it does when something is owed, and something deep in her chest stands a little straighter.')],
   moth_edge: [
     l('narrator', 'The carters will not go through. They will take you to the first tree, and they will wait there for one night, and they will not take your money for it.'),
-    l('tam', 'It smells of ink. How strange. It smells exactly of the counting room, and I would like to leave.'),
+    l('pell', 'It smells of ink. How strange. It smells exactly of the counting room, and I would like to leave.'),
     l('narrator', 'The mist does not lift. You can only see what your own light can reach, and everything out there can see you.'),
   ],
   moth_kin: [
-    l('tam', 'Oh! Oh, look! Records! Hello! I am Pell, river issue, forty-one notches, I have been so long on the road. Hello? It is all right, she only looks like that.'),
+    l('pell', 'Oh! Oh, look! Records! Hello! I am Pell, river issue, forty-one notches, I have been so long on the road. Hello? It is all right, she only looks like that.'),
     l('narrator', 'They hang in the webs, a whole tree of them: moths with wings cut from ledger pages. Every one is covered in writing, and every line has been eaten half away, so that nothing on them says anything any more. After a while they turn their backs, all at the same moment.'),
-    l('tam', 'They cannot read themselves. Ysra, they have been eaten. They do not know what they were for.'),
+    l('pell', 'They cannot read themselves. Ysra, they have been eaten. They do not know what they were for.'),
   ],
   moth_out: [
     l('narrator', 'At the heart of the wood the trees are as wide as houses. High above, there are shapes in the web, a great many of them, wrapped in paper. Some of them are still wearing their shoes.'),
@@ -961,7 +955,7 @@ Object.assign(SCENES, {
   ],
   nest_cocoons: [
     l('narrator', 'They are hung in rows, each one very neatly done: grown men and women, wrapped to the chin in pages with the names cut out. The ones at this end still remember who they are. The ones at the far end have stopped being anyone, and nobody on the river can draw them.'),
-    l('tam', 'That one is breathing. Ysra, that one looked at me.'),
+    l('pell', 'That one is breathing. Ysra, that one looked at me.'),
     l('narrator', 'She cuts down the ones who still have faces. There are not many of them. They are too far gone to walk, and she knows that, and she cuts them down anyway.'),
   ],
   nest_out: [
@@ -969,34 +963,34 @@ Object.assign(SCENES, {
     l('ysra', 'Someone is expecting company.'),
   ],
   omen_thenest: [l('narrator', 'The great tree grew up around this flood stone, and swallowed it, and left a hollow exactly its own shape. The wood against it has never rotted. Pell settles on it and does not say anything for quite some time.')],
-  wren_clearing: [
+  almoner_clearing: [
     l('narrator', 'The table has been set for children. There are little cups of rainwater, and a place laid at every chair, and no name cut into any of them. The chairs go a long way back into the trees.'),
   ],
-  wren_meet: [
-    l('wren', 'You are not allowed to hurt them! They are good. They are all so good now. Nobody will ever draw them, because nobody knows what to call them. I bought every one. I paid their mothers in coin.'),
+  almoner_meet: [
+    l('almoner', 'You are not allowed to hurt them! They are good. They are all so good now. Nobody will ever draw them, because nobody knows what to call them. I bought every one. I paid their mothers in coin.'),
     l('ysra', 'Who are you paying with their names?'),
-    l('wren', 'The Assay Office pays very well for a child\'s name. It pays my tithe, every year, and I never have to go in. And they get to stay. All I wanted was for someone to stay.'),
+    l('almoner', 'The Assay Office pays very well for a child\'s name. It pays my tithe, every year, and I never have to go in. And they get to stay. All I wanted was for someone to stay.'),
     l('narrator', 'She rises on wings made of all the names she has bought, too wide for the clearing. The blade will not reach her up there. She has to come down sometime. Hit her when she does, or bring her down with the crossbow.'),
   ],
-  wren_down: [
-    l('wren', 'Don\'t. Please. If I stop paying, they will all be... who will look after them? They do not know how to be anybody now.'),
+  almoner_down: [
+    l('almoner', 'Don\'t. Please. If I stop paying, they will all be... who will look after them? They do not know how to be anybody now.'),
     l('narrator', 'All over the wood, the pale things come down out of the branches, and they sit quietly on the ground, and they stop.'),
-    l('tam', 'She only wanted someone to stay.'),
+    l('pell', 'She only wanted someone to stay.'),
     l('ysra', 'I know what she wanted.'),
   ],
-  wren_out: [
+  almoner_out: [
     l('narrator', 'Her purse is full of receipts, all stamped with the same seal: a pair of scales over a river. ASSAY OFFICE. RECEIVED, ONE NAME. A long way off, for the first time in years, there is a bird singing in the wood.'),
-    l('tam', 'Who buys a thing like that from someone like that? Who keeps the receipt?'),
+    l('pell', 'Who buys a thing like that from someone like that? Who keeps the receipt?'),
     l('ysra', 'The capital. Keep up.'),
   ],
-  omen_wren: [l('narrator', 'Somebody has set a small place at the table for this flood stone, with a cup of rainwater, and it has been filled every day. It is the only thing in the clearing that does not seem afraid of her.')],
-  witch_marshal: [
+  omen_almoner: [l('narrator', 'Somebody has set a small place at the table for this flood stone, with a cup of rainwater, and it has been filled every day. It is the only thing in the clearing that does not seem afraid of her.')],
+  survey_surveyor: [
     l('surveyor', 'Collector. The man who counts has gone to the capital with all the rest. There is a counting-house there that underwrites every tithe on the river, and an Assayer who has never once been wrong.'),
     l('ysra', 'You. You were on the bridge.'),
     l('surveyor', 'The Office is going to fail. Everybody in the capital owes it, and it owes the river, and the river is going to ask. You have one summer. And you have been swinging a very long stick at things that are made of paper.'),
     l('narrator', 'She looks past Ysra up the road, and there is nobody standing there, and there never was, and the silt on the road is wet.'),
   ],
-  witch_hedra: [
+  survey_hedra: [
     l('hedra', 'There you are. Stand still, I want to look at you. No, do not reach for that, I have seen a sword before. I am Hedra. I read silt for people who want to know where to dig a well, and when the river will come for their cows.'),
     l('ysra', 'Move.'),
     l('hedra', 'You have been touching the flood stones, haven\'t you? All along the road. Do you know what those are? No, you thought they were rocks. They are the river\'s receipts: every high water it ever took, cut where it took it. You are paid, dear. Every time you lean on one, the river enters you as paid again, and that is a kind of credit. You are full of it.'),
@@ -1004,27 +998,27 @@ Object.assign(SCENES, {
     l('narrator', 'There is a smell of hot iron. At the end of her fingers something small and yellow is standing on nothing at all. It is the first thing that has frightened her in six years.'),
     card('Fire.\nPress F, Up on the pad, or ✦ on the screen.\nIt lights what will burn: oil, webs, brush, casks.\nThe more flood stones she has touched, the deeper her Breath.'),
   ],
-  witch_lesson: [
+  survey_lesson: [
     l('hedra', 'That is all I can teach you. It spends credit on the world, and that is all it does. Reading the silt is the other thing, and you would have to be born to it. I was, so you may as well have me. Oh, look, the Assay Office has sent its guard about my licence.'),
     l('ysra', 'I work alone.'),
     l('hedra', 'Of course you do. Mind your head.'),
     l('narrator', 'She is walking at your shoulder now. What she throws does not need any oil. Keep her close, and if she goes down she will get up again, swearing.'),
   ],
-  witch_cellar: [
+  survey_cellar: [
     l('hedra', 'Their powder store. It is stacked up to the roof, and the door out of here is on the far side of it. You will find it opens quite readily, if you ask it the way I showed you.'),
     l('narrator', 'Stand back from the casks, and light them with your hand. Mind the oil.'),
   ],
-  witch_lit: [
-    l('tam', 'I would like it entered that I have gone deaf.'),
+  survey_lit: [
+    l('pell', 'I would like it entered that I have gone deaf.'),
     l('hedra', 'See? And you were going to walk all that way hitting things with a stick.'),
   ],
-  witch_out: [
+  survey_out: [
     l('ysra', 'I did not ask you to come.'),
     l('hedra', 'No. The Chief Assayer drowned three hundred friends of mine for reading silt without a licence: you cannot have people knowing when the river will rise before the Office does. I was going that way, and you look like high water.'),
-    l('tam', 'I like her. Ysra? I like her. She is going to get us all killed.'),
+    l('pell', 'I like her. Ysra? I like her. She is going to get us all killed.'),
     l('hedra', 'That woman on the road, dear. With the staff. She taught the woman who taught me. She has been dead for sixty years.'),
   ],
-  omen_witchfire: [l('narrator', 'Hedra sits down on it to eat an apple, and pats it, the way you would a dog that isn\'t yours. "That one is older than the others," she says. "The top notch is from a flood nobody remembers. It is listening to you. Do not tell it anything."')],
+  omen_survey: [l('narrator', 'Hedra sits down on it to eat an apple, and pats it, the way you would a dog that isn\'t yours. "That one is older than the others," she says. "The top notch is from a flood nobody remembers. It is listening to you. Do not tell it anything."')],
   // ---------------- Part III, Batch B ----------------
   chain_moor: [
     l('narrator', 'The moor has no trees on it and the wind has nothing to do but push. A line of riders is coming up the road, in white, with a pair of scales on every shoulder, in very good order.'),
@@ -1080,7 +1074,7 @@ Object.assign(SCENES, {
   stair_gate: [
     l('narrator', 'You can smell the capital a day before you see it. The Assay Office stands over it, a counting-house as tall as a cathedral, with a pair of scales on the roof. Between here and there are more people than she has ever seen, and nobody has eaten today.'),
     l('hedra', 'They walked here because the Office is going to strike every debt on the river, and it is better to be at the front. They are half right. It is going to strike something.'),
-    l('tam', 'Ysra, that man is eating a shoe. He has offered me some.'),
+    l('pell', 'Ysra, that man is eating a shoe. He has offered me some.'),
   ],
   stair_street: [
     l('narrator', 'They go up the counting-house stair on their knees, the penitents, each with his tally on a cord round his neck. The ones in front have nothing left on their backs. They are singing the drawing song. When they see the collector\'s coat they stop.'),
@@ -1106,10 +1100,10 @@ Object.assign(SCENES, {
     l('ysra', 'No. Pick something up.'),
     l('narrator', 'Not one of them is a tall man who counts. Those who can stand pick up what they can reach. They have a great deal to say to the guards, and no tongue to say it with, some of them.'),
   ],
-  conf_ossian: [
-    l('ossian', 'My child. You are so tired. I can see it. Sit down on the scale, and we shall find what you are worth. It only hurts until you believe that the weight is true, and it is all true. I have never once weighed anyone who did not, at the end, thank me.'),
+  conf_assayer: [
+    l('assayer', 'My child. You are so tired. I can see it. Sit down on the scale, and we shall find what you are worth. It only hurts until you believe that the weight is true, and it is all true. I have never once weighed anyone who did not, at the end, thank me.'),
     l('ysra', 'Where is the man who counts?'),
-    l('ossian', 'Under us. Below even me. There are those who pay double down there, to be first in line, and I have weighed them so often. Do you know, I think the time has come to clear this whole Vault? Light the channels, brothers.'),
+    l('assayer', 'Under us. Below even me. There are those who pay double down there, to be first in line, and I have weighed them so often. Do you know, I think the time has come to clear this whole Vault? Light the channels, brothers.'),
     l('narrator', 'He smiles at her with real love, and he goes away up the stairs, in no hurry. The channels catch behind you, one after the next. Move.'),
   ],
   conf_out: [
@@ -1117,7 +1111,7 @@ Object.assign(SCENES, {
     l('ysra', 'He is going to die.'),
     l('hedra', 'I know, dear. But I would like you to understand: he is going to be delighted about it.'),
   ],
-  omen_confessor: [l('narrator', 'They built the drains around this flood stone, and then, it seems, they thought better of the room. The door was bricked up from the outside. Someone inside had scratched a tally on the wall as high as a man can reach.')],
+  omen_vault: [l('narrator', 'They built the drains around this flood stone, and then, it seems, they thought better of the room. The door was bricked up from the outside. Someone inside had scratched a tally on the wall as high as a man can reach.')],
   mass_down: [
     l('narrator', 'Below the Vault there are caves, and below the caves there is a smell of hot tallow, and singing. They have painted an open ledger on the rock at every turn, with a great many hands reaching for it, in red.'),
     l('narrator', 'Keep quiet. If they see you and live long enough to call, the whole of the dark will come. You can light the lamp oil from here, if you think of it.'),
@@ -1140,10 +1134,10 @@ Object.assign(SCENES, {
     l('ysra', 'Lene. I know now. Your sister went in for me, and you kept it in your coat for years, and you never once read it out. And I left you.'),
     l('emeric', 'One.'),
     l('narrator', 'He holds out a pebble. She looks at it. She takes it in the hand with the crossbow strapped to it, because that is the one that she has, and he nods, satisfied, and goes back to his counting.'),
-    l('tam', 'Ysra? Look up. Look at the Office.'),
+    l('pell', 'Ysra? Look up. Look at the Office.'),
     card('The river is coming up the steps of the Assay Office.\nIt has come to ask.'),
   ],
-  omen_blackmass: [l('narrator', 'They have painted their ledger all over the cave but never on this flood stone. Every brush that tried went dry. The stone is cold, and it has an air of having seen a number of creditors come and go.')],
+  omen_accounts: [l('narrator', 'They have painted their ledger all over the cave but never on this flood stone. Every brush that tried went dry. The stone is cold, and it has an air of having seen a number of creditors come and go.')],
   // ---------------- Part III, Batch C ----------------
   conv_leave: [
     l('narrator', 'She finds the cook-fire by the smell. Mab looks up at the tall man coming along behind her with his pebbles, and she puts down the ladle, and she doesn\'t say anything for a while.'),
@@ -1162,39 +1156,39 @@ Object.assign(SCENES, {
     l('narrator', 'Ansa Verel looks at her for a moment longer. Then she steps to one side, against the wall, and she stays there, with her hands open.'),
   ],
   conv_out: [
-    l('tam', 'There is a very great deal of river out there, and it is going the wrong way.'),
+    l('pell', 'There is a very great deal of river out there, and it is going the wrong way.'),
     l('hedra', 'Ah. Now that is a roof I would not choose to stand on.'),
   ],
-  omen_conviction: [l('narrator', 'The whole counting-house was raised on this one flood stone. The top notch is cut above the roof. It is warm, and it is humming, and every stone like it is humming too, all down the road behind her.')],
-  ossian_roof: [
+  omen_ledgertower: [l('narrator', 'The whole counting-house was raised on this one flood stone. The top notch is cut above the roof. It is warm, and it is humming, and every stone like it is humming too, all down the road behind her.')],
+  assayer_roof: [
     l('narrator', 'They have taken the roof off the upper hall, to bring the scales nearer to heaven. The sky is the colour of an old ledger, and below the walls the river is standing up against its own current. It is only a little past noon.'),
     l('hedra', 'The river is presenting its bill. Do you feel that? Whatever the Office owes, it is being asked for.'),
   ],
-  ossian_meet: [
-    l('ossian', 'My child! You came! Oh, I knew that someone would come. I have prayed for a witness. Kneel with me. Everything has been weighed, every one of them, and it is all true. Can you not see it? It is all true.'),
+  assayer_meet: [
+    l('assayer', 'My child! You came! Oh, I knew that someone would come. I have prayed for a witness. Kneel with me. Everything has been weighed, every one of them, and it is all true. Can you not see it? It is all true.'),
     l('ysra', 'I can see it.'),
     l('narrator', 'He is a very old man with a set of brass weights that he has only ever used honestly. There are people still coming up the stairs to him.'),
   ],
-  ossian_change: [
-    l('ossian', 'There. Oh, there. You have not hurt me at all. Do you know what it is, when you have weighed every soul on the river for sixty years, and something finally weighs you?'),
+  assayer_change: [
+    l('assayer', 'There. Oh, there. You have not hurt me at all. Do you know what it is, when you have weighed every soul on the river for sixty years, and something finally weighs you?'),
     l('narrator', 'He stands up. He keeps on standing up. Everything he ever weighed comes out through his back, all at once: every coin, every soul, a great pair of scales on a body of the weighed, and it is very beautiful, and it has too many hands.'),
     l('hedra', 'Ysra! You are going to want something to stand behind! You have been walking on silt all your life, you stupid woman, and it has been waiting. Stamp, and tell it to get up!'),
     card('Earth.\nStone stands up out of the floor ahead of you, and goes back down in a while.\nIt stops what runs along the ground. Water, too.'),
   ],
-  ossian_angel: [
-    l('angel', 'EVERYTHING IS WEIGHED.'),
+  assayer_weighed: [
+    l('weighed', 'EVERYTHING IS WEIGHED.'),
     l('narrator', 'It is still his voice. It is full of love. It goes up out of reach, and it sends light along the floor ahead of it, and then it comes down for you. Hit it when it comes down.'),
   ],
-  ossian_down: [
-    l('angel', 'I have... I never once... was it not... Was it not true? I weighed all of them. I weighed them fairly.'),
+  assayer_down: [
+    l('weighed', 'I have... I never once... was it not... Was it not true? I weighed all of them. I weighed them fairly.'),
     l('narrator', 'It comes apart into a very small, very old man, on his knees. He looks at his hands, and he asks if anyone has seen his weights. Nobody has anything to say to him. There is no one left up here to say it.'),
   ],
-  ossian_out: [
-    l('tam', 'Ysra, the river. Look at the river. It is coming up through the streets.'),
+  assayer_out: [
+    l('pell', 'Ysra, the river. Look at the river. It is coming up through the streets.'),
     l('narrator', 'From the edge of the roof you can see the whole of the capital. The water is coming up through the drains, and everybody in the city is running for the Office doors to take their money out before it is gone. Down there is a cook-fire, and a woman, and a man with his pebbles.'),
     l('ysra', 'Emeric.'),
   ],
-  omen_inquisitor: [l('narrator', 'The Chief Assayer has been kneeling on this flood stone every morning for sixty years. There are two worn places in it. He has always found it a great comfort. It has never once agreed with his sums.')],
+  omen_chiefassayer: [l('narrator', 'The Chief Assayer has been kneeling on this flood stone every morning for sixty years. There are two worn places in it. He has always found it a great comfort. It has never once agreed with his sums.')],
   second_water: [
     l('narrator', 'It comes up the street behind you, brown, as high as a house, and it has a great many people in it: a whole city running to the bank at once, and the river running after them. It doesn\'t stop for anything. Run.'),
     l('hedra', 'Earth, dear! Put something in its way! It will not hold, but it will think about it!'),
@@ -1218,27 +1212,27 @@ Object.assign(SCENES, {
     l('narrator', 'On the roof of the Assay Office, over the broken scales, somebody is raising a grey banner. There is a river on it, and a chain across the river.'),
     card('The run is over.\nThe capital has been bought.'),
   ],
-  omen_secondnoon: [l('narrator', 'The flood goes round this stone. There is a hand\'s width of dry cobbles all the way around it, and a rat sitting there, looking quite as surprised as anyone.')],
-  reborn_light: [
+  omen_bankrun: [l('narrator', 'The flood goes round this stone. There is a hand\'s width of dry cobbles all the way around it, and a rat sitting there, looking quite as surprised as anyone.')],
+  chancery_light: [
     l('narrator', 'It stops. The water goes back down the drains as though it had been called home, and the sun is simply there again, and it is a very beautiful morning.'),
     l('narrator', 'They are all coming out onto the steps: the debtors and the Guard, what is left of them, and the people in the white hoods. Nobody is fighting. Nobody is even talking. They are all looking the same way.'),
-    l('tam', 'Ysra? I have gone cold. Every notch. There is nothing owed in this whole city. Why is there nothing owed? I don\'t like it. Ysra, I do not like it.'),
+    l('pell', 'Ysra? I have gone cold. Every notch. There is nothing owed in this whole city. Why is there nothing owed? I don\'t like it. Ysra, I do not like it.'),
   ],
-  reborn_meet: [
+  chancery_meet: [
     l('narrator', 'He comes down the great stair, on foot, in the Chancellor\'s grey, in no hurry. He has no armour on. His hands are very fine. All along the steps people go down on their knees as he passes, in the mud, and a great many of them are weeping, and they couldn\'t say why.'),
-    l('crowned', 'Good morning. You must all be so tired. The Assay Office has failed, and I have bought its paper, every debt in the capital. I have paid the river for you. Nobody here will be drawn this year. It is over now. I will see to it.'),
+    l('chancellor', 'Good morning. You must all be so tired. The Assay Office has failed, and I have bought its paper, every debt in the capital. I have paid the river for you. Nobody here will be drawn this year. It is over now. I will see to it.'),
     l('narrator', 'It is the voice. She had almost forgotten. It goes all through the square, and it sounds as if it is speaking only to you.'),
-    l('crowned', 'And here you are. You always did come when it mattered. I know exactly what you have been through. I know how many, Ysra. I have always known how many.'),
+    l('chancellor', 'And here you are. You always did come when it mattered. I know exactly what you have been through. I know how many, Ysra. I have always known how many.'),
     l('ysra', 'GARRICK!'),
     l('narrator', 'There is nothing you can do to him. There never was. Do it anyway, for as long as you can stand.'),
   ],
-  reborn_stop: [
+  chancery_stop: [
     l('narrator', 'He doesn\'t lift a hand. The Long Tally stops a finger\'s width from his throat, and it stays there. A very large man has come up to stand behind him, with a new sword on his hip and the river and the chain stitched on his coat, and he is smiling at her like an old friend.'),
-    l('ulmar', 'Collector. You owe me a sword. I owe him everything else. Do you know, I think I got the worse of it.'),
-    l('crowned', 'That is my best collector. No, leave her, Brannoc. She has somewhere to be. Go on walking, Ysra. It is a good road, and I am going to need it to be safe.'),
+    l('brannoc', 'Collector. You owe me a sword. I owe him everything else. Do you know, I think I got the worse of it.'),
+    l('chancellor', 'That is my best collector. No, leave her, Brannoc. She has somewhere to be. Go on walking, Ysra. It is a good road, and I am going to need it to be safe.'),
     l('narrator', 'He goes on past her, into the crowd. He does not look back. All the way across the square, she can feel him not looking back.'),
   ],
-  reborn_out: [
+  chancery_out: [
     l('narrator', 'Emeric has sat down on the bottom step. He looks up at the man going by, the man who found him in the reeds when he was eleven years old, whose every coin he counted. His face doesn\'t change.'),
     l('emeric', 'One.'),
     l('narrator', 'And he goes back to his pebbles. Thane doesn\'t stop. Of all the people in that square, it is possible that Emeric Sael is the only one who has not knelt.'),
@@ -1247,7 +1241,7 @@ Object.assign(SCENES, {
     l('mab', 'And what do you think I have got in my hand?'),
     card('A city has knelt.\nA Chancellor holds its paper.\nA woman with a tally on her back goes on walking,\nand this time, there are people walking with her.'),
   ],
-  omen_reborn: [l('narrator', 'Every flood stone on the road has gone quiet at once, all the way back to the inn. It is the first time she has ever felt them stop. It feels very much like being looked at by someone with a pen.')],
+  omen_chancery: [l('narrator', 'Every flood stone on the road has gone quiet at once, all the way back to the inn. It is the first time she has ever felt them stop. It feels very much like being looked at by someone with a pen.')],
   // ---------------- Part IV, Batch A: The Grateful Road ----------------
   grateful_walk: [
     card('PART IV\nTHE MOUTH'),
@@ -1264,11 +1258,11 @@ Object.assign(SCENES, {
   ],
   grateful_rescue: [
     l('narrator', 'There are too many, and the houses are alight on both sides. Then the horns start, up on the ridge, and she knows the call, because she taught it to a boy on Drusk\'s wall, and he is dead.'),
-    l('crownsman', 'For the Chancellor! Riders, by the left! Get those people behind us! Nobody here is going to die today!'),
+    l('rider', 'For the Chancellor! Riders, by the left! Get those people behind us! Nobody here is going to die today!'),
     l('narrator', 'They come down the hill in grey, in good order, and it is done very well. It is done as she would have done it, on the best day she ever had.'),
   ],
   grateful_out: [
-    l('crownsman', 'That is good work with a long stick, mistress. Are you hurt? You will want to go on to the Chancellor\'s camp at Sarrow. There is bread, and every debt is carried. He says that nobody is to be turned away.'),
+    l('rider', 'That is good work with a long stick, mistress. Are you hurt? You will want to go on to the Chancellor\'s camp at Sarrow. There is bread, and every debt is carried. He says that nobody is to be turned away.'),
     l('narrator', 'A woman is kissing his stirrup. Her house is still burning behind her. She has not looked round at it.'),
     l('ysra', 'Mab. Keep walking.'),
     l('narrator', 'It is three days before she finds out how the Ashkar came to be over that river. They had been told the fords were open. Nobody can say who told them.'),
@@ -1300,9 +1294,9 @@ Object.assign(SCENES, {
   ],
   gift_out: [
     l('narrator', 'Pell will not ride in her coat while she has the other one on. Pell will not say why. Pell sits on Mab\'s bowl instead, and looks at the ground.'),
-    l('tam', 'It does not have anyone in it. That is all. When you have it on, I look at you, and there isn\'t anyone in it. There is only a sum.'),
+    l('pell', 'It does not have anyone in it. That is all. When you have it on, I look at you, and there isn\'t anyone in it. There is only a sum.'),
   ],
-  omen_marshalgift: [l('narrator', 'The altar here is a flood stone, with a bishop\'s worth of carving cut into it by someone who had no idea. The top notch is above the roof. It is still quite warm.')],
+  omen_coat: [l('narrator', 'The altar here is a flood stone, with a bishop\'s worth of carving cut into it by someone who had no idea. The top notch is above the roof. It is still quite warm.')],
   verel_gate: [
     l('ansa', 'That is my father\'s house. The harbour is my father\'s, and most of what floats in it, and most of the paper on most of the river. I have not been here in nine years. I shall ask him for a ship.'),
     l('ansa', 'I do not suppose you own anything to wear. No, of course not. Then you will have to go round by the garden. If the men see you they will ring the bell, and then my family will be very polite to me about it for the rest of my life.'),
@@ -1348,7 +1342,7 @@ Object.assign(SCENES, {
   ],
   vellamar_cheer: [
     l('narrator', 'The horns again, and they are not even tired. They come along the sea road in grey, and the Ashkar line just stops, and it is finished in the time that it takes to say so. Sett is sitting on the bridge, on a heap of what he has made, and he is alive, and he is looking for his cloak.'),
-    l('crownsman', 'Vellamar is safe! The Chancellor has kept his word! Every debt in Vellamar is carried!'),
+    l('rider', 'Vellamar is safe! The Chancellor has kept his word! Every debt in Vellamar is carried!'),
     l('narrator', 'The people she has just carried out are cheering. All of them are cheering, with their hair burned off. A woman she dragged out of a drain has got hold of a grey rag from somewhere, and she is waving it.'),
   ],
   vellamar_out: [
@@ -1360,28 +1354,28 @@ Object.assign(SCENES, {
     l('narrator', 'It has come on to rain. The harbour is full of things that don\'t float any more, and at the end of the last quay there is a ship with one mast and a bad smell. There is someone sitting on a bollard between her and it. The bollard does not look comfortable.'),
     l('hedra', 'Take them round by the nets, Mab. All of you, go round. No, not you. He has not come for us.'),
   ],
-  quay_ulmar: [
-    l('ulmar', 'Collector! There you are. I heard about the coat. They say it does not stop you. I have been stopped by very few things in my life, and one of them was you, on the ice, and I do so like to be told about it again.'),
+  quay_brannoc: [
+    l('brannoc', 'Collector! There you are. I heard about the coat. They say it does not stop you. I have been stopped by very few things in my life, and one of them was you, on the ice, and I do so like to be told about it again.'),
     l('ysra', 'Did he send you?'),
-    l('ulmar', 'Him? He says, let her walk, she has somewhere to be. I owe him everything I have, so I am not going to kill you. Probably. I only want to take your measure. Stand up straight.'),
+    l('brannoc', 'Him? He says, let her walk, she has somewhere to be. I owe him everything I have, so I am not going to kill you. Probably. I only want to take your measure. Stand up straight.'),
   ],
-  quay_ulmar_down: [
+  quay_brannoc_down: [
     l('narrator', 'He steps back and looks down at his chest, where the coat has opened to the rib. He puts a finger in it, and looks at the finger. Then he starts to laugh, and it goes on all along the empty harbour, and the gulls get up.'),
-    l('ulmar', 'Better! Oh, that is a great deal better. It is not there yet, you understand. I can see where it is going. Go on and get on your little boat.'),
-    l('ulmar', 'I shall want to see that again when it is finished. Do not let anybody else finish it. I would take that very badly.'),
+    l('brannoc', 'Better! Oh, that is a great deal better. It is not there yet, you understand. I can see where it is going. Go on and get on your little boat.'),
+    l('brannoc', 'I shall want to see that again when it is finished. Do not let anybody else finish it. I would take that very badly.'),
   ],
   quay_out: [
     l('narrator', 'Nobody on the ship says anything as she comes up the plank. Ansa looks at her ribs, and goes for the bandages without being asked. Hedra has her arms folded. Mab puts a bowl into her hand.'),
     l('narrator', 'Emeric is sitting in the bow with his back to all of it, facing the water. He has got his pebbles lined up along the rail. He looks at the sea for a long time. Then he moves one, very carefully, and goes back to the start.'),
     card('Behind her, a coast is on its knees.\nAhead of her, the river runs out into the sea,\nand something at its mouth has turned over in its sleep.'),
   ],
-  omen_ulmarquay: [l('narrator', 'A mooring stone on the old quay, grey and rounded, older than the sea wall. There are rope-grooves worn deep in it from ships nobody has any record of. It is wet, and the rain is falling a little to one side of it.')],
+  omen_measure: [l('narrator', 'A mooring stone on the old quay, grey and rounded, older than the sea wall. There are rope-grooves worn deep in it from ships nobody has any record of. It is wet, and the rain is falling a little to one side of it.')],
   // ---------------- Part IV, Batch B: The Crossing ----------------
   salt_tull: [
     l('tull', 'Tull. Captain Tull, if you like, and you will like it, for what she is paying. There are three rules on my ship. You do not touch the crew, you do not touch the cargo, and if anything comes aboard after dark then it is your lookout, not mine. It rolls a bit. You get used to it.'),
     l('narrator', 'It rolls a great deal. The whole deck goes out from under her and comes back, slowly, whatever she does. She has not been on a ship in her life.'),
     l('mab', 'Eat that. No, I know. Eat it anyway, and look at the horizon.'),
-    l('tam', 'I do not like the sea, Ysra. Nothing on it is written down, and it goes on and on. Look, he is counting the rope.'),
+    l('pell', 'I do not like the sea, Ysra. Nothing on it is written down, and it goes on and on. Look, he is counting the rope.'),
     l('narrator', 'Emeric has found a coil on the foredeck. He has been going through it, a hand at a time. When he comes to the end of it he sits a while, with his brow creased, and starts again.'),
   ],
   salt_mutiny: [
@@ -1422,7 +1416,7 @@ Object.assign(SCENES, {
   omen_drownedfleet: [l('narrator', 'A stone is lashed to the keel of a ship so old that it has no planks, only ribs. Somebody took it to sea on purpose, and came a very long way, and it did not save them. It is warm, down here in the wet.')],
   sea_calm: [
     l('narrator', 'A bright, flat morning. There is a line on the horizon that Tull swears is land. Nobody has spoken for an hour. Every gull they have seen since dawn has been flying the same way, very low, and none of them are calling.'),
-    l('tam', 'It is breathing. Ysra? The sea. It has been doing it for a while now. In, and out.'),
+    l('pell', 'It is breathing. Ysra? The sea. It has been doing it for a while now. In, and out.'),
   ],
   sea_arm: [
     l('narrator', 'It comes up over the rail without any fuss, and goes on coming up. It is as thick as a counting-house. It feels along the deck for a moment, like someone looking for spectacles.'),
@@ -1441,7 +1435,7 @@ Object.assign(SCENES, {
   ],
   sea_inside: [
     l('narrator', 'It is warm. It is quite dark, and it is very much bigger in here than it ought to be. There are ribs overhead like the roof of a cathedral. There are a number of ships. There are also people, who have been here for some time, and they have heard someone coming.'),
-    l('tam', 'I came with you. I do not know why. Do not say anything. Just walk that way, toward where it is thinner.'),
+    l('pell', 'I came with you. I do not know why. Do not say anything. Just walk that way, toward where it is thinner.'),
   ],
   sea_cut: [
     l('narrator', 'It takes a long time. It has got a hide like a sea wall. When the Long Tally comes through there is daylight, and a great deal of water, and then she is going down through green, and up, and there is a boat with Sett in it, standing up, looking very annoyed.'),
@@ -1472,37 +1466,37 @@ Object.assign(SCENES, {
     l('narrator', 'She is very small, and very old, and she takes Emeric\'s face in both hands, and turns it to the light. He lets her. He tells her how many stones there are in the wall. She nods, as if that is about right.'),
     l('aune', 'He is not gone, you know. Who told you he was gone? They read him out. It is a different thing. You can read a book aloud until there is nobody left in the room, and it still has all of its pages.'),
     l('aune', 'I can open the way. I cannot go in. Neither can Hedra, she has never owed anyone a thing in her life. It would need to be someone that he is in the account with. But the way is through the Court of Small Claims, and they will want paying.'),
-    l('tam', '...I will go.'),
+    l('pell', '...I will go.'),
   ],
   shore_out: [l('narrator', 'Pell sits on the rail for a long while that evening, notches to the sea. Pell has not said anything funny all day. Nobody has any idea what to do about it.')],
   omen_greyshore: [l('narrator', 'She puts her hand on it. Nothing leans, and nothing runs uphill. It is only warm, like a dog that has been lying in the sun. She finds that she has shut her eyes.')],
   omen_greyshore2: [l('narrator', 'This one has been used as a doorstep by somebody, for about a thousand years. There is a hollow worn into the top of it. It fits her heel exactly.')],
   omen_greyshore3: [l('narrator', 'Moss grows on every side of it but one, and the bare side faces west. When she stands on that side she feels very slightly lighter, and very slightly more sad.')],
   omen_greyshore4: [l('narrator', 'A stone in among the trees. All the trees here lean a little away from it, and they have grown like that for so long that it looks like good manners.')],
-  court_tam: [
+  court_pell: [
     l('narrator', 'It is a very big wood for something that size. Nobody came along. Pell asked them not to, and said it was because they were all so loud.'),
-    l('tam', 'All right. All right, Pell. River issue, forty-one notches, excellent penmanship. You have been in worse places. You have been in a Baron\'s strongbox.'),
+    l('pell', 'All right. All right, Pell. River issue, forty-one notches, excellent penmanship. You have been in worse places. You have been in a Baron\'s strongbox.'),
     l('narrator', 'Press to beat your paper wings. You cannot fight. You never could, and you have always been careful not to let it show.'),
   ],
   court_watched: [
     l('narrator', 'They are in all the trees: the small claims, every IOU and pawn-ticket and unpaid tab the sea ever took in, fluttering. They turn their backs as Pell goes by, in rows, so that the whole way down the avenue nobody is looking.'),
-    l('tam', 'I know you can hear me. You could say something. It would not kill you to say something.'),
+    l('pell', 'I know you can hear me. You could say something. It would not kill you to say something.'),
   ],
   court_queen: [
     l('narrator', 'At the end of the wood there is a clearing, and something is sitting in the middle of it. It is the same as Pell, in the way that the sea is the same as a cup of water: a heap of every small debt ever written down, with a face. It looks at Pell for a while.'),
-    l('mothqueen', 'River issue, forty-one notches. Drusk\'s drawing tally. You call yourself Pell, on a road, to sound as if you were somebody.'),
-    l('tam', 'I do. It has been very useful.'),
-    l('mothqueen', 'You are a record. That is all any of us are. And your forty-first notch was cut by night, over the wrong name. You are a forgery that got up and walked, to keep a large woman company. Why?'),
-    l('tam', 'She looked as if she could use it.'),
-    l('mothqueen', 'And if some clever person were to find the forgery, and strike it? If the account were corrected? What do you think happens to a record that has been struck?'),
+    l('claims', 'River issue, forty-one notches. Drusk\'s drawing tally. You call yourself Pell, on a road, to sound as if you were somebody.'),
+    l('pell', 'I do. It has been very useful.'),
+    l('claims', 'You are a record. That is all any of us are. And your forty-first notch was cut by night, over the wrong name. You are a forgery that got up and walked, to keep a large woman company. Why?'),
+    l('pell', 'She looked as if she could use it.'),
+    l('claims', 'And if some clever person were to find the forgery, and strike it? If the account were corrected? What do you think happens to a record that has been struck?'),
     l('narrator', 'Pell does not say anything. Pell has gone very small.'),
-    l('mothqueen', 'The way in is open. The price is that you know that, and you do not tell her. Go on.'),
+    l('claims', 'The way in is open. The price is that you know that, and you do not tell her. Go on.'),
   ],
   court_out: [
     l('ysra', 'Well? What did they want?'),
-    l('tam', 'Oh, nothing! Nothing at all, they were terribly dull. They wanted me to know that I am a disgrace, and I said I knew. Is there any of that soup?'),
+    l('pell', 'Oh, nothing! Nothing at all, they were terribly dull. They wanted me to know that I am a disgrace, and I said I knew. Is there any of that soup?'),
   ],
-  omen_mothcourt: [l('narrator', 'A flood stone taller than a person, in among the small claims, and for someone Pell\'s size it is like coming upon a cliff. Pell lands on it. The notches on it are deep and old and honest, and nobody has ever re-cut a single one.')],
+  omen_smallclaims: [l('narrator', 'A flood stone taller than a person, in among the small claims, and for someone Pell\'s size it is like coming upon a cliff. Pell lands on it. The notches on it are deep and old and honest, and nobody has ever re-cut a single one.')],
   ledger_in: [
     l('aune', 'Lie down next to him. Give me your hand, not the one with the bow on it. It will be everywhere he has been, in the order that he counted it. Do not stop to look at anything. Do not read what you find, or you will be there until you have finished it.'),
     l('hedra', 'I have got your name. I am holding on to it, and I will not let go, and if you hear me call then you drop whatever it is and you come. Do you understand? Whatever it is.'),
@@ -1526,7 +1520,7 @@ Object.assign(SCENES, {
   ],
   omen_ledger: [l('narrator', 'There is a stone by the fountain that was never there. He has put it in afterward, in his mind, because he likes to have something to count from. It has a number on it, very small. It is the only thing here that has been done in pencil, as if he meant to come back and check it.')],
   h4_hill: [
-    l('kestrel', 'The chain and the river! Nearly there! There is a bridge, and on the other side I am told they have bread!'),
+    l('drusker', 'The chain and the river! Nearly there! There is a bridge, and on the other side I am told they have bread!'),
     l('narrator', 'She knows the song. She walks down the column, and they don\'t see her. She is there too, up ahead, younger, with nothing broken, and she is laughing at something. She doesn\'t go and look.'),
   ],
   h4_count: [
@@ -1555,7 +1549,7 @@ Object.assign(SCENES, {
   ],
   hundred4_out: [card('He is awake.\nHe has not looked at her.\nAnd somewhere to the east, for the first time,\nsomeone has started to check the figures.')],
   omen_hundredfour: [l('narrator', 'Somebody has hung a Drusk coat on this flood stone, to dry, with the chain stitched on it. She has passed it before, on a clear day. The flames in the cook-fires all lean toward it. She takes the coat down and folds it, and it is the only thing she has done here that nobody asked her to do.')],
-  // ---------------- Part IV, Batch D: The Kept City ----------------
+  // ---------------- Part IV, Batch D: The Escrow ----------------
   turning_back: [
     l('narrator', 'Tull takes them back up the coast for nothing, and won\'t say why. The coast is on fire from Vellamar to the Drusk, and the grey banners are everywhere. Emeric sits in the bow with a stack of Hedra\'s paper. He has gone through all of it. He asks Mab for more.'),
     l('ansa', 'The Ashkar have lost. Everyone says so. Their Emperor has been pushed back to the river, with what is left of the vats.'),
@@ -1578,7 +1572,7 @@ Object.assign(SCENES, {
     l('narrator', 'There is something coming up the road out of the river that she has heard about in a song. It is taller than the song said.'),
   ],
   turning_out: [
-    l('tam', 'Ysra. It is so loud. Can you not hear it? Everything is being read out at once. I feel wonderful. I feel as if I could eat a horse. Why is nobody else laughing?'),
+    l('pell', 'Ysra. It is so loud. Can you not hear it? Everything is being read out at once. I feel wonderful. I feel as if I could eat a horse. Why is nobody else laughing?'),
     l('narrator', 'And when the sun comes up on the next day, there is a city standing in the mouth of the river, where nobody built one. It is grey and white, and it has a light on it. The river goes round it. All along the road, the people have started to run.'),
   ],
   omen_turning: [l('narrator', 'This flood stone is not warm any more. It is hot, and it is humming, and the notches on it are filling up with water from inside. She takes her hand away before it can tell her anything.')],
@@ -1599,40 +1593,40 @@ Object.assign(SCENES, {
   ],
   wet_out: [l('narrator', 'It rains for nine days. The things in the hills get bolder. On the tenth day they come over a ridge, and there are forty thousand people on the road ahead of them, all going the same way, and there is singing.')],
   omen_wethills: [l('narrator', 'He stops at it, and looks, and takes a stub of pencil out of his coat. He has never seen it before. He writes a small number on the side, and underlines it. Then he stands and looks at what he has written for some time.')],
-  kept_gate: [
+  escrow_gate: [
     l('narrator', 'It is the cleanest thing that she has ever seen. The wall is white. There are no guards to speak of, only some pleasant young people with lists, and they ask you your name, and they are so glad you have come. Nothing here is owned by anyone. It is all held in escrow, and the river cannot touch what is held.'),
-    l('crownsman', 'Mistress Vane! And Master Sael! He said that you would be along. You are expected. You do not need to do anything. You must be so tired.'),
+    l('rider', 'Mistress Vane! And Master Sael! He said that you would be along. You are expected. You do not need to do anything. You must be so tired.'),
     l('emeric', 'Do not sign anything. Do not eat anything. Do you hear me? Stand next to me, and let me look at it. Not you. I was talking to Mab.'),
     l('narrator', 'Behind them, out past the gate, things are walking up and down at the edge of the light, wet to the shoulder. They do not come any closer. Nobody in the line looks round.'),
   ],
-  kept_street: [
+  escrow_street: [
     l('narrator', 'Nobody here is sick. There are fountains, and they are all working. A woman comes up to Ysra with a loaf and gives it to her, and walks away, and that is the whole of what happens. She stands in the road holding it. There is no fight anywhere in this city. There is nothing here to hit.'),
     l('narrator', 'There is no reason you would need to draw that. Keep walking. It is very nice here.'),
   ],
-  kept_hungry: [
+  escrow_hungry: [
     l('townsman', 'Did you lose somebody, out there? We all did. I had a son, I think. I cannot quite... It is so good of him. It is so good of him to see to everything, is it not? You should get some rest.'),
     l('narrator', 'He is smiling, and he is quite well, and he is sweeping a step that is perfectly clean. She looks along the street. They are all so happy. She has been in a great many massacres, and the only thing she has ever seen with quite that look on its face was dead.'),
   ],
-  kept_oriel: [
+  escrow_oriel: [
     l('oriel', 'Yes, it is me. Duchess Oriel. He married me for the duchy\'s paper, the winter my brothers went through the ice. I expect there was a wedding. It is a very good likeness, on the coins.'),
     l('oriel', 'I hated that man for a year, in a tower, and I never said a word. Do you know what he said to me when he came up to see me? "Thank you." In that voice. And I was so happy that I wept, and I have been happy ever since, and I can feel it, like a hand on the back of my neck. Do not stay here, Ysra Vane. You will like it.'),
   ],
-  kept_thane: [
-    l('crowned', 'Ysra. You look well. You look terrible. There, that is better, is it not? I always could make you laugh.'),
-    l('crowned', 'I know what you want. It is all right. You can try again, if it would help. Or there is a house, on the hill. There is a forge. Nell is there, and she has the top field. No one will come for you at that hour. Not here. All you have to do is sit down.'),
+  escrow_thane: [
+    l('chancellor', 'Ysra. You look well. You look terrible. There, that is better, is it not? I always could make you laugh.'),
+    l('chancellor', 'I know what you want. It is all right. You can try again, if it would help. Or there is a house, on the hill. There is a forge. Nell is there, and she has the top field. No one will come for you at that hour. Not here. All you have to do is sit down.'),
     l('narrator', 'It is the voice. It would be so easy. It goes all through her, and it knows how many, and there is no part of her that isn\'t tired. Her hand has come off the sword. She looks down at it, and she has no memory of doing that.'),
     l('emeric', 'Excuse me.'),
     l('narrator', 'It is the first time he has spoken to him. He is standing there in a borrowed coat, with ink on his fingers. He doesn\'t look up. He is reading something.'),
-    l('crowned', 'Emeric. My dear friend. You are awake. I am so glad.'),
+    l('chancellor', 'Emeric. My dear friend. You are awake. I am so glad.'),
     l('emeric', 'Yes. Thank you. Might I have a look at your books?'),
   ],
-  kept_out: [
+  escrow_out: [
     l('narrator', 'He laughed. It was a wonderful laugh. He told them that anyone may look at anything, and that nothing here is hidden, and they gave him a lamp and a very polite young man to carry it. That night he got rid of the young man.'),
     l('ysra', 'Emeric.'),
     l('narrator', 'He stops. He doesn\'t turn around. It is the first time she has said it to him since he woke up. She finds that she has nothing to go after it.'),
     l('emeric', 'Keep your hand on the sword. I will need about two days.'),
   ],
-  omen_keptcity: [l('narrator', 'They have built a very fine fountain around it, and put a little railing there. The water runs over it and doesn\'t get it wet. Nobody in the Kept City can tell you what it is. They all walk around it on the same side. It is the only thing in the whole city that isn\'t pleased to see her.')],
+  omen_escrow: [l('narrator', 'They have built a very fine fountain around it, and put a little railing there. The water runs over it and doesn\'t get it wet. Nobody in the Kept City can tell you what it is. They all walk around it on the same side. It is the only thing in the whole city that isn\'t pleased to see her.')],
   audit_in: [
     l('narrator', 'A hundred miles of shelves. Every river\'s books run down to the sea, and here they are. He has never in his life seen anything so beautiful, and he stands there with the stolen lamp, and for a moment he is eleven years old.'),
     l('emeric', 'It is all in order. Of course it is. Every debt anyone ever owed. They would never lose a thing like that. It would never occur to them that anybody would want to read it.'),
@@ -1676,43 +1670,43 @@ Object.assign(SCENES, {
     l('sett', 'My lady has asked me to...'),
     l('ansa', 'No. I have not. I am holding it with you. Give me that spear, I have been watching you do this for eleven years. Go on, you. I have a question for someone about who keeps the accounts, and I gather he has been answered. Go!'),
   ],
-  debt_ulmar: [
-    l('ulmar', 'Collector! There you are! Oh, this is wonderful. Listen to that. His paper is not worth the ink, and I am out of his debt by nightfall. I can feel it, like taking off a wet coat.'),
-    l('ulmar', 'I told you not to let anyone else finish it. Well? Let me have a look at it. No more measures. You have no idea what a treat this is.'),
+  debt_brannoc: [
+    l('brannoc', 'Collector! There you are! Oh, this is wonderful. Listen to that. His paper is not worth the ink, and I am out of his debt by nightfall. I can feel it, like taking off a wet coat.'),
+    l('brannoc', 'I told you not to let anyone else finish it. Well? Let me have a look at it. No more measures. You have no idea what a treat this is.'),
   ],
-  debt_ulmar_down: [
+  debt_brannoc_down: [
     l('narrator', 'He is on one knee. He has got a very great deal of the Long Tally in him, and he has dropped the new sword, and the chain on his coat has come unstitched. He is laughing so hard that he cannot get his breath.'),
-    l('ulmar', 'There! That is it. That is finished. Oh, that is the best thing I have ever seen in my life. Go on, go on up. He is not much, without it. Do you know, I had forgotten that he was not much?'),
+    l('brannoc', 'There! That is it. That is finished. Oh, that is the best thing I have ever seen in my life. Go on, go on up. He is not much, without it. Do you know, I had forgotten that he was not much?'),
   ],
-  debt_marshal: [
+  debt_surveyor: [
     l('narrator', 'She is standing in the road with her staff, up to her ankles in water that is not there, and it is draining away from her, gently. There is a good deal less of her than there was.'),
     l('surveyor', 'Collector. So it was out by one. I stood on a bridge like yours, sixty years ago, and I was the one they kept to watch. I knew that there was something wrong with it. I have spent all of this time reading silt for what.'),
     l('surveyor', 'I never could add.'),
     l('narrator', 'She lets go of the staff. There is nothing in the road now but a little wet silt, in the shape of somebody sitting down. She knows how that goes. She steps around it.'),
   ],
-  debt_tam: [
-    l('tam', 'Ysra? Could you stop for a moment? Only for a moment. I would like to ride on your shoulder. I know that you are busy.'),
+  debt_pell: [
+    l('pell', 'Ysra? Could you stop for a moment? Only for a moment. I would like to ride on your shoulder. I know that you are busy.'),
     l('narrator', 'Pell has never weighed anything for as long as she has known it, but now it weighs less. She can see the stairs through the wood. The notches are fading, the forty-first first. It has got very quiet.'),
     l('ysra', 'What is this? What is happening to you? Pell. Hedra! Pell, what did they tell you?'),
-    l('tam', 'Oh, I knew. I have known for simply ages. They told me on the shore. I am a record, and my last notch is a forgery, and he has just struck it. I did not want to spoil it. You had got your friend back, and you were so bad at being happy, I wanted to see if you would get any better.'),
+    l('pell', 'Oh, I knew. I have known for simply ages. They told me on the shore. I am a record, and my last notch is a forgery, and he has just struck it. I did not want to spoil it. You had got your friend back, and you were so bad at being happy, I wanted to see if you would get any better.'),
     l('ysra', 'Then I will go back. I will tell it to put it back, I do not care about the...'),
-    l('tam', 'No you will not. He has done his sum. It is a very good sum. Do not be stupid, you have got somewhere to be.'),
-    l('tam', 'They asked me why I did it. Why a forged stick would get up and walk, to keep a large woman company. Do you know what I said?'),
+    l('pell', 'No you will not. He has done his sum. It is a very good sum. Do not be stupid, you have got somewhere to be.'),
+    l('pell', 'They asked me why I did it. Why a forged stick would get up and walk, to keep a large woman company. Do you know what I said?'),
     l('narrator', 'There is a small warm place on her shoulder. She stands in the road for a while. It takes some time before she is quite certain that it is gone. And it does not hurt, and it is not going to start hurting for a long time, she knows how this works.'),
     l('narrator', 'She looked as if she could use it.'),
   ],
   debt_out: [l('narrator', 'Up ahead there is only the last flight of the great stair. There isn\'t any more light on it than there should be. It is just a very big stair, in the rain, with a lot of steps. She has a notched stick and a bad arm, and nothing else in the world that isn\'t hers.')],
   omen_baddebt: [l('narrator', 'It is only a stone. She puts her hand on it, from habit. It is cold, and it is wet, and it was always only a stone, and it has nothing to say to anybody. She keeps her hand there a moment longer than she has to.')],
   one_stair: [l('narrator', 'He is at the top. He has sent everyone away, or they have gone. He has put on the Chancellor\'s grey armour, all by himself, and he has done up the straps wrong. It has stopped raining.')],
-  one_crowned: [
-    l('crowned', 'Ysra. You always did come when it mattered. They tell me that there has been a clerical error.'),
+  one_chancellor: [
+    l('chancellor', 'Ysra. You always did come when it mattered. They tell me that there has been a clerical error.'),
     l('narrator', 'It is still there, some of it. There\'s a sound behind the words, like someone turning pages in another house. His hands are very fine. They don\'t look quite as if they belong to him. They were borrowed, like everything else.'),
     l('ysra', 'Garrick.'),
     l('narrator', 'She has hit this man so many times. Now, then. Let us see.'),
   ],
-  one_crowned_down: [
+  one_chancellor_down: [
     l('narrator', 'It goes in. It goes in, and he looks down, and there is blood. It is quite ordinary. There is the very slightest pause, and all the way across the empty square, she can hear every bird get up.'),
-    l('crowned', 'That was... you hurt me. You actually... I had forgotten. Wait. Wait, I can still...'),
+    l('chancellor', 'That was... you hurt me. You actually... I had forgotten. Wait. Wait, I can still...'),
   ],
   one_thane: [
     l('thane', 'All right. All right, then. Here are the terms. They were good enough the first time.'),

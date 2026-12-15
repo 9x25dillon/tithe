@@ -5,7 +5,7 @@ import { TILE } from '../realm/worldGen';
 import { bakeArt, inkSprite } from './art';
 
 /** those who've been at it a while */
-const BLOODIED = /^(realm_(thug|soldier|hunter|guard|hound|houndknight|gnawer|paleflock|chainknight|penitent|cultist)|boss_|hero_|young_|stump_|wreck_|emeric_)/;
+const BLOODIED = /^(realm_(thug|soldier|hunter|guard|hound|houndknight|gnawer|paleflock|assayguard|penitent|cultist)|boss_|hero_|young_|stump_|wreck_|emeric_)/;
 
 /**
  * No art assets - every texture is drawn procedurally with Graphics and
@@ -267,14 +267,14 @@ export class BootScene extends Phaser.Scene {
     // ---- the cast ----
     // Ysra: ash-white braid and black cloak; Part I's Ysra carries the Long Tally and a collector's crossbow on her left forearm.
     // Each pose moves the legs and the cloak's hem, so running reads as running.
-    interface Look { hair: number; cloak: number; tunic: number; slab: boolean; iron: boolean; mark: boolean; braid: boolean; stump?: boolean }
+    interface Look { hair: number; cloak: number; tunic: number; tally: boolean; crossbow: boolean; braid: boolean; stump?: boolean }
     const shade = (c: number, k: number) => {
       const r = (c >> 16) & 255, gg = (c >> 8) & 255, b = c & 255;
       const f = (v: number) => Math.max(0, Math.min(255, Math.round(k < 1 ? v * k : v + (255 - v) * (k - 1))));
       return (f(r) << 16) | (f(gg) << 8) | f(b);
     };
     const pose = (key: string, look: Look, legs: [number, number, number, number], hem: number, lift = 0) => make(key, 30, 46, (g) => {
-      if (look.slab) {
+      if (look.tally) {
         // the Long Tally: a collector's blade, long and narrow, its back cut with a notch for every debt paid
         g.fillStyle(0x3b3b42, 1); g.fillTriangle(3, 6 + lift, 6, 4 + lift, 27, 41); g.fillTriangle(3, 6 + lift, 25, 43, 27, 41);
         g.lineStyle(1, 0x9a9aa4, 1).lineBetween(6, 4 + lift, 27, 41);
@@ -321,13 +321,12 @@ export class BootScene extends Phaser.Scene {
         }
         g.fillStyle(0x4a2a1a, 1).fillRect(bx, 20 + lift, 3, 1);
       }
-      if (look.mark) g.fillStyle(0x7f1d1d, 1).fillRect(11, 15 + lift, 7, 2).fillStyle(0xb91c1c, 1).fillRect(13, 15 + lift, 2, 1); // the mark, bleeding through a wrap
       // eyes, hard under the brow
       g.fillStyle(0x3a2a20, 1).fillRect(12, 8 + lift, 3, 1).fillRect(16, 8 + lift, 3, 1);
       g.fillStyle(0x1c1917, 1).fillRect(13, 9 + lift, 2, 2).fillRect(17, 9 + lift, 2, 2);
       g.fillStyle(0x8a5e48, 1).fillRect(15, 10 + lift, 1, 3).fillRect(14, 13 + lift, 3, 1);
-      if (look.iron) g.fillStyle(0x7f1d1d, 0.9).fillRect(11, 11 + lift, 3, 1); // old cheek scar
-      if (look.iron) {
+      if (look.crossbow) g.fillStyle(0x7f1d1d, 0.9).fillRect(11, 11 + lift, 3, 1); // old cheek scar
+      if (look.crossbow) {
         // a leather bracer with a small collector's crossbow strapped along the forearm
         g.fillStyle(0x3a2a1c, 1).fillRoundedRect(18, 17 + lift, 7, 5, 2);
         g.fillStyle(0x5a4128, 1).fillRect(20, 20 + lift, 6, 4).fillRect(23, 22 + lift, 4, 7);
@@ -346,7 +345,7 @@ export class BootScene extends Phaser.Scene {
       else g.fillStyle(0xd9c4a8, 1).fillRect(20, 20 + lift, 6, 3).fillRect(24, 22 + lift, 3, 7).fillStyle(0xb39a80, 1).fillRect(26, 22 + lift, 1, 7);
     });
     // Pell in flight: the tally-stick on two paper wings cut from a ledger page
-    const tamPose = (g: Phaser.GameObjects.Graphics, lift: number) => {
+    const pellPose = (g: Phaser.GameObjects.Graphics, lift: number) => {
       g.fillStyle(0xe7e0cc, 0.95).fillTriangle(11, 12, 1, 4 - lift, 3, 18 - lift).fillTriangle(15, 12, 25, 4 - lift, 23, 18 - lift);
       g.lineStyle(1, 0x3a2a1c, 0.7).lineBetween(3, 8 - lift, 9, 11).lineBetween(4, 13 - lift, 10, 13).lineBetween(23, 8 - lift, 17, 11).lineBetween(22, 13 - lift, 16, 13);
       g.fillStyle(0x7a5a38, 1).fillRect(11, 3, 4, 24);
@@ -366,22 +365,22 @@ export class BootScene extends Phaser.Scene {
       pose(`${prefix}_jump`, look, [8, 4, 18, 1], 2);
       pose(`${prefix}_fall`, look, [7, 1, 19, 3], -2);
       make(`${prefix}_roll`, 30, 46, (g) => {
-        if (look.slab) g.fillStyle(0x3f3f46, 1).fillTriangle(3, 23, 5, 21, 28, 40);
+        if (look.tally) g.fillStyle(0x3f3f46, 1).fillTriangle(3, 23, 5, 21, 28, 40);
         g.fillStyle(look.cloak, 1).fillEllipse(15, 34, 28, 22);
         g.fillStyle(look.hair, 1).fillEllipse(21, 29, 9, 7);
-        if (look.iron) g.fillStyle(0x5a4128, 1).fillRect(7, 36, 7, 4);
+        if (look.crossbow) g.fillStyle(0x5a4128, 1).fillRect(7, 36, 7, 4);
       });
     };
-    heroSet('hero', { hair: 0xe5e7eb, cloak: 0x17131c, tunic: 0x2a2530, slab: true, iron: true, mark: false, braid: true });
-    heroSet('young', { hair: 0x8a7760, cloak: 0x3a2f24, tunic: 0x57472f, slab: false, iron: false, mark: false, braid: true });
-    heroSet('boy', { hair: 0x2b1d12, cloak: 0x5c6b78, tunic: 0x7f8ea0, slab: false, iron: false, mark: false, braid: false });
-    heroSet('child', { hair: 0x8a7760, cloak: 0x4b4436, tunic: 0x6b6250, slab: false, iron: false, mark: false, braid: false });
-    heroSet('emeric', { hair: 0x2b1d12, cloak: 0x5c6b78, tunic: 0x7f8ea0, slab: false, iron: false, mark: false, braid: false });
-    heroSet('thane', { hair: 0x1c1917, cloak: 0x6b6250, tunic: 0x3b3a36, slab: false, iron: false, mark: false, braid: false });
-    heroSet('wreck', { hair: 0x8f8a80, cloak: 0x241f1a, tunic: 0x3a2f28, slab: false, iron: false, mark: false, braid: true });
-    heroSet('stump', { hair: 0xa8a29e, cloak: 0x2a2520, tunic: 0x3a2f24, slab: false, iron: false, mark: false, braid: true, stump: true });
+    heroSet('hero', { hair: 0xe5e7eb, cloak: 0x17131c, tunic: 0x2a2530, tally: true, crossbow: true, braid: true });
+    heroSet('young', { hair: 0x8a7760, cloak: 0x3a2f24, tunic: 0x57472f, tally: false, crossbow: false, braid: true });
+    heroSet('boy', { hair: 0x2b1d12, cloak: 0x5c6b78, tunic: 0x7f8ea0, tally: false, crossbow: false, braid: false });
+    heroSet('child', { hair: 0x8a7760, cloak: 0x4b4436, tunic: 0x6b6250, tally: false, crossbow: false, braid: false });
+    heroSet('emeric', { hair: 0x2b1d12, cloak: 0x5c6b78, tunic: 0x7f8ea0, tally: false, crossbow: false, braid: false });
+    heroSet('thane', { hair: 0x1c1917, cloak: 0x6b6250, tunic: 0x3b3a36, tally: false, crossbow: false, braid: false });
+    heroSet('wreck', { hair: 0x8f8a80, cloak: 0x241f1a, tunic: 0x3a2f28, tally: false, crossbow: false, braid: true });
+    heroSet('stump', { hair: 0xa8a29e, cloak: 0x2a2520, tunic: 0x3a2f24, tally: false, crossbow: false, braid: true, stump: true });
     // Pell: a river tally-stick, notched down one side, with one eye where the wood split
-    make('npc_tam', 16, 16, (g) => {
+    make('npc_pell', 16, 16, (g) => {
       g.fillStyle(0x7a5a38, 1).fillRect(6, 1, 4, 14);
       g.fillStyle(0x9a7a52, 1).fillRect(6, 1, 1, 14);
       g.fillStyle(0x3a2a1c, 1);
@@ -403,32 +402,32 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(0x6b3a1e, 1).fillRect(3, 0, 12, 4).fillRect(3, 2, 2, 8).fillRect(13, 2, 2, 8);
       g.fillStyle(0x1c1917, 1).fillRect(7, 6, 1, 1).fillRect(10, 6, 1, 1);
     });
-    // the Conclave of Five: tall, wrong, and standing very still
-    make('npc_unspoken', 44, 86, (g) => {
+    // the Reckoner and its bailiffs: tall, wrong, and standing very still
+    make('npc_reckoner', 44, 86, (g) => {
       g.fillStyle(0x1e1b4b, 1).fillTriangle(2, 86, 22, 12, 42, 86);
       g.fillStyle(0xe0e7ff, 1).fillEllipse(22, 12, 18, 24);
       g.lineStyle(2, 0x312e81, 1).lineBetween(14, 12, 30, 12).lineBetween(22, 2, 22, 22);
     });
-    make('npc_cinder', 44, 86, (g) => {
+    make('npc_bailiff_tall', 44, 86, (g) => {
       g.fillStyle(0x431407, 1).fillTriangle(8, 86, 22, 22, 36, 86);
       g.fillStyle(0xfb923c, 0.9).fillTriangle(0, 40, 22, 22, 18, 60).fillTriangle(44, 40, 22, 22, 26, 60);
       g.fillStyle(0xfed7aa, 1).fillCircle(22, 14, 9);
       g.fillStyle(0xfacc15, 1).fillCircle(19, 13, 2).fillCircle(25, 13, 2);
     });
-    make('npc_auditor', 28, 42, (g) => {
+    make('npc_bailiff_small', 28, 42, (g) => {
       g.fillStyle(0x3f3f46, 1).fillRoundedRect(4, 18, 20, 24, 4);
       g.fillStyle(0xfef9c3, 1).fillCircle(14, 10, 10);
       g.fillStyle(0x0c0a09, 1).fillCircle(10, 9, 3).fillCircle(18, 9, 3).fillRect(9, 15, 10, 1);
       g.fillStyle(0xd6d3d1, 1).fillRect(20, 22, 8, 12); // the ledger
     });
-    make('npc_murrain', 56, 74, (g) => {
+    make('npc_bailiff_old', 56, 74, (g) => {
       g.fillStyle(0x3f6212, 1).fillRoundedRect(14, 30, 28, 44, 8);
       g.fillStyle(0x84cc16, 1).fillEllipse(28, 22, 54, 40);
       g.fillStyle(0x365314, 1).fillCircle(14, 18, 5).fillCircle(32, 12, 6).fillCircle(44, 24, 4);
       g.fillStyle(0xfef08a, 1).fillCircle(22, 44, 2).fillCircle(34, 44, 2);
     });
     // Garrick Thane, enthroned among them: a huge scarred man under an iron crown
-    make('npc_crowned', 60, 100, (g) => {
+    make('npc_chancellor', 60, 100, (g) => {
       g.fillStyle(0x18181b, 1).fillTriangle(0, 100, 30, 24, 60, 100);
       g.fillStyle(0x27272a, 1).fillRect(14, 30, 32, 46);
       g.fillStyle(0xd4a27f, 1).fillCircle(30, 18, 12);
@@ -479,7 +478,7 @@ export class BootScene extends Phaser.Scene {
     make('npc_emeric', 30, 46, emeric);
     make('boss_emeric', 30, 46, emeric);
     const thane = (g: Phaser.GameObjects.Graphics) => {
-      // Broad shoulders and an asymmetrical war-cloak make Thane imposing before he becomes Crowned.
+      // Broad shoulders and an asymmetrical war-cloak make Thane imposing before he becomes Chancellor.
       g.fillStyle(0x3b3a36, 1).fillRect(8, 20, 24, 28);
       g.fillStyle(0x6b6250, 1).fillTriangle(2, 58, 20, 18, 38, 58);
       g.fillStyle(0x484238, 1).fillTriangle(20, 18, 38, 58, 27, 54);
@@ -523,14 +522,14 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(0xb08a2c, 1).fillRoundedRect(7, 0, 14, 5, 2).fillRect(7, 3, 3, 14);
       g.fillStyle(0x1c1917, 1).fillRect(11, 7, 2, 2).fillRect(16, 7, 2, 2);
     });
-    make('tam_ysra', 26, 30, (g) => tamPose(g, 0));
-    make('tam_run0', 26, 30, (g) => tamPose(g, 2));
-    make('tam_run1', 26, 30, (g) => tamPose(g, 4));
-    make('tam_run2', 26, 30, (g) => tamPose(g, 2));
-    make('tam_run3', 26, 30, (g) => tamPose(g, 0));
-    make('tam_jump', 26, 30, (g) => tamPose(g, 5));
-    make('tam_fall', 26, 30, (g) => tamPose(g, 1));
-    make('tam_roll', 26, 30, (g) => tamPose(g, 3));
+    make('pell_ysra', 26, 30, (g) => pellPose(g, 0));
+    make('pell_run0', 26, 30, (g) => pellPose(g, 2));
+    make('pell_run1', 26, 30, (g) => pellPose(g, 4));
+    make('pell_run2', 26, 30, (g) => pellPose(g, 2));
+    make('pell_run3', 26, 30, (g) => pellPose(g, 0));
+    make('pell_jump', 26, 30, (g) => pellPose(g, 5));
+    make('pell_fall', 26, 30, (g) => pellPose(g, 1));
+    make('pell_roll', 26, 30, (g) => pellPose(g, 3));
     make('npc_aune', 28, 44, (g) => {
       g.fillStyle(0x3a3a34, 1).fillTriangle(3, 44, 14, 8, 25, 44);
       g.fillStyle(0xc9b39a, 1).fillEllipse(14, 8, 12, 14);
@@ -538,7 +537,7 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(0x0c0a09, 1).fillRect(11, 7, 2, 2).fillRect(16, 7, 2, 2);
       g.lineStyle(2, 0x57472f, 1).lineBetween(25, 8, 25, 44);
     });
-    make('npc_mothqueen', 70, 72, (g) => {
+    make('npc_claims', 70, 72, (g) => {
       g.fillStyle(0x4e5a4c, 1).fillEllipse(16, 30, 30, 50).fillEllipse(54, 30, 30, 50);
       g.fillStyle(0x7a8a74, 1).fillEllipse(18, 26, 14, 28).fillEllipse(52, 26, 14, 28);
       g.fillStyle(0x0c0a09, 1).fillCircle(16, 24, 4).fillCircle(54, 24, 4);
@@ -584,7 +583,7 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(0xd6d3d1, 1).fillRect(8, 1, 12, 3);
       g.fillStyle(0x0c0a09, 1).fillRect(11, 6, 2, 2).fillRect(16, 6, 2, 2);
     });
-    make('npc_ossian', 34, 58, (g) => {
+    make('npc_assayer', 34, 58, (g) => {
       g.fillStyle(0x0c0a09, 1).fillTriangle(2, 58, 17, 12, 32, 58);
       g.fillStyle(0xe7e0d4, 1).fillRect(14, 16, 6, 40).fillRect(8, 24, 18, 5);
       g.fillStyle(0xc9b39a, 1).fillEllipse(17, 9, 15, 16);
@@ -647,7 +646,7 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(0x1c1917, 1).fillRect(14, 9, 2, 2).fillRect(20, 9, 2, 2);
     });
     // the Surveyor: tall and gaunt in a silt-grey coat, a hood, and a long rule notched for every flood she has read
-    make('npc_marshal', 44, 72, (g) => {
+    make('npc_surveyor', 44, 72, (g) => {
       g.fillStyle(0x3a3d3a, 1).fillTriangle(4, 72, 22, 14, 40, 72); // the coat
       g.fillStyle(0x4a4e48, 1).fillTriangle(10, 72, 22, 22, 34, 72);
       g.fillStyle(0x5a5040, 0.9); // the hem, wet with silt
@@ -684,7 +683,7 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(0x8f1414, 1).fillEllipse(65, 24, 16, 10);
       g.fillStyle(0xf97316, 1).fillEllipse(65, 25, 8, 5);
     });
-    make('scn_gallows', 90, 120, (g) => {
+    make('scn_tollhouse', 90, 120, (g) => {
       g.fillStyle(0x1c1208, 1).fillRect(8, 0, 8, 120).fillRect(8, 0, 70, 7);
       g.lineStyle(2, 0x3a2a18, 1).lineBetween(58, 7, 58, 34).lineBetween(16, 26, 36, 7);
       g.fillStyle(0x17131c, 1).fillEllipse(58, 44, 12, 18).fillRect(53, 50, 10, 28);
@@ -716,7 +715,7 @@ export class BootScene extends Phaser.Scene {
       g.lineStyle(3, 0x1c1208, 1).strokeCircle(18, 28, 8).strokeCircle(50, 28, 7);
       g.fillStyle(0x17131c, 1).fillEllipse(30, 10, 22, 9);
     });
-    make('npc_kestrel', 28, 44, (g) => {
+    make('npc_drusker', 28, 44, (g) => {
       g.fillStyle(0x17110c, 1).fillRect(8, 30, 5, 14).fillRect(15, 30, 5, 14);
       g.fillStyle(0x3a3a3e, 1).fillRect(7, 13, 14, 18);
       g.fillStyle(0x6b7280, 1).fillTriangle(4, 34, 12, 12, 16, 34);
@@ -924,7 +923,7 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(0xa1a1aa, 1).fillRect(25, 2, 4, 32);
       g.fillStyle(0x27272a, 1).fillRect(0, 16, 8, 18);
     }, 46);
-    man('realm_chainknight', 0xd6d3c4, 0x9ca3af, (g) => {
+    man('realm_assayguard', 0xd6d3c4, 0x9ca3af, (g) => {
       g.lineStyle(2, 0x52525b, 1).lineBetween(8, 15, 22, 26);
       g.fillStyle(0xa1a1aa, 1).fillRect(25, 2, 4, 32);
       g.fillStyle(0xbdb7a8, 1).fillRect(0, 15, 8, 18);
@@ -961,7 +960,7 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(0x9ca3af, 1).fillRect(24, 14, 2, 14);
     });
 
-    // ---- Votaries ----
+    // ---- defaulters ----
 
     // ---- blows and missiles ----
     make('realm_sword', 22, 62, (g) => {

@@ -78,4 +78,4 @@ export function killXp(hp: number, damage: number): number {
 }
 
 export const ORE_XP: Record<string, number> = { copper: 1, iron: 2, soulstone: 4 };
-export const BOSS_XP: Record<string, number> = { tithetaker: 450, gibbet: 700, carrion: 1100, bellmaw: 1600, baron: 300, count: 600, dunmore: 80, champion: 220, emeric: 200, thane: 150, ulmar: 200, corven: 320, vasht: 500, thane_true: 700, houndlord: 800, ulmar_wood: 300, wren: 900, sett: 1000, ossian: 300, angel: 1400, crowned: 400 };
+export const BOSS_XP: Record<string, number> = { tithetaker: 450, gibbet: 700, carrion: 1100, bellmaw: 1600, baron: 300, count: 600, dunmore: 80, champion: 220, emeric: 200, thane: 150, harrow: 200, corven: 320, vasht: 500, thane_true: 700, varrick: 800, forfeit: 300, almoner: 900, sett: 1000, assayer: 300, weighed: 1400, chancellor: 400 };

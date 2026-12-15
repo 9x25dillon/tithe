@@ -10,7 +10,7 @@ import type { ChapterId } from '../story/chapters';
  * At first she pays more than she was hit for, because her guard comes down with it. Rage has its
  * own experience, and as that grows the price falls, until it's less than the blow.
  *
- * Parts I and II build its base, up to the Black Noon. Parts III and IV upgrade and evolve it, and
+ * Parts I and II build its base, up to the Calling. Parts III and IV upgrade and evolve it, and
  * those also ask how often she's let it go. It's meant to be something the player wants more of.
  */
 export const RAGE_MAX = 100;
@@ -70,17 +70,17 @@ export interface RageStage {
 
 export const RAGE_STAGES: RageStage[] = [
   { after: 'keep', name: 'RAGE', ms: 4000, damage: 1.4, guard: 0.05, line: 'She knows now what is down there.' },
-  { after: 'seal', name: 'RAGE', ms: 5000, damage: 1.5, guard: 0.08, line: 'It comes when she calls it. She does not recall deciding to call it.' },
-  { after: 'snow', name: 'RAGE', ms: 5000, damage: 1.6, guard: 0.1, line: 'It was always there. It was there on the gallows.' },
-  { after: 'noon', name: 'BLACK RAGE', ms: 6000, damage: 1.8, guard: 0.15, line: 'A hundred and four. It has a number now.' },
+  { after: 'countingroom', name: 'RAGE', ms: 5000, damage: 1.5, guard: 0.08, line: 'It comes when she calls it. She does not recall deciding to call it.' },
+  { after: 'snow', name: 'RAGE', ms: 5000, damage: 1.6, guard: 0.1, line: 'It was always there. It was there at the drawing.' },
+  { after: 'calling', name: 'BLACK RAGE', ms: 6000, damage: 1.8, guard: 0.15, line: 'A hundred and four. It has a number now.' },
   // upgraded
-  { after: 'witchfire', uses: 8, name: 'BLACK RAGE II', ms: 6000, damage: 1.9, guard: 0.15, killHeal: 6, line: 'It came easier that time.' },
-  { after: 'chainknights', uses: 16, name: 'BLACK RAGE III', ms: 7000, damage: 2, guard: 0.15, killHeal: 6, shock: true, line: 'She has started to look forward to it.' },
+  { after: 'survey', uses: 8, name: 'BLACK RAGE II', ms: 6000, damage: 1.9, guard: 0.15, killHeal: 6, line: 'It came easier that time.' },
+  { after: 'assayguard', uses: 16, name: 'BLACK RAGE III', ms: 7000, damage: 2, guard: 0.15, killHeal: 6, shock: true, line: 'She has started to look forward to it.' },
   // enhanced
-  { after: 'reborn', uses: 24, name: 'THE RED HOUR', ms: 8000, damage: 2.2, guard: 0.15, killHeal: 8, shock: true, unstaggered: true, line: 'She does not remember the last minute. Everyone in it is dead.' },
+  { after: 'chancery', uses: 24, name: 'THE RED HOUR', ms: 8000, damage: 2.2, guard: 0.15, killHeal: 8, shock: true, unstaggered: true, line: 'She does not remember the last minute. Everyone in it is dead.' },
   { after: 'vellamar', uses: 32, name: 'THE RED HOUR II', ms: 8000, damage: 2.3, guard: 0.15, killHeal: 8, shock: true, unstaggered: true, killFeedMs: 500, line: 'Hedra has stopped asking her to come back.' },
   // evolved
-  { after: 'seakeeps', uses: 40, name: 'THE BEAST', ms: 10_000, damage: 2.6, guard: 0.15, killHeal: 10, shock: true, unstaggered: true, killFeedMs: 800, line: 'There is very little of her left that minds.' },
+  { after: 'seakeeps', uses: 40, name: 'THE ARREARS', ms: 10_000, damage: 2.6, guard: 0.15, killHeal: 10, shock: true, unstaggered: true, killFeedMs: 800, line: 'There is very little of her left that minds.' },
 ];
 
 /** how far along it is: the last stage she's met all the way up to. -1 is none yet */

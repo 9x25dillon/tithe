@@ -10,7 +10,7 @@ import { REGIONS, emptyProgress, type RegionId, type StoryProgress } from '../st
  */
 export interface RealmSave {
   id: 'world';
-  version: 6;
+  version: 7;
   /** which overworld the fields below belong to */
   region: RegionId;
   /** the overworld you aren't standing in */
@@ -79,6 +79,7 @@ type V2Save = Omit<RealmSave, 'version' | 'region' | 'parked'> & { version: 2 };
 type V3Save = Omit<RealmSave, 'version'> & { version: 3 };
 type V4Save = Omit<RealmSave, 'version'> & { version: 4 };
 type V5Save = Omit<RealmSave, 'version'> & { version: 5 };
+type V6Save = Omit<RealmSave, 'version'> & { version: 6 };
 
 /** an overworld got wider: its edits move to the same tiles, and its fog of war no longer lines up */
 function widen(save: RealmSave, region: RegionId, oldW: number): RealmSave {
@@ -92,7 +93,38 @@ function widen(save: RealmSave, region: RegionId, oldW: number): RealmSave {
   };
 }
 
-const current = <T extends object>(save: T): RealmSave => ({ ...save, version: 6 }) as unknown as RealmSave;
+/** levels renamed in 1.1, when the last of the old story's names left the code; the omen at each level follows its name */
+const RENAMED: Record<string, string> = {
+  seal: 'countingroom',
+  gallows: 'tollhouse',
+  kestrels: 'reevesmen',
+  kingcell: 'waterstairs',
+  rebirth: 'foreclosure',
+  houndlord: 'varrick',
+  noon: 'calling',
+  wren: 'almoner',
+  witchfire: 'survey',
+  chainknights: 'assayguard',
+  confessor: 'vault',
+  blackmass: 'accounts',
+  conviction: 'ledgertower',
+  inquisitor: 'chiefassayer',
+  secondnoon: 'bankrun',
+  reborn: 'chancery',
+  marshalgift: 'coat',
+  ulmarquay: 'measure',
+  mothcourt: 'smallclaims',
+  keptcity: 'escrow',
+};
+const renamed = (id: string) => RENAMED[id] ?? (id.startsWith('omen_') && RENAMED[id.slice(5)] ? `omen_${RENAMED[id.slice(5)]}` : id);
+function renameStory(story: StoryProgress | undefined): StoryProgress | undefined {
+  if (!story) return story;
+  const list = <T extends string>(ids: T[] | undefined) => ids?.map((id) => renamed(id) as T);
+  return { ...story, cleared: list(story.cleared) ?? [], visited: list(story.visited) ?? [], omens: list(story.omens) ?? [] };
+}
+const current = <T extends { story?: StoryProgress }>(save: T): RealmSave => ({ ...save, version: 7, story: renameStory(save.story) }) as unknown as RealmSave;
+
+export const migrateV6 = (save: V6Save): RealmSave => current(save);
 
 export const migrateV5 = (save: V5Save): RealmSave => widen(current(save), 'road', V5_ROAD_W);
 export const migrateV4 = (save: V4Save): RealmSave => migrateV5({ ...widen(current(save), 'past', V4_PAST_W), version: 5 });
@@ -102,8 +134,9 @@ export function migrateV2(save: V2Save): RealmSave {
 }
 
 export async function loadRealm(): Promise<RealmSave | undefined> {
-  const save = await dbGet<RealmSave | V5Save | V4Save | V3Save | V2Save>('realm', 'world');
-  if (save?.version === 6) return save;
+  const save = await dbGet<RealmSave | V6Save | V5Save | V4Save | V3Save | V2Save>('realm', 'world');
+  if (save?.version === 7) return save;
+  if (save?.version === 6) return migrateV6(save);
   if (save?.version === 5) return migrateV5(save);
   if (save?.version === 4) return migrateV4(save);
   if (save?.version === 3) return migrateV3(save);
@@ -112,5 +145,5 @@ export async function loadRealm(): Promise<RealmSave | undefined> {
 }
 
 export async function saveRealm(save: Omit<RealmSave, 'id' | 'version' | 'savedAt'>): Promise<void> {
-  await dbPut('realm', { ...save, id: 'world', version: 6, savedAt: new Date().toISOString() });
+  await dbPut('realm', { ...save, id: 'world', version: 7, savedAt: new Date().toISOString() });
 }

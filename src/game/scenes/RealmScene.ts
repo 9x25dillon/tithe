@@ -32,7 +32,7 @@ import type { PanelRow } from '../realm/RealmPanel';
 import { RealmMap, type MapPlace } from '../realm/RealmMap';
 import { BREATH_PER_SECOND, SPELLS, maxBreath } from '../realm/spells';
 import type { Element } from '../realm/elements';
-import { CHAPTERS, ERAS, GATE_DOOR_H, REGIONS, ROAD_GATES, chapterById, chapterUnlocked, chaptersIn, emptyProgress, hasTam, nextChapter, regionMood, type ChapterDef, type ChapterId, type EraDef, type EraId, type Mood, type RegionId, type StoryProgress } from '../story/chapters';
+import { CHAPTERS, ERAS, GATE_DOOR_H, REGIONS, ROAD_GATES, chapterById, chapterUnlocked, chaptersIn, emptyProgress, hasPell, nextChapter, regionMood, type ChapterDef, type ChapterId, type EraDef, type EraId, type Mood, type RegionId, type StoryProgress } from '../story/chapters';
 import { generateLevel, type LevelWorld } from '../story/levelGen';
 import { RealmDialogue } from '../story/RealmDialogue';
 import { StoryDirector } from '../story/StoryDirector';
@@ -84,7 +84,7 @@ const HIT_INVULN_MS = 700;
 const COAT_WITCH_PX = 240;
 const SPARE_PAST_PX = 40;
 const MARKSMAN_DAMAGE = 2;
-/** Tam in the air: she weighs nothing, and each wingbeat lifts her */
+/** Pell in the air: a tally-stick weighs nothing, and each wingbeat lifts it */
 const FLY_GRAVITY = 0.28;
 const FLY_FLAP = -300;
 const FLY_FALL = 170;
@@ -98,7 +98,7 @@ const CANNON_RELOAD_MS = 1100;
 const CANNON_SPEED = 430;
 const CANNON_DAMAGE = 2.6;
 const NEW_GAME_SHOT = 3;
-/** holding up the slab: what gets through from the front, and how fast she walks behind it */
+/** holding up the Long Tally: what gets through from the front, and how fast she walks behind it */
 const GUARD_TAKES = 0.3;
 const GUARD_PACE = 0.4;
 /** in a level the pick only works near the floor, and never while a fight has the way barred */
@@ -128,7 +128,7 @@ const STEP_HOP = -310;
 /** how far a rising head slides past a corner instead of stopping dead */
 const CORNER_PX = 7;
 const HIT_STOP_SCALE = 8;
-/** Tam's dust */
+/** Pell's paper dust */
 const TAM_REGEN = 2;
 const HUNTER_RANGE_PX = 300;
 const HUNTER_FIRE_MS = 2100;
@@ -252,7 +252,7 @@ export class RealmScene extends Phaser.Scene {
   private director?: StoryDirector;
   private dialogue!: RealmDialogue;
   private npcs: Phaser.GameObjects.Image[] = [];
-  private tam?: Phaser.GameObjects.Image;
+  private pell?: Phaser.GameObjects.Image;
   private buffs: Partial<Record<BrewId, number>> = {};
   private breath = BREATH_MAX;
   private boss?: BossState;
@@ -454,7 +454,7 @@ export class RealmScene extends Phaser.Scene {
     this.sun = undefined;
     this.director = undefined;
     this.npcs = [];
-    this.tam = undefined;
+    this.pell = undefined;
     this.buffs = {};
     this.breath = BREATH_MAX;
     this.boss = undefined;
@@ -783,7 +783,7 @@ export class RealmScene extends Phaser.Scene {
         resetFront: (tx) => this.env.resetFront(tx),
       });
     }
-    if (this.era.tam && hasTam(this.story.cleared)) this.tam = this.add.image(this.player.x, this.player.y - 40, 'npc_tam').setDepth(11);
+    if (this.era.pell && hasPell(this.story.cleared)) this.pell = this.add.image(this.player.x, this.player.y - 40, 'npc_pell').setDepth(11);
     this.buildDoorLabels();
     this.buildHud();
     this.buildMinimap(save);
@@ -1029,7 +1029,7 @@ export class RealmScene extends Phaser.Scene {
     void this.save();
   }
 
-  /** the slab up in front of her: most of what comes from that side stops there */
+  /** the Long Tally up in front of her: most of what comes from that side stops there */
   private updateGuard(want: boolean): void {
     const up = want && !this.era.unarmed && !this.dead && this.dash.ms <= 0 && this.coat.spent <= 0;
     if (up) {
@@ -1415,7 +1415,7 @@ export class RealmScene extends Phaser.Scene {
     if (!slot) return '';
     if (slot === 'pickaxe') return PICKAXES[this.pickaxe].name;
     if (slot === 'bolt') return `${this.era.missile} · ×${this.count('bolt')}`;
-    if (slot === 'cannon') return `Iron hand, loaded · it bursts on what it hits · ×${this.count('cannon')}`;
+    if (slot === 'cannon') return `Crossbow, loaded with shot · it bursts on what it hits · ×${this.count('cannon')}`;
     const brew = (BREW_IDS as string[]).includes(slot) ? ` · ${BREWS[slot as BrewId].effect}` : '';
     return `${ITEM_NAME[slot]} ×${this.count(slot)}${brew}`;
   }
@@ -1557,8 +1557,8 @@ export class RealmScene extends Phaser.Scene {
     const minutes = Math.floor(s.playMs / 60_000);
     return [
       `⛏ ${s.mined} mined · 🧱 ${s.placed} placed · ⚒ ${s.crafted} crafted · ⏳ ${Math.floor(minutes / 60)}h ${minutes % 60}m`,
-      `⚔ ${s.slain} slain · 👑 ${s.bosses} Votaries · ✝ ${s.deaths} deaths`,
-      `${this.story.cleared.length}/${CHAPTERS.length} levels cleared · ${this.story.omens.length} old stones found`,
+      `⚔ ${s.slain} slain · 👑 ${s.bosses} Defaulters · ✝ ${s.deaths} deaths`,
+      `${this.story.cleared.length}/${CHAPTERS.length} levels cleared · ${this.story.omens.length} flood stones found`,
     ];
   }
 
@@ -1877,13 +1877,13 @@ export class RealmScene extends Phaser.Scene {
 
     // regen
     this.sinceHit += dt;
-    const tamDust = this.tam ? TAM_REGEN : 1;
-    if (this.sinceHit > REGEN_DELAY_MS && this.hp < this.maxHp && !this.coat.on) this.hp = Math.min(this.maxHp, this.hp + (((REGEN_PER_S * tamDust) + (this.homestead?.warmth() ? 4 : 0)) * dt) / 1000);
+    const pellDust = this.pell ? TAM_REGEN : 1;
+    if (this.sinceHit > REGEN_DELAY_MS && this.hp < this.maxHp && !this.coat.on) this.hp = Math.min(this.maxHp, this.hp + (((REGEN_PER_S * pellDust) + (this.homestead?.warmth() ? 4 : 0)) * dt) / 1000);
     this.hero.tick(dt);
-    if (this.tam) {
+    if (this.pell) {
       // she drifts after you rather than being nailed to your shoulder
-      this.tam.x += (this.player.x - this.facing * 22 - this.tam.x) * 0.1;
-      this.tam.y += (this.player.y - 46 + Math.sin(this.time.now / 260) * 6 - this.tam.y) * 0.12;
+      this.pell.x += (this.player.x - this.facing * 22 - this.pell.x) * 0.1;
+      this.pell.y += (this.player.y - 46 + Math.sin(this.time.now / 260) * 6 - this.pell.y) * 0.12;
     }
     this.updateProjectiles();
     for (const b of BREW_IDS) if ((this.buffs[b] ?? 0) > 0) this.buffs[b] = Math.max(0, this.buffs[b]! - dt);
@@ -1967,7 +1967,7 @@ export class RealmScene extends Phaser.Scene {
     this.add.image(0, 0, 'skyfade').setOrigin(0).setDisplaySize(RW, RH).setScrollFactor(0).setDepth(-3);
     if (!this.chapter?.bright) this.add.image(0, 0, 'vignette').setOrigin(0).setDisplaySize(RW, RH).setScrollFactor(0).setDepth(49);
     this.hurtGlow = this.add.image(0, 0, 'hurtglow').setOrigin(0).setDisplaySize(RW, RH).setScrollFactor(0).setDepth(49).setAlpha(0);
-    for (const sc of this.level?.scenery ?? []) if (sc.key === 'scn_gallows' || sc.key === 'scn_deadtree' || sc.key === 'scn_corpses') this.fx.addCrow((sc.tx + 0.5) * TILE, sc.ty * TILE);
+    for (const sc of this.level?.scenery ?? []) if (sc.key === 'scn_tollhouse' || sc.key === 'scn_deadtree' || sc.key === 'scn_corpses') this.fx.addCrow((sc.tx + 0.5) * TILE, sc.ty * TILE);
   }
 
   private updateBackdrop(): void {
@@ -2113,7 +2113,7 @@ export class RealmScene extends Phaser.Scene {
   }
 
   private crossingOpen(): boolean {
-    return this.region === 'west' || chapterUnlocked('gallows', this.story.cleared);
+    return this.region === 'west' || chapterUnlocked('tollhouse', this.story.cleared);
   }
 
   private onwardOpen(): boolean {
@@ -2121,7 +2121,7 @@ export class RealmScene extends Phaser.Scene {
     return !!onward && (this.story.cleared.includes(onward.after) || chaptersIn(onward.to).some((c) => this.story.visited.includes(c.id)));
   }
 
-  /** an old stone: it steadies you, and it remembers. Part III's sorcery reads this list. */
+  /** a flood stone: it steadies you, and it remembers. Part III's spells read this list. */
   private touchStone(id: string): void {
     if (this.story.omens.includes(id)) return;
     this.story.omens.push(id);
@@ -2692,7 +2692,7 @@ export class RealmScene extends Phaser.Scene {
     this.aimRect.setVisible(false);
     music.play('loss');
     const penalty = lost ? `\n${lost} unbanked XP lost` : '';
-    this.deathText = this.add.text(RW / 2, RH / 2, `THE MARK WILL NOT LET YOU DIE\n${this.pocket ? 'back to the last place you stood' : 'the road takes you back'}${penalty}`, {
+    this.deathText = this.add.text(RW / 2, RH / 2, `THE RIVER WILL NOT TAKE YOU TWICE\n${this.pocket ? 'back to the last place you stood' : 'the road takes you back'}${penalty}`, {
       fontSize: '26px', fontFamily: 'Georgia, serif', fontStyle: 'bold', color: '#e11d48', align: 'center',
     }).setOrigin(0.5).setScrollFactor(0).setDepth(70);
   }
@@ -2815,7 +2815,7 @@ export class RealmScene extends Phaser.Scene {
     if (landed) this.landedHit();
   }
 
-  // ---------------- Votaries ----------------
+  // ---------------- defaulters ----------------
 
   /** a flash where a blow is about to come from: the cue to roll */
   private glint(x: number, y: number, color: number): void {
@@ -3267,7 +3267,7 @@ export class RealmScene extends Phaser.Scene {
       [card.title, 30, '#e7e0d4'],
       [card.name, 16, '#b91c1c'],
       ['', 12, '#ffffff'],
-      [`⚔ ${s.slain} slain   👑 ${s.bosses} Votaries   ✝ ${s.deaths} deaths   ⏳ ${hours}h ${minutes}m`, 14, '#d6d3d1'],
+      [`⚔ ${s.slain} slain   👑 ${s.bosses} Defaulters   ✝ ${s.deaths} deaths   ⏳ ${hours}h ${minutes}m`, 14, '#d6d3d1'],
       [`⛏ ${s.mined} mined   🧱 ${s.placed} placed   ⚒ ${s.crafted} crafted`, 14, '#d6d3d1'],
       ['', 12, '#ffffff'],
       [card.next, 14, '#a8a29e'],

@@ -2,8 +2,8 @@ import type { Element } from './elements';
 
 /**
  * The magic of Part III, split across the party. Ysra's spells work the world through
- * `env.apply`, so they light what a brazier lights; a witch at her side does the direct harm
- * (see the `cast` mode in RealmAllies). Every old stone she has touched deepens her Breath.
+ * `env.apply`, so they light what a brazier lights; Hedra at her side does the direct harm
+ * (see the `cast` mode in RealmAllies). Every flood stone she has touched deepens her Breath.
  */
 export const SPELLS: Partial<Record<Element, { name: string; cost: number; reach: number }>> = {
   fire: { name: 'Fire', cost: 12, reach: 5 },

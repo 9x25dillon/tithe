@@ -134,7 +134,7 @@ export async function verifyStory({ execute, evaluate, waitFor, scene, screensho
       await climb(t);
     }
     // a cellar only opens once it has burned
-    if (c.id === 'burning' || c.id === 'witchfire') await run(`(${r}.env.props.filter(p => p.kind === 'cask').forEach(p => ${r}.env.blast(p)), ${r}.level.events.every(e => !e.goal || ${r}.director.fired.has(e)) && !${r}.director.goal)`, 60, 'the cellar');
+    if (c.id === 'burning' || c.id === 'survey') await run(`(${r}.env.props.filter(p => p.kind === 'cask').forEach(p => ${r}.env.blast(p)), ${r}.level.events.every(e => !e.goal || ${r}.director.fired.has(e)) && !${r}.director.goal)`, 60, 'the cellar');
     await run(`${r}.level.arena ? ${r}.player.x > (${r}.level.arena.x0 + 4) * 16 : ${r}.doorHere()?.kind === 'exit'`, 90, c.id);
     if (screenshot) { await execute(`const s = ${r}; s.touch.right = false; s.cameras.main.centerOn(s.player.x, s.player.y);`); await new Promise(res => setTimeout(res, 500)); await screenshot(`story-${c.id}`); }
     if (c.bosses.length) {
@@ -164,7 +164,7 @@ export async function verifyStory({ execute, evaluate, waitFor, scene, screensho
     await execute(`window.__prevWorld = ${r}.world; ${r}.useDoor({ kind: 'exit' });`);
     if (c.outro) { assert.equal(await evaluate(`${r}.dialogue.played.at(-1)`), c.outro); await execute(`${r}.dialogue.finish();`); }
     if (c.endsPart) {
-      const clearedBy = { seal: 10, forge: 31, reborn: 45, one: 63 }[c.id];
+      const clearedBy = { countingroom: 10, forge: 31, chancery: 45, one: 63 }[c.id];
       assert.deepEqual(await evaluate(`[!!${r}.ending, ${r}.story.cleared.length]`), [true, clearedBy]);
       await new Promise(resolve => setTimeout(resolve, 600));
       if (screenshot) await screenshot(`story-end-of-${c.id}`);
@@ -172,20 +172,20 @@ export async function verifyStory({ execute, evaluate, waitFor, scene, screensho
     }
     await waitFor(`${r}.ready && ${r}.world !== window.__prevWorld`);
     assert.deepEqual(await evaluate(`[${r}.pocket ?? null, ${r}.story.cleared.includes('${c.id}')]`), [null, true]);
-    if (c.id === 'seal') {
+    if (c.id === 'countingroom') {
       // the end of Part I moves her into the past, with the road parked, as a different woman
-      assert.deepEqual(await evaluate(`[${r}.region, ${r}.era.sprite, !!${r}.tam, !!${r}.parked.road, ${r}.objective().includes('The Tollhouse')]`), ['past', 'child', false, true, true]);
+      assert.deepEqual(await evaluate(`[${r}.region, ${r}.era.sprite, !!${r}.pell, !!${r}.parked.road, ${r}.objective().includes('The Tollhouse')]`), ['past', 'child', false, true, true]);
     }
   }
 
   // The whole story is over: the end leaves her back on the road, with the west parked behind the far door.
   assert.deepEqual(await evaluate(`[${r}.region, !!${r}.parked.west, ${r}.onwardOpen(), ${r}.objective()]`), ['road', true, true, 'The account is closed.']);
 
-  // The end of Part II brings her back: Tam, the opened road, and the marks the story left on it.
+  // The end of Part II brings her back: Pell, the opened road, and the marks the story left on it.
   assert.deepEqual(await execute(`const s = ${r}; const { T } = await import('/src/game/realm/tiles.ts'); const { chapterById } = await import('/src/game/story/chapters.ts');
     const keep = s.world.sites.find(q => q.chapter === 'keep'); const c = chapterById('keep');
     const ruined = s.tileAt(c.siteX + 3, keep.ty + 3 - 7) === T.AIR && s.tileAt(keep.tx, keep.ty) === T.PORTAL;
-    return [s.region, s.era.sprite, !!s.tam, s.world.gates.every(g => s.tileAt(g.tx, g.floorY - 1) === T.AIR && s.tileAt(g.tx, g.floorY - 6) === T.BARRICADE), s.objective() === 'The account is closed.', s.hero.level > 1, s.stats.bosses >= 3, ruined, s.mood.weather];`),
+    return [s.region, s.era.sprite, !!s.pell, s.world.gates.every(g => s.tileAt(g.tx, g.floorY - 1) === T.AIR && s.tileAt(g.tx, g.floorY - 6) === T.BARRICADE), s.objective() === 'The account is closed.', s.hero.level > 1, s.stats.bosses >= 3, ruined, s.mood.weather];`),
     ['road', 'hero', false, true, true, true, true, true, 'none']);
 
   // A save from before Part II comes through whole: progress, terrain edits and a home.
@@ -196,25 +196,30 @@ export async function verifyStory({ execute, evaluate, waitFor, scene, screensho
     const old = await loadRealm();
     await dbPut('realm', now);
     return [old.version, old.region, old.seed, old.edits[0][0], old.player.hp, old.story.cleared.length, old.story.omens.length, old.hero.xp, old.inventory.wood];`),
-    [6, 'road', 1997, 7 * 1680 + 520, 77, 2, 0, 120, 9]);
+    [7, 'road', 1997, 7 * 1680 + 520, 77, 2, 0, 120, 9]);
+  // A 1.0 save names levels by their old ids: they load under the new ones, omens with them, and the rest is untouched.
+  assert.deepEqual(await execute(`const { migrateV6 } = await import('/src/game/realm/realmSave.ts');
+    const s = migrateV6({ version: 6, region: 'road', seed: 1, edits: [], story: { cleared: ['inn', 'noon', 'keptcity'], visited: ['seal'], omens: ['omen_noon', 'omen_inn', 'omen_x'], introSeen: true, spells: ['fire'] } });
+    return [s.version, s.story.cleared, s.story.visited, s.story.omens, s.story.spells];`),
+    [7, ['inn', 'calling', 'escrow'], ['countingroom'], ['omen_calling', 'omen_inn', 'omen_x'], ['fire']]);
 
   // The past got wider in Batch B: its saved edits have to land on the same tiles.
   assert.deepEqual(await execute(`const { migrateV3 } = await import('/src/game/realm/realmSave.ts');
     const standing = migrateV3({ version: 3, region: 'past', edits: [[2 * 640 + 5, 4]], explored: 'x', parked: { road: { edits: [[99, 1]] } } });
     const away = migrateV3({ version: 3, region: 'road', edits: [[99, 1]], explored: 'x', parked: { past: { edits: [[2 * 640 + 5, 4]], explored: 'y' } } });
     return [standing.edits[0][0], standing.explored ?? null, standing.parked.road.edits[0][0], away.edits[0][0], away.explored, away.parked.past.edits[0][0], away.parked.past.explored ?? null, standing.version];`),
-    [2 * 1880 + 5, null, 99, 99, null, 2 * 1880 + 5, null, 6]);
+    [2 * 1880 + 5, null, 99, 99, null, 2 * 1880 + 5, null, 7]);
   assert.deepEqual(await execute(`const { migrateV4 } = await import('/src/game/realm/realmSave.ts');
     const standing = migrateV4({ version: 4, region: 'past', edits: [[3 * 1320 + 1234, 4]], explored: 'x', parked: { road: { edits: [[99, 1]] } } });
     const away = migrateV4({ version: 4, region: 'road', edits: [[99, 1]], explored: 'x', parked: { past: { edits: [[3 * 1320 + 1234, 4]], explored: 'y' } } });
     return [standing.edits[0][0], standing.explored ?? null, standing.parked.road.edits[0][0], away.edits[0][0], away.explored, away.parked.past.edits[0][0], away.parked.past.explored ?? null, standing.version];`),
-    [3 * 1880 + 1234, null, 99, 99, null, 3 * 1880 + 1234, null, 6]);
+    [3 * 1880 + 1234, null, 99, 99, null, 3 * 1880 + 1234, null, 7]);
   // The road got wider for Part III, and only the road's edits move.
   assert.deepEqual(await execute(`const { migrateV5 } = await import('/src/game/realm/realmSave.ts');
     const standing = migrateV5({ version: 5, region: 'road', edits: [[4 * 640 + 7, 4]], explored: 'x', parked: { past: { edits: [[4 * 1880 + 7, 1]], explored: 'y' } } });
     const away = migrateV5({ version: 5, region: 'past', edits: [[4 * 1880 + 7, 1]], explored: 'y', parked: { road: { edits: [[4 * 640 + 7, 4]], explored: 'x' } } });
     return [standing.edits[0][0], standing.explored ?? null, standing.parked.past.edits[0][0], standing.parked.past.explored, away.edits[0][0], away.explored, away.parked.road.edits[0][0], away.parked.road.explored ?? null, standing.version];`),
-    [4 * 1680 + 7, null, 4 * 1880 + 7, 'y', 4 * 1880 + 7, 'y', 4 * 1680 + 7, null, 6]);
+    [4 * 1680 + 7, null, 4 * 1880 + 7, 'y', 4 * 1880 + 7, 'y', 4 * 1680 + 7, null, 7]);
 
   // The world answers: blows break things, casks roll and burst, fire spreads, burns out and hurts, rain and water stop it.
   await entered(`${r}.travel('inn');`);
@@ -332,7 +337,7 @@ export async function verifyStory({ execute, evaluate, waitFor, scene, screensho
   await entered(`${r}.travel('home');`);
 
   // The fights the story has already decided: going down to Thane isn't a death, and costs nothing.
-  await entered(`${r}.travel('kestrels');`);
+  await entered(`${r}.travel('reevesmen');`);
   assert.deepEqual(await execute(`const g = window.__game, s = ${r}; g.loop.sleep(); let t = window.__storyClock ?? performance.now();
     const go = (frames, each = () => {}) => { for (let i = 0; i < frames; i++) { t += 1000 / 60; each(); g.headlessStep(t, 1000 / 60); } };
     try {
@@ -345,11 +350,11 @@ export async function verifyStory({ execute, evaluate, waitFor, scene, screensho
       s.dialogue.finish();
       return after;
     } finally { window.__storyClock = t; g.loop.wake(); }`),
-    ['thane', false, true, true, true, true, true, 'kestrels_thane_down']);
+    ['thane', false, true, true, true, true, true, 'reevesmen_thane_down']);
   await entered(`${r}.travel('home');`);
 
   // Thane can't fight, and what they do to him slows him down. Ysra's lines keep her own face while you're someone else.
-  await entered(`${r}.travel('kingcell');`);
+  await entered(`${r}.travel('waterstairs');`);
   assert.deepEqual(await execute(`const g = window.__game, s = ${r}; g.loop.sleep(); let t = window.__storyClock ?? performance.now();
     const go = (frames, each = () => {}) => { for (let i = 0; i < frames; i++) { t += 1000 / 60; s.dialogue.open && s.dialogue.finish(); each(); g.headlessStep(t, 1000 / 60); } };
     const run = () => { s.touch.right = true; go(50); const v = s.player.body.velocity.x; s.touch.right = false; go(20); return Math.round(v); };
@@ -368,7 +373,7 @@ export async function verifyStory({ execute, evaluate, waitFor, scene, screensho
   await entered(`${r}.travel('home');`);
 
   // The First Bailiff calls its drowned dogs at half and at a quarter; the Forge really does hand her the Long Tally.
-  await entered(`${r}.travel('houndlord');`);
+  await entered(`${r}.travel('varrick');`);
   assert.deepEqual(await execute(`const g = window.__game, s = ${r}; g.loop.sleep(); let t = window.__storyClock ?? performance.now();
     const go = (frames, each = () => {}) => { for (let i = 0; i < frames; i++) { t += 1000 / 60; s.dialogue.open && s.dialogue.finish(); s.hp = s.maxHp; s.invuln = 500; each(); g.headlessStep(t, 1000 / 60); } };
     try {
@@ -377,7 +382,7 @@ export async function verifyStory({ execute, evaluate, waitFor, scene, screensho
       go(5); const none = dogs(); b.hp = b.def.hp * 0.49; go(3); const half = dogs(); b.hp = b.def.hp * 0.24; go(3); const quarter = dogs(); go(3);
       return [id, none, half, quarter];
     } finally { window.__storyClock = t; g.loop.wake(); }`),
-    ['houndlord', 0, 2, 4]);
+    ['varrick', 0, 2, 4]);
   await entered(`${r}.travel('forge');`);
   assert.deepEqual(await execute(`const s = ${r};
     const before = [s.era.sprite, s.swordDamage()]; s.director.update = () => {}; s.director.host.becomes('black');
@@ -493,7 +498,7 @@ export async function verifyStory({ execute, evaluate, waitFor, scene, screensho
     [true, true, true, 0, 1, 2, 0, 0, true, true, true, true, true, true, true, true, 1, 1, true, true, true, true, 1, 1]);
 
   // Part III's magic. She has no fire until she's taught; it lights what burns, costs Breath, and stones deepen it.
-  await entered(`${r}.travel('witchfire');`);
+  await entered(`${r}.travel('survey');`);
   assert.deepEqual(await execute(`const g = window.__game, s = ${r}, T = window.__storyT, env = s.env; const { REALM_ENEMIES: E } = await import('/src/game/realm/realmEnemies.ts'); g.loop.sleep(); let t = window.__storyClock ?? performance.now();
     const go = (frames, each = () => {}) => { for (let i = 0; i < frames; i++) { t += 1000 / 60; s.dialogue.open && s.dialogue.finish(); s.hp = s.maxHp; s.invuln = 500; each(); g.headlessStep(t, 1000 / 60); } };
     try {
@@ -521,11 +526,11 @@ export async function verifyStory({ execute, evaluate, waitFor, scene, screensho
       return [untaught, known, lit, spent, burned, faded, blew, walled, deep, dry, back, hit, ...standing, up];
     } finally { window.__storyClock = t; g.loop.wake(); }`),
     [true, 'fire', true, true, true, true, true, true, true, true, true, true, true, false, true, true]);
-  assert.deepEqual(await execute(`const { dbGet } = await import('/src/game/db/LocalDB.ts'); const s = ${r}; await s.save(); const save = await dbGet('realm', 'world'); return [save.version, save.story.spells];`), [6, ['fire']]);
+  assert.deepEqual(await execute(`const { dbGet } = await import('/src/game/db/LocalDB.ts'); const s = ${r}; await s.save(); const save = await dbGet('realm', 'world'); return [save.version, save.story.spells];`), [7, ['fire']]);
   await entered(`${r}.travel('home');`);
 
   // Wind throws people and rolls casks without hurting anyone, and drops a duelist's guard. Water puts fire out and hardens pitch. One button swaps them.
-  await entered(`${r}.travel('chainknights');`);
+  await entered(`${r}.travel('assayguard');`);
   assert.deepEqual(await execute(`const g = window.__game, s = ${r}, T = window.__storyT, env = s.env; const { REALM_ENEMIES: E } = await import('/src/game/realm/realmEnemies.ts'); g.loop.sleep(); let t = window.__storyClock ?? performance.now();
     const go = (frames, each = () => {}) => { for (let i = 0; i < frames; i++) { t += 1000 / 60; s.dialogue.open && s.dialogue.finish(); s.hp = s.maxHp; s.invuln = 500; each(); g.headlessStep(t, 1000 / 60); } };
     try {
@@ -544,7 +549,7 @@ export async function verifyStory({ execute, evaluate, waitFor, scene, screensho
       return [newest, wrapped, second, third, label, armed, blocked, opened, landed > 10, thrown, unhurt, blowing, stilled];
     } finally { window.__storyClock = t; g.loop.wake(); }`),
     ['wind', 'fire', 'wind', 'water', true, 'sett', 0, 'recover', true, true, true, true, true]);
-  await entered(`${r}.travel('confessor');`);
+  await entered(`${r}.travel('vault');`);
   assert.deepEqual(await execute(`const g = window.__game, s = ${r}, T = window.__storyT, env = s.env; g.loop.sleep(); let t = window.__storyClock ?? performance.now();
     const go = (frames, each = () => {}) => { for (let i = 0; i < frames; i++) { t += 1000 / 60; s.dialogue.open && s.dialogue.finish(); s.hp = s.maxHp; s.invuln = 500; each(); g.headlessStep(t, 1000 / 60); } };
     try {
@@ -565,7 +570,7 @@ export async function verifyStory({ execute, evaluate, waitFor, scene, screensho
   assert.equal(await execute(`const s = ${r}; const places = s.worldMap.layout(s.mapPlaces()); for (const a of places) for (const b of places) if (a !== b && Math.abs(a.x - b.x) < 64 && Math.abs(a.y - b.y) < 44) return a.id + ' overlaps ' + b.id; return true;`), true, 'map places crowd each other');
 
   // Earth stands up out of the floor and goes back down; it blocks hazards and holds back a flood. A flood catches you, and dying puts it back.
-  await entered(`${r}.travel('secondnoon');`);
+  await entered(`${r}.travel('bankrun');`);
   assert.deepEqual(await execute(`const g = window.__game, s = ${r}, T = window.__storyT, env = s.env; g.loop.sleep(); let t = window.__storyClock ?? performance.now();
     const go = (frames, each = () => {}) => { for (let i = 0; i < frames; i++) { t += 1000 / 60; s.dialogue.open && s.dialogue.finish(); s.hp = s.maxHp; s.invuln = 500; each(); g.headlessStep(t, 1000 / 60); } };
     try {
@@ -592,16 +597,16 @@ export async function verifyStory({ execute, evaluate, waitFor, scene, screensho
     const bare = r.takes(0.15); r.add(50); const half = r.takes(0.15); r.meter = 100; const full = r.takes(0.15);
     const early = new Rage(); early.add(40); const refused = !early.release(1000, 2);
     const went = r.release(1000, 2); const hard = r.damage(); r.owe(40, 1.25); let owed; for (let i = 0; i < 50 && owed === undefined; i++) owed = r.tick(50);
-    const stages = [rageStage([], 0), rageStage(['keep'], 0), rageStage(['keep', 'seal', 'snow', 'noon'], 0), rageStage(['keep', 'seal', 'snow', 'noon', 'witchfire'], 3), rageStage(['keep', 'seal', 'snow', 'noon', 'witchfire'], 8)];
+    const stages = [rageStage([], 0), rageStage(['keep'], 0), rageStage(['keep', 'countingroom', 'snow', 'calling'], 0), rageStage(['keep', 'countingroom', 'snow', 'calling', 'survey'], 3), rageStage(['keep', 'countingroom', 'snow', 'calling', 'survey'], 8)];
     return [bare, half, +full.toFixed(2), refused, went, hard, owed, r.meter, r.damage(), Math.max(...RAGE_STAGES.map(q => q.guard)), stages, ragePrice(1), ragePrice(1) > 1, ragePrice(rageXpLevel(1e9)) < 1, rageXpLevel(0)];`),
     [1, 0.925, 0.85, true, true, 2, 50, 0, 1, 0.15, [-1, 0, 3, 3, 4], 1.25, true, true, 1]);
-  // Part IV's end: spells go out one at a time, Tam goes with them, and the wreck on the road can be struck or passed.
+  // Part IV's end: spells go out one at a time, Pell goes with them, and the wreck on the road can be struck or passed.
   await entered(`${r}.travel('baddebt');`);
   assert.deepEqual(await execute(`const s = ${r}; s.story.spells = ['fire', 'wind']; s.story.spell = 'fire'; const before = s.readySpell;
     s.director.host.closeSpell('fire'); const after = s.readySpell; s.director.host.closeSpell('wind'); const none = s.readySpell; s.spellPool = 100; s.castSpell(); const silent = s.spellPool === 100;
-    const { hasTam } = await import('/src/game/story/chapters.ts');
+    const { hasPell } = await import('/src/game/story/chapters.ts');
     s.story.spells = []; s.story.spell = undefined;
-    return [before, after, none ?? null, silent, hasTam(['inn']), hasTam(['inn', 'baddebt'])];`), ['fire', 'wind', null, true, true, false]);
+    return [before, after, none ?? null, silent, hasPell(['inn']), hasPell(['inn', 'baddebt'])];`), ['fire', 'wind', null, true, true, false]);
   await entered(`${r}.travel('one');`);
   assert.deepEqual(await execute(`const g = window.__game, s = ${r}; g.loop.sleep(); let t = window.__storyClock ?? performance.now();
     const go = (frames, each = () => {}) => { for (let i = 0; i < frames; i++) { t += 1000 / 60; s.dialogue.open && s.dialogue.finish(); s.invuln = 500; each(); g.headlessStep(t, 1000 / 60); } };
@@ -617,7 +622,7 @@ export async function verifyStory({ execute, evaluate, waitFor, scene, screensho
       return [walked[0] ?? null, walked[1], walked[2], hit[0] ?? null, hit[1], hit[2], shown, s.readySpell ?? null];
     } finally { window.__storyClock = t; g.loop.wake(); }`), [null, false, 'one_pass', null, true, 'one_strike', 0, null]);
   // Part IV: Pell flies. A wingbeat lifts it from anywhere, it falls slowly, and it can't swing.
-  await entered(`${r}.travel('mothcourt');`);
+  await entered(`${r}.travel('smallclaims');`);
   assert.deepEqual(await execute(`const g = window.__game, s = ${r}; g.loop.sleep(); let t = window.__storyClock ?? performance.now();
     const go = (frames, each = () => {}) => { for (let i = 0; i < frames; i++) { t += 1000 / 60; s.dialogue.open && s.dialogue.finish(); s.invuln = 500; each(); g.headlessStep(t, 1000 / 60); } };
     try {
@@ -671,7 +676,7 @@ export async function verifyStory({ execute, evaluate, waitFor, scene, screensho
       return [untaught, taught, on, harder, eaten, off, rest, refused, unkilled, unstaggered, breaking, stuck, wandered, collapsed, called, struck, bound];
     } finally { window.__storyClock = t; g.loop.wake(); }`), Array(17).fill(true));
   // The Inquisitor is two fights in one arena, and the first one teaches Earth.
-  await entered(`${r}.travel('inquisitor');`);
+  await entered(`${r}.travel('chiefassayer');`);
   assert.deepEqual(await execute(`const g = window.__game, s = ${r}; g.loop.sleep(); let t = window.__storyClock ?? performance.now();
     const go = (frames, each = () => {}) => { for (let i = 0; i < frames; i++) { t += 1000 / 60; s.dialogue.open && s.dialogue.finish(); s.hp = s.maxHp; s.invuln = 500; each(); g.headlessStep(t, 1000 / 60); } };
     try {
@@ -681,10 +686,10 @@ export async function verifyStory({ execute, evaluate, waitFor, scene, screensho
       const second = s.boss?.def.id; const b = s.boss; b.timer = 0; go(2); const lit = s.hazards.length > 0; const phase = b.phase;
       return [first, known, second, lit, phase];
     } finally { window.__storyClock = t; g.loop.wake(); }`),
-    ['ossian', 'earth', 'angel', true, 'windup']);
+    ['assayer', 'earth', 'weighed', true, 'windup']);
   await entered(`${r}.travel('home');`);
   // Thane can't be hurt, and going down to him isn't a death.
-  await entered(`${r}.travel('reborn');`);
+  await entered(`${r}.travel('chancery');`);
   assert.deepEqual(await execute(`const g = window.__game, s = ${r}; g.loop.sleep(); let t = window.__storyClock ?? performance.now();
     const go = (frames, each = () => {}) => { for (let i = 0; i < frames; i++) { t += 1000 / 60; s.dialogue.open && s.dialogue.finish(); each(); g.headlessStep(t, 1000 / 60); } };
     try {
@@ -693,12 +698,12 @@ export async function verifyStory({ execute, evaluate, waitFor, scene, screensho
       const b = s.boss; const id = b.def.id; b.phase = 'stalk'; const hp = b.hp; s.damageBoss(500); const bar = b.def.surviveMs > 0; const deaths = s.stats.deaths; s.hero.guard = 0; s.hero.revivesLeft = 0; s.invuln = 0;
       s.hurtPlayer(9999, s.player.x + 10); return [id, bar, b.def.hp > 9000, s.dead, s.stats.deaths === deaths, s.bossDefeated];
     } finally { window.__storyClock = t; g.loop.wake(); }`),
-    ['crowned', true, true, false, true, true]);
+    ['chancellor', true, true, false, true, true]);
   await execute(`${r}.dialogue.finish();`);
   await entered(`${r}.travel('home');`);
 
-  // Webs drag at you and burn away. Sister Wren flies out of reach, dives, and lies open on the floor; bolts reach her; she calls the Flock.
-  await entered(`${r}.travel('wren');`);
+  // Webs drag at you and burn away. The Almoner flies out of reach, dives, and lies open on the floor; bolts reach her; she calls the Flock.
+  await entered(`${r}.travel('almoner');`);
   assert.deepEqual(await execute(`const g = window.__game, s = ${r}, T = window.__storyT; g.loop.sleep(); let t = window.__storyClock ?? performance.now();
     const go = (frames, each = () => {}) => { for (let i = 0; i < frames; i++) { t += 1000 / 60; s.dialogue.open && s.dialogue.finish(); s.hp = s.maxHp; s.invuln = 500; each(); g.headlessStep(t, 1000 / 60); } };
     try {
@@ -717,7 +722,7 @@ export async function verifyStory({ execute, evaluate, waitFor, scene, screensho
       b.hp = b.def.hp * 0.6; go(3); const called = flock();
       return [id, high, webbed < free * 0.75, shot, windup, low, none, called];
     } finally { window.__storyClock = t; g.loop.wake(); }`),
-    ['wren', true, true, true, 'windup', true, 0, 2]);
+    ['almoner', true, true, true, 'windup', true, 0, 2]);
   await entered(`${r}.travel('home');`);
 
   // Every light in the room gets drawn, not just the last one in the list.
@@ -733,7 +738,7 @@ export async function verifyStory({ execute, evaluate, waitFor, scene, screensho
   // The map: from a game with nothing cleared, anywhere on either road, its door open, and no progress handed out.
   await entered(`${r}.scene.restart({ newWorld: true });`);
   await execute(`${r}.dialogue.finish();`);
-  assert.deepEqual(await execute(`const s = ${r}; const shut = s.onwardOpen(); s.story.cleared.push('reborn'); const open = s.onwardOpen(); const prompt = s.doorPrompt({ kind: 'cross', onward: true }); s.story.cleared.pop(); return [s.region, !!s.world.onward, shut, open, prompt];`),
+  assert.deepEqual(await execute(`const s = ${r}; const shut = s.onwardOpen(); s.story.cleared.push('chancery'); const open = s.onwardOpen(); const prompt = s.doorPrompt({ kind: 'cross', onward: true }); s.story.cleared.pop(); return [s.region, !!s.world.onward, shut, open, prompt];`),
     ['road', true, false, true, '▼ West, toward the sea']);
   assert.deepEqual(await execute(`const s = ${r}; const p = s.mapPlaces(); s.toggleMap(); const open = s.worldMap.open; const paused = s.physics.world.isPaused; s.worldMap.select(3); s.worldMap.close();
     return [p.length, p.filter(q => q.next).map(q => q.id), p.filter(q => q.here).length, open, paused, s.physics.world.isPaused, s.worldMap.open];`), [66, ['inn'], 1, true, true, false, false]);
